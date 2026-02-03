@@ -103,8 +103,8 @@ const UseCaseModal = ({ useCase, onClose }) => {
             <p className="text-white/80 font-medium">{data.result}</p>
           </div>
           
-          <a href="https://tidycal.com/salesautomateiq" target="_blank" rel="noopener noreferrer" className="block">
-            <button className="w-full py-4 bg-white text-black rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-200 transition">
+          <a href="https://tidycal.com/salesautomateiq" target="_blank" rel="noopener noreferrer" className="block" data-testid="modal-cta-link">
+            <button className="w-full py-4 bg-white text-black rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-200 transition" data-testid="modal-cta-button">
               Get This For Your Business <ArrowRight className="w-5 h-5" />
             </button>
           </a>
