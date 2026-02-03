@@ -1,7 +1,7 @@
 # Ukiyo Productions - Premium Brand Website
 
 ## Project Overview
-A premium, high-end brand website for Ukiyo Productions - a creative branding and content activation agency. The design is inspired by wearemotto.com with a unique "black and white marble lava lamp" aesthetic featuring dynamic, scroll-triggered animations.
+A premium, high-end brand website for Ukiyo Productions - a creative branding and content activation agency. The design features a unique "black and white marble lava lamp" aesthetic with dynamic, scroll-triggered animations inspired by wearemotto.com.
 
 ## Tech Stack
 - **Frontend:** React 18 with React Router DOM
@@ -13,42 +13,81 @@ A premium, high-end brand website for Ukiyo Productions - a creative branding an
 
 ## Current State: Frontend-Only (Mock Data)
 
+### Service Categories (6)
+1. **Brand Strategy** - Company Agent Builder, Partnership & Collaboration Engine
+2. **AI Automations** - AI Revenue Concierge Chatbot
+3. **Brand Identity** - Graphic Design & Brand Identity
+4. **Digital Experience** - Website & Web Development, Mobile & App Development
+5. **Content Production** - Monthly Content Calendar, Pinterest SEO Services, SEO Blog Services
+6. **Growth Marketing** - Klaviyo Flows Services, Paid Ads Creative System, Virtual Assistance
+
 ### Implemented Pages
 
 #### Home Page (`/`)
-- **HeroSection:** Full-screen hero with animated canvas marble/lava lamp effect, mouse-tracking blob, gradient text, dual CTAs
-- **MarqueeLogos:** Infinite scrolling brand logos (two rows, opposite directions)
-- **BigStatement:** Large quote section with gradient text animation
-- **ServicesSection:** 6 service cards with icons, hover effects, and staggered reveal
-- **WorkSection:** 2 featured case studies + 2 smaller project cards
-- **StatsSection:** 4 animated counters with number animations
-- **TestimonialsSection:** Carousel with 4 testimonials, prev/next navigation, dot indicators
-- **AboutSection:** Company intro with team image, floating stat cards, CTA
+- HeroSection with animated canvas marble/lava lamp effect
+- MarqueeLogos - infinite scrolling brand logos
+- BigStatement - large quote section
+- ServicesSection - 6 service preview cards
+- WorkSection - case study showcase
+- StatsSection - 4 animated counters
+- TestimonialsSection - carousel with 4 testimonials
+- AboutSection - company intro
 
 #### Services Page (`/services`)
-- **ServicesHero:** Full-screen hero with animated canvas, giant "SERVICES" background text
-- **ServicesIntro:** Two-column layout with mission statement and CTA
-- **ServicesGrid:** 6 detailed service cards with features, icons, hover states
-- **ProgramsSection:** 3 engagement model cards (Launch, Scale, Transform)
-- **ProcessSection:** 4-step timeline with icons
+- ServicesHero - animated canvas background
+- ServicesIntro - two-column layout
+- ServicesCategoryGrid - 6 categories with 12 service links
+- ProgramsSection - 3 engagement models
+- ProcessSection - 4-step timeline
 
-#### Work Page (`/work`)
-- Case study cards with images, category tags, results
+#### Service Detail Pages (12 pages)
+Each service has a dedicated landing page at `/services/:serviceId`:
 
-#### About Page (`/about`)
-- Team member profiles, company story, values
+**Brand Strategy:**
+- `/services/company-agent-builder` - Company Agent Builder
+- `/services/partnership-collaboration` - Partnership & Collaboration Engine
 
-#### Blog Page (`/blog`)
-- Blog post cards with categories, dates, read times
+**AI Automations:**
+- `/services/ai-revenue-concierge` - AI Revenue Concierge Chatbot
 
-#### Contact Page (`/contact`)
-- Contact form, company info, locations
+**Brand Identity:**
+- `/services/graphic-design` - Graphic Design & Brand Identity
 
-### Layout Components
-- **Navbar:** Fixed header with logo, navigation links, mobile menu (hamburger), CTA button
-- **Footer:** Large CTA section, 4-column link grid, social icons, copyright
-- **PageTransition:** Framer Motion page enter/exit animations
-- **SmoothScroll:** Smooth scrolling behavior wrapper
+**Digital Experience:**
+- `/services/web-development` - Website & Web Development
+- `/services/mobile-app-development` - Mobile & App Development
+
+**Content Production:**
+- `/services/monthly-content-calendar` - Monthly Content Calendar
+- `/services/pinterest-seo` - Pinterest SEO Services
+- `/services/seo-blog` - SEO Blog Services
+
+**Growth Marketing:**
+- `/services/klaviyo-flows` - Klaviyo Flows Services
+- `/services/paid-ads-creative` - Paid Ads Creative System
+- `/services/virtual-assistance` - Virtual Assistance & Admin Support
+
+**Each Service Detail Page Includes:**
+- HeroSection with canvas animation, category badge, title, CTAs
+- StatsSection with 4 metric cards
+- DescriptionSection - overview and detailed description
+- FeaturesSection - 6 feature cards with checkmarks
+- ProcessSection - 6-step delivery timeline
+- TestimonialSection - client quote
+- UseCasesSection - 6 use case tags
+- PricingSection - starting price and includes
+- CTASection - final call-to-action
+
+#### Other Pages
+- Work Page (`/work`) - Case study showcase
+- About Page (`/about`) - Team and company story
+- Blog Page (`/blog`) - Blog posts
+- Contact Page (`/contact`) - Contact form
+
+### Navigation
+- Fixed navbar with logo, navigation links, CTA button
+- **Services Mega Dropdown** - Shows all 12 services under 6 categories on hover
+- Mobile hamburger menu
 
 ## Design System
 
@@ -59,85 +98,75 @@ A premium, high-end brand website for Ukiyo Productions - a creative branding an
 - Borders: White at 5-10% opacity
 - Backgrounds: White at 1-5% opacity
 
-### Typography
-- Headings: Space Grotesk
-- Body: Inter
-- Sizes: Responsive clamp values
-
 ### Animations
 - Canvas-based marble/lava lamp effect (radial gradients)
-- Framer Motion whileInView triggers
-- Staggered reveal for cards
+- Framer Motion whileInView scroll triggers
+- Staggered card reveals
 - Number counter animations
 - Carousel transitions
-- Hover state micro-interactions
 
-## Data Structure (Mock)
-Located at `/app/frontend/src/data/mock.js`:
-- `companyInfo`: Company details, taglines, locations
-- `services`: 6 services with features, images
-- `caseStudies`: 4 portfolio projects with results
-- `testimonials`: 5 client testimonials
-- `stats`: 5 key metrics
-- `clients`: 8 brand logos
-- `teamMembers`: 4 team profiles
-- `blogPosts`: 3 sample posts
-- `navigation`: 6 nav items
-- `footerLinks`: Services, Company, Social links
+## Data Structure
+All data is mocked in:
+- `/app/frontend/src/data/mock.js` - General site content
+- `/app/frontend/src/data/serviceDetails.js` - All 12 service details
 
 ## Known Constraints
-- Babel plugin (`visual-edits/babel-metadata-plugin.js`) causes stack overflow with complex nested JSX structures
-- Solution: Use explicit JSX instead of `.map()` loops for animated components
+- Babel plugin (`visual-edits/babel-metadata-plugin.js`) causes stack overflow with complex JSX
+- Solution: Use explicit JSX instead of `.map()` loops in animated components
 
 ## Completed (December 2025)
 - [x] Multi-page React application with routing
 - [x] Home page with all sections and animations
-- [x] Services page with all sections and animations
+- [x] Services page with category grid
+- [x] **12 Service Detail Pages** with full content
+- [x] **Services Mega Dropdown** in navbar
 - [x] Work, About, Blog, Contact pages
 - [x] Responsive navbar with mobile menu
 - [x] Footer with CTA and link columns
 - [x] Marble lava lamp canvas animation
-- [x] Scroll-triggered animations
-- [x] Testimonials carousel
-- [x] Animated stat counters
-- [x] All pages tested and working
+- [x] All pages tested (100% pass rate)
 
 ## Future Tasks (Backlog)
 - [ ] Backend API integration (FastAPI)
 - [ ] MongoDB database setup
 - [ ] CMS for content management
 - [ ] Contact form backend
+- [ ] Individual case study detail pages
 - [ ] Blog post detail pages
-- [ ] Case study detail pages
 - [ ] SEO optimization
-- [ ] Performance optimization
 - [ ] Analytics integration
 
 ## File Structure
 ```
-/app
-├── frontend/
-│   ├── src/
-│   │   ├── App.js                    # Main app with routing
-│   │   ├── index.css                 # Global styles
-│   │   ├── components/
-│   │   │   ├── layout/               # Navbar, Footer, PageTransition, SmoothScroll
-│   │   │   ├── shared/               # Shared components
-│   │   │   └── ui/                   # Shadcn UI components
-│   │   ├── data/
-│   │   │   └── mock.js               # All mock data
-│   │   └── pages/
-│   │       ├── Home/                 # 8 section components
-│   │       ├── Services/             # 5 section components
-│   │       ├── Work/                 # Work page components
-│   │       ├── About/                # About page components
-│   │       ├── Blog/                 # Blog page components
-│   │       └── Contact/              # Contact page components
-│   └── package.json
-└── backend/
-    ├── server.py                     # FastAPI server (not yet integrated)
-    └── requirements.txt
+/app/frontend/src/
+├── App.js                          # Main routing
+├── index.css                       # Global styles
+├── components/
+│   ├── layout/                     # Navbar, Footer, PageTransition
+│   └── ui/                         # Shadcn UI components
+├── data/
+│   ├── mock.js                     # General mock data
+│   └── serviceDetails.js           # 12 service definitions
+└── pages/
+    ├── Home/                       # 8 section components
+    ├── Services/
+    │   ├── ServicesPage.jsx
+    │   ├── ServicesHero.jsx
+    │   ├── ServicesIntro.jsx
+    │   ├── ServicesCategoryGrid.jsx
+    │   ├── ProgramsSection.jsx
+    │   ├── ProcessSection.jsx
+    │   └── details/
+    │       └── ServiceDetailPage.jsx  # Dynamic detail page
+    ├── Work/
+    ├── About/
+    ├── Blog/
+    └── Contact/
 ```
 
 ## Preview URL
 https://ukiyo-motion.preview.emergentagent.com
+
+## Test Reports
+- `/app/test_reports/iteration_1.json` - Initial Home/Services test (PASS)
+- `/app/test_reports/iteration_2.json` - 12 Service pages test (PASS)
