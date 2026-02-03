@@ -82,7 +82,7 @@ Each service has a dedicated landing page at `/services/:serviceId`:
 - ProcessSection - 6-step delivery timeline
 - **3-Tier Pricing Section** - Essential/Professional/Enterprise with features and "Most Popular" badge
 - TestimonialSection - client quote with image
-- UseCasesSection - 8 use case tags
+- **4D Interactive Use Cases** - 8 clickable cards with popup modals showing title, description, benefits, results, CTA
 - **FAQs Section** - 6 expandable accordion questions with answers
 - **Related Services Section** - 3 linked service cards
 - CTASection - final call-to-action with booking link
