@@ -31,12 +31,15 @@ const CaseStudyCard = ({ study, index }) => {
             </h3>
             <p className="text-white/60 mb-4 line-clamp-2">{study.description}</p>
             
-            <div className="flex flex-wrap gap-4">
-              {study.results.map((result, i) => (
-                <span key={i} className="text-sm text-white/50 bg-white/5 px-3 py-1 rounded-full">
-                  {result}
+            <div className="flex flex-wrap gap-2">
+              <span className="text-sm text-white/50 bg-white/5 px-3 py-1 rounded-full">
+                {study.results[0]}
+              </span>
+              {study.results[1] && (
+                <span className="text-sm text-white/50 bg-white/5 px-3 py-1 rounded-full">
+                  {study.results[1]}
                 </span>
-              ))}
+              )}
             </div>
           </div>
 

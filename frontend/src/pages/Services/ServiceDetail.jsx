@@ -3,6 +3,15 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+const FeatureItem = ({ feature }) => (
+  <div className="flex items-center gap-3">
+    <div className="w-6 h-6 rounded-full bg-violet-500/20 flex items-center justify-center flex-shrink-0">
+      <Check className="w-3 h-3 text-violet-400" />
+    </div>
+    <span className="text-white/70">{feature}</span>
+  </div>
+);
+
 const ServiceDetail = ({ service, index, isReversed }) => {
   return (
     <section
@@ -38,14 +47,10 @@ const ServiceDetail = ({ service, index, isReversed }) => {
             </p>
 
             <div className="grid sm:grid-cols-2 gap-4 mb-10">
-              {service.features.map((feature, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <div className="w-6 h-6 rounded-full bg-violet-500/20 flex items-center justify-center flex-shrink-0">
-                    <Check className="w-3 h-3 text-violet-400" />
-                  </div>
-                  <span className="text-white/70">{feature}</span>
-                </div>
-              ))}
+              <FeatureItem feature={service.features[0]} />
+              <FeatureItem feature={service.features[1]} />
+              <FeatureItem feature={service.features[2]} />
+              <FeatureItem feature={service.features[3]} />
             </div>
 
             <Link to="/contact">
@@ -76,7 +81,7 @@ const ServiceDetail = ({ service, index, isReversed }) => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-white font-semibold">{service.title}</p>
-                    <p className="text-white/50 text-sm">{service.features.length} core capabilities</p>
+                    <p className="text-white/50 text-sm">4 core capabilities</p>
                   </div>
                   <div className="w-10 h-10 rounded-full bg-violet-500/20 flex items-center justify-center">
                     <ArrowUpRight className="w-4 h-4 text-violet-400" />
