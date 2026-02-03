@@ -71,6 +71,7 @@ const UseCaseModal = ({ useCase, onClose }) => {
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex items-center justify-center p-6"
       onClick={onClose}
+      data-testid="use-case-modal"
     >
       <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
       
