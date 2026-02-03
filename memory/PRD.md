@@ -165,7 +165,7 @@ All data is mocked in:
 ```
 
 ## Preview URL
-https://ukiyo-motion.preview.emergentagent.com
+https://ukiyo-premium.preview.emergentagent.com
 
 ## Test Reports
 - `/app/test_reports/iteration_1.json` - Initial Home/Services test (PASS)
