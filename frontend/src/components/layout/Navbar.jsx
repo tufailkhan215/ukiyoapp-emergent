@@ -115,18 +115,10 @@ const Navbar = () => {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full text-sm font-semibold overflow-hidden relative"
+                  className="group flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full text-sm font-semibold hover:bg-violet-500 hover:text-white transition-colors duration-300"
                 >
-                  <span className="relative z-10">Start Project</span>
-                  <ArrowUpRight className="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-violet-500 to-fuchsia-500"
-                    initial={{ x: '-100%' }}
-                    whileHover={{ x: 0 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-r from-violet-500 to-fuchsia-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <span className="relative z-10 group-hover:text-white transition-colors">Start Project</span>
+                  Start Project
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </motion.button>
               </Link>
             </div>
