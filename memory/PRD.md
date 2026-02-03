@@ -151,7 +151,7 @@ Each at `/services/:serviceId` with white theme styling
 - [ ] Analytics integration
 
 ## Preview URL
-https://trippie-web-revamp.preview.emergentagent.com
+https://marble-ukiyo.preview.emergentagent.com
 
 ## Test Reports
 - `/app/test_reports/iteration_6.json` - 4D Use Cases validation (100% PASS)
