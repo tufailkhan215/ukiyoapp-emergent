@@ -147,3 +147,156 @@ img {
         linear-gradient(225deg, transparent 40%, rgba(255,255,255,0.015) 45%, transparent 50%);
     background-size: 200px 200px;
 }
+
+/* Dynamic Liquid Marble Background */
+@keyframes liquidFlow {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg) scale(1);
+        filter: blur(120px);
+    }
+    25% { 
+        transform: translateY(-20px) rotate(5deg) scale(1.1);
+        filter: blur(140px);
+    }
+    50% { 
+        transform: translateY(-40px) rotate(-5deg) scale(0.95);
+        filter: blur(100px);
+    }
+    75% { 
+        transform: translateY(-20px) rotate(3deg) scale(1.05);
+        filter: blur(130px);
+    }
+}
+
+@keyframes orbitGlow {
+    0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.03; transform: scale(1); }
+    50% { opacity: 0.08; transform: scale(1.2); }
+}
+
+.liquid-marble {
+    position: relative;
+    overflow: hidden;
+}
+
+.liquid-marble::before,
+.liquid-marble::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.liquid-marble::before {
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.05), transparent 70%);
+    top: -20%;
+    left: -20%;
+    animation: liquidFlow 20s ease-in-out infinite;
+}
+
+.liquid-marble::after {
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.03), transparent 60%);
+    bottom: -20%;
+    right: -20%;
+    animation: liquidFlow 25s ease-in-out infinite reverse;
+}
+
+/* Glass morphism cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Shimmer effect for buttons */
+.shimmer-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%
+    );
+    transform: rotate(30deg);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) rotate(30deg); }
+    100% { transform: translateX(100%) rotate(30deg); }
+}
+
+/* Enhanced text glow */
+.text-glow {
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+/* Animated border */
+.animated-border {
+    position: relative;
+}
+
+.animated-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.2),
+        transparent 40%,
+        transparent 60%,
+        rgba(255, 255, 255, 0.2)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderRotate 4s linear infinite;
+}
+
+@keyframes borderRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Floating particles */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: floatParticle 15s ease-in-out infinite;
+}
+
+@keyframes floatParticle {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translateY(-200px) translateX(50px); opacity: 0.5; }
+    90% { opacity: 0; }
+}
