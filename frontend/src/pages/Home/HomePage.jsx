@@ -19,7 +19,7 @@ import AssholesPopup from './AssholesPopup';
 const HomePage = () => {
   return (
     <PageTransition>
-      <main className="bg-[#fafafa]">
+      <main className="bg-black">
         <HeroSection />
         <MarqueeLogos />
         <BigStatement />
