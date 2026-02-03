@@ -15,7 +15,7 @@ const BlogCategoryCard = ({ category, index }) => {
       className="group relative"
     >
       <Link to={category.link}>
-        <div className="relative aspect-[16/10] overflow-hidden shadow-lg">
+        <div className="relative aspect-[16/10] overflow-hidden glass-card">
           <motion.img
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.6 }}
@@ -23,7 +23,7 @@ const BlogCategoryCard = ({ category, index }) => {
             alt={category.title}
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
           
           {/* Content */}
           <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -50,24 +50,24 @@ const FeaturedArticle = ({ article }) => (
     className="group relative"
   >
     <Link to={`/blog/${article.slug}`}>
-      <div className="grid lg:grid-cols-2 gap-8 items-center bg-white shadow-sm border border-black/5 overflow-hidden">
+      <div className="grid lg:grid-cols-2 gap-8 items-center glass-card overflow-hidden">
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
             src={article.image}
             alt={article.title}
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
           />
-          <div className="absolute top-4 left-4 px-3 py-1 bg-black/80 backdrop-blur-sm rounded-full">
+          <div className="absolute top-4 left-4 px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full border border-white/10">
             <span className="text-xs text-white uppercase tracking-wider">{article.category}</span>
           </div>
         </div>
         <div className="p-8">
-          <span className="text-black/40 text-sm mb-4 block">{article.date} • {article.readTime}</span>
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-4 group-hover:text-black/80 transition-colors leading-tight">
+          <span className="text-white/40 text-sm mb-4 block">{article.date} • {article.readTime}</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 group-hover:text-white/80 transition-colors leading-tight">
             {article.title}
           </h2>
-          <p className="text-black/50 leading-relaxed mb-6">{article.excerpt}</p>
-          <div className="inline-flex items-center gap-2 text-black/60 group-hover:text-black transition-colors">
+          <p className="text-white/50 leading-relaxed mb-6">{article.excerpt}</p>
+          <div className="inline-flex items-center gap-2 text-white/60 group-hover:text-white transition-colors">
             <span className="text-sm uppercase tracking-wider">Read Article</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </div>
@@ -87,22 +87,22 @@ const ArticleCard = ({ article, index }) => (
     className="group"
   >
     <Link to={`/blog/${article.slug}`}>
-      <div className="relative aspect-[4/3] overflow-hidden mb-5 shadow-sm">
+      <div className="relative aspect-[4/3] overflow-hidden mb-5 glass-card">
         <img
           src={article.image}
           alt={article.title}
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-        <div className="absolute top-4 left-4 px-3 py-1 bg-black/80 backdrop-blur-sm rounded-full">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+        <div className="absolute top-4 left-4 px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full border border-white/10">
           <span className="text-xs text-white uppercase tracking-wider">{article.category}</span>
         </div>
       </div>
-      <span className="text-black/40 text-xs mb-2 block">{article.date} • {article.readTime}</span>
-      <h3 className="text-xl font-bold text-black mb-2 group-hover:text-black/80 transition-colors leading-tight">
+      <span className="text-white/40 text-xs mb-2 block">{article.date} • {article.readTime}</span>
+      <h3 className="text-xl font-bold text-white mb-2 group-hover:text-white/80 transition-colors leading-tight">
         {article.title}
       </h3>
-      <p className="text-black/40 text-sm leading-relaxed line-clamp-2">{article.excerpt}</p>
+      <p className="text-white/40 text-sm leading-relaxed line-clamp-2">{article.excerpt}</p>
     </Link>
   </motion.div>
 );
@@ -213,11 +213,9 @@ const BlogPage = () => {
 
   return (
     <PageTransition>
-      <main className="bg-[#fafafa] min-h-screen" data-testid="blog-page">
+      <main className="bg-black min-h-screen liquid-marble" data-testid="blog-page">
         {/* HERO */}
         <section ref={heroRef} className="relative min-h-[70vh] flex items-center overflow-hidden pt-32 pb-20">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.02),transparent_70%)]" />
-          
           <motion.div
             style={{ opacity: heroOpacity, scale: heroScale }}
             className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12"
@@ -228,16 +226,16 @@ const BlogPage = () => {
               transition={{ duration: 0.8 }}
               className="text-center"
             >
-              <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(Insights & Stories)</span>
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-black leading-[0.9] tracking-tight mb-8">
-                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-black via-black/70 to-black/40">
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(Insights & Stories)</span>
+              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[0.9] tracking-tight mb-8">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white via-white/70 to-white/40">
                   BLOGS &
                 </span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-black/80 via-black/50 to-black/20">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white/80 via-white/50 to-white/20">
                   LATEST ARTICLES
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-black/50 max-w-2xl mx-auto">
+              <p className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto">
                 Insights, inspiration, and innovation from the intersection of creativity, technology, and culture.
               </p>
             </motion.div>
@@ -246,16 +244,17 @@ const BlogPage = () => {
 
         {/* BLOG CATEGORIES */}
         <section className="relative py-24 lg:py-32">
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="mb-16"
             >
-              <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Explore Topics)</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-black">
-                Browse by <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Category</span>
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Explore Topics)</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-white">
+                Browse by <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Category</span>
               </h2>
             </motion.div>
             
@@ -269,18 +268,18 @@ const BlogPage = () => {
 
         {/* FEATURED ARTICLE */}
         <section className="relative py-24 lg:py-32">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="mb-16"
             >
-              <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Featured)</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-black">
-                Editor's <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Pick</span>
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Featured)</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-white">
+                Editor's <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Pick</span>
               </h2>
             </motion.div>
             
@@ -290,18 +289,18 @@ const BlogPage = () => {
 
         {/* RECENT ARTICLES */}
         <section className="relative py-24 lg:py-32">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="mb-16"
             >
-              <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Recent)</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-black">
-                Latest <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Articles</span>
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Recent)</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-white">
+                Latest <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Articles</span>
               </h2>
             </motion.div>
             
@@ -315,28 +314,28 @@ const BlogPage = () => {
 
         {/* NEWSLETTER CTA */}
         <section className="relative py-24 lg:py-32 overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.02),transparent_70%)]" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03),transparent_70%)]" />
           
-          <div className="relative max-w-[800px] mx-auto px-6 lg:px-12 text-center">
+          <div className="relative max-w-[800px] mx-auto px-6 lg:px-12 text-center z-10">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
                 Stay in the Loop
               </h2>
-              <p className="text-lg text-black/50 mb-10">
+              <p className="text-lg text-white/50 mb-10">
                 Get the latest insights on creativity, technology, and brand growth delivered to your inbox.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="flex-1 px-6 py-4 bg-white border border-black/10 rounded-full text-black placeholder:text-black/30 focus:outline-none focus:border-black/30 transition-colors shadow-sm"
+                  className="flex-1 px-6 py-4 bg-white/5 border border-white/10 rounded-full text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors backdrop-blur-sm"
                 />
-                <button className="px-8 py-4 bg-black text-white rounded-full font-semibold hover:bg-black/80 transition-colors">
+                <button className="px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition-colors">
                   Subscribe
                 </button>
               </div>
