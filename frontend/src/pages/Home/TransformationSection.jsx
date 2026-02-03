@@ -67,9 +67,9 @@ const TransformationSection = () => {
   const current = transformations[activeTab];
 
   return (
-    <section ref={ref} className="relative py-28 lg:py-40 bg-[#fafafa] overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(0,0,0,0.01),transparent_60%)]" />
+    <section ref={ref} className="relative py-28 lg:py-40 bg-black overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.02),transparent_60%)]" />
       
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         <motion.div
@@ -77,11 +77,11 @@ const TransformationSection = () => {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           className="text-center mb-16"
         >
-          <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-5">(Before & After)</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-6">
-            Real <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Transformations</span>
+          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-5">(Before & After)</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            Real <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Transformations</span>
           </h2>
-          <p className="text-lg text-black/50 max-w-2xl mx-auto">These aren't hypotheticals. These are actual results from real clients.</p>
+          <p className="text-lg text-white/50 max-w-2xl mx-auto">These aren't hypotheticals. These are actual results from real clients.</p>
         </motion.div>
 
         {/* Tabs */}
@@ -92,8 +92,8 @@ const TransformationSection = () => {
               onClick={() => setActiveTab(index)}
               className={`px-6 py-3 rounded-full text-sm font-medium transition-all ${
                 activeTab === index
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black/60 border border-black/10 hover:bg-black/[0.02] shadow-sm'
+                  ? 'bg-white text-black'
+                  : 'bg-white/5 text-white/60 border border-white/10 hover:bg-white/10'
               }`}
             >
               {t.company}
@@ -111,8 +111,8 @@ const TransformationSection = () => {
           >
             <div className="grid lg:grid-cols-3 gap-8">
               {/* Before */}
-              <div className="p-8 border border-red-500/20 bg-white shadow-sm">
-                <h3 className="text-red-500 font-semibold mb-6 flex items-center gap-2">
+              <div className="glass-card p-8 border-l-2 border-red-500/50">
+                <h3 className="text-red-400 font-semibold mb-6 flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-red-500" />
                   BEFORE UKIYO
                 </h3>
@@ -125,14 +125,14 @@ const TransformationSection = () => {
               {/* Arrow */}
               <div className="hidden lg:flex items-center justify-center">
                 <div className="flex flex-col items-center">
-                  <ArrowRight className="w-12 h-12 text-black/20 mb-4" />
-                  <span className="text-black/40 text-sm">In {current.timeline}</span>
+                  <ArrowRight className="w-12 h-12 text-white/20 mb-4" />
+                  <span className="text-white/40 text-sm">In {current.timeline}</span>
                 </div>
               </div>
 
               {/* After */}
-              <div className="p-8 border border-green-500/20 bg-white shadow-sm">
-                <h3 className="text-green-600 font-semibold mb-6 flex items-center gap-2">
+              <div className="glass-card p-8 border-l-2 border-green-500/50">
+                <h3 className="text-green-400 font-semibold mb-6 flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-green-500" />
                   AFTER UKIYO
                 </h3>
@@ -149,10 +149,10 @@ const TransformationSection = () => {
               transition={{ delay: 0.3 }}
               className="mt-12 text-center"
             >
-              <blockquote className="text-2xl text-black/60 italic max-w-2xl mx-auto">
+              <blockquote className="text-2xl text-white/60 italic max-w-2xl mx-auto">
                 "{current.quote}"
               </blockquote>
-              <p className="text-black/40 mt-4">{current.company} • {current.industry}</p>
+              <p className="text-white/40 mt-4">{current.company} • {current.industry}</p>
             </motion.div>
           </motion.div>
         </AnimatePresence>
@@ -162,12 +162,12 @@ const TransformationSection = () => {
 };
 
 const MetricItem = ({ icon: Icon, label, value, color }) => (
-  <div className="flex items-center justify-between py-3 border-b border-black/[0.05] last:border-0">
+  <div className="flex items-center justify-between py-3 border-b border-white/[0.05] last:border-0">
     <div className="flex items-center gap-3">
-      <Icon className={`w-4 h-4 ${color === 'green' ? 'text-green-600' : 'text-red-500'}`} />
-      <span className="text-black/50 text-sm">{label}</span>
+      <Icon className={`w-4 h-4 ${color === 'green' ? 'text-green-400' : 'text-red-400'}`} />
+      <span className="text-white/50 text-sm">{label}</span>
     </div>
-    <span className={`font-bold ${color === 'green' ? 'text-green-600' : 'text-red-500'}`}>{value}</span>
+    <span className={`font-bold ${color === 'green' ? 'text-green-400' : 'text-red-400'}`}>{value}</span>
   </div>
 );
 
