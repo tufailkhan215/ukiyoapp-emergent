@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,8 +11,8 @@ body {
         "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #000000;
-    color: #ffffff;
+    background-color: #fafafa;
+    color: #0a0a0a;
     overflow-x: hidden;
 }
 
@@ -26,32 +26,37 @@ h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', 'Inter', sans-serif;
 }
 
+/* Elegant serif accent */
+.font-serif-accent {
+    font-family: 'Playfair Display', serif;
+}
+
 @layer base {
   :root {
-        --background: 0 0% 0%;
-        --foreground: 0 0% 100%;
-        --card: 0 0% 5%;
-        --card-foreground: 0 0% 100%;
-        --popover: 0 0% 5%;
-        --popover-foreground: 0 0% 100%;
-        --primary: 263 70% 50%;
-        --primary-foreground: 0 0% 100%;
-        --secondary: 0 0% 10%;
-        --secondary-foreground: 0 0% 100%;
-        --muted: 0 0% 15%;
-        --muted-foreground: 0 0% 60%;
-        --accent: 292 84% 60%;
-        --accent-foreground: 0 0% 100%;
+        --background: 0 0% 98%;
+        --foreground: 0 0% 4%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 4%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 4%;
+        --primary: 0 0% 9%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 0 0% 96%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 0 0% 96%;
+        --muted-foreground: 0 0% 45%;
+        --accent: 0 0% 96%;
+        --accent-foreground: 0 0% 9%;
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 15%;
-        --input: 0 0% 15%;
-        --ring: 263 70% 50%;
-        --chart-1: 263 70% 50%;
-        --chart-2: 292 84% 60%;
-        --chart-3: 330 80% 60%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
+        --border: 0 0% 90%;
+        --input: 0 0% 90%;
+        --ring: 0 0% 9%;
+        --chart-1: 0 0% 20%;
+        --chart-2: 0 0% 40%;
+        --chart-3: 0 0% 60%;
+        --chart-4: 0 0% 80%;
+        --chart-5: 0 0% 90%;
         --radius: 0.75rem;
     }
 }
@@ -78,11 +83,37 @@ img {
 
 /* Focus styles */
 *:focus-visible {
-    outline: 2px solid hsl(263 70% 50%);
+    outline: 2px solid hsl(0 0% 9%);
     outline-offset: 2px;
 }
 
 /* Remove tap highlight on mobile */
 * {
     -webkit-tap-highlight-color: transparent;
+}
+
+/* Grain texture overlay */
+.grain-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+}
+
+/* Smooth scroll indicator animation */
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(8px); }
+}
+
+.scroll-indicator {
+    animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* Custom selection color */
+::selection {
+    background-color: #0a0a0a;
+    color: #fafafa;
 }
