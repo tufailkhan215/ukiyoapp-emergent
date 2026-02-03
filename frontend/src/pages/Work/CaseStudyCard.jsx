@@ -1,24 +1,15 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const CaseStudyCard = ({ study, index }) => {
-  const cardRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ['start end', 'center center']
-  });
-
-  const scale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [50, 0]);
-
   return (
     <motion.div
-      ref={cardRef}
-      style={{ scale, y }}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
     >
       <Link to="/work" className="group block">
         <div className="relative aspect-[16/10] rounded-2xl lg:rounded-3xl overflow-hidden mb-6">

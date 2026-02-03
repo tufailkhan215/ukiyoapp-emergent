@@ -1,21 +1,11 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const ServiceDetail = ({ service, index, isReversed }) => {
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start']
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  const imageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.2, 1, 0.9]);
-
   return (
     <section
-      ref={sectionRef}
       id={service.title.toLowerCase().replace(/\s+/g, '-')}
       className="relative py-24 lg:py-32 border-t border-white/10"
     >
@@ -25,6 +15,7 @@ const ServiceDetail = ({ service, index, isReversed }) => {
             initial={{ opacity: 0, x: isReversed ? 50 : -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
             className={isReversed ? 'lg:order-2' : ''}
           >
             <div className="flex items-center gap-4 mb-6">
@@ -69,22 +60,19 @@ const ServiceDetail = ({ service, index, isReversed }) => {
             initial={{ opacity: 0, x: isReversed ? -50 : 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
             className={isReversed ? 'lg:order-1' : ''}
           >
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden group">
-              <motion.img
+              <img
                 src={service.image}
                 alt={service.title}
-                style={{ scale: imageScale }}
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               <div className="absolute inset-0 bg-violet-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               
-              <motion.div
-                style={{ y }}
-                className="absolute bottom-6 left-6 right-6 bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl p-5"
-              >
+              <div className="absolute bottom-6 left-6 right-6 bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-white font-semibold">{service.title}</p>
@@ -94,7 +82,7 @@ const ServiceDetail = ({ service, index, isReversed }) => {
                     <ArrowUpRight className="w-4 h-4 text-violet-400" />
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>
