@@ -1,6 +1,6 @@
 import React from 'react';
 import PageTransition from '../../components/layout/PageTransition';
-import ServiceHero from './ServiceHero';
+import ServicesHero from './ServicesHero';
 import ServicesIntro from './ServicesIntro';
 import ServicesGrid from './ServicesGrid';
 import ProgramsSection from './ProgramsSection';
@@ -10,7 +10,7 @@ const ServicesPage = () => {
   return (
     <PageTransition>
       <main className="bg-black">
-        <ServiceHero />
+        <ServicesHero />
         <ServicesIntro />
         <ServicesGrid />
         <ProgramsSection />
