@@ -17,7 +17,7 @@ import AboutSection from './AboutSection';
 const HomePage = () => {
   return (
     <PageTransition>
-      <main className="bg-black">
+      <main className="bg-[#fafafa]">
         <HeroSection />
         <MarqueeLogos />
         <BigStatement />
