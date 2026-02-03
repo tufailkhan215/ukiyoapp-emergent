@@ -58,9 +58,9 @@ const TestimonialsSection = () => {
   const t = testimonials[current];
 
   return (
-    <section ref={sectionRef} className="relative py-28 lg:py-40 bg-[#fafafa] overflow-hidden" data-testid="testimonials-section">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.01),transparent_70%)]" />
+    <section ref={sectionRef} className="relative py-28 lg:py-40 bg-black overflow-hidden" data-testid="testimonials-section">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.02),transparent_70%)]" />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-12">
         <motion.div
@@ -69,23 +69,23 @@ const TestimonialsSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-5">(What Leaders Say)</span>
-          <h2 className="text-4xl md:text-5xl font-bold text-black">
-            Client <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">praise</span>
+          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-5">(What Leaders Say)</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white">
+            Client <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">praise</span>
           </h2>
         </motion.div>
 
         <div className="relative">
           <button
             onClick={() => paginate(-1)}
-            className="absolute -left-2 lg:-left-16 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white border border-black/[0.08] flex items-center justify-center text-black/40 hover:text-black hover:bg-black/[0.02] hover:border-black/20 transition-all duration-500 shadow-sm"
+            className="absolute -left-2 lg:-left-16 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-card flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-all duration-500"
             data-testid="testimonial-prev"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={() => paginate(1)}
-            className="absolute -right-2 lg:-right-16 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white border border-black/[0.08] flex items-center justify-center text-black/40 hover:text-black hover:bg-black/[0.02] hover:border-black/20 transition-all duration-500 shadow-sm"
+            className="absolute -right-2 lg:-right-16 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-card flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-all duration-500"
             data-testid="testimonial-next"
           >
             <ChevronRight className="w-5 h-5" />
@@ -100,24 +100,23 @@ const TestimonialsSection = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="relative bg-white border border-black/[0.05] p-8 lg:p-14 shadow-sm"
+                className="relative glass-card p-8 lg:p-14"
               >
-                <Quote className="absolute top-8 right-8 w-16 h-16 text-black/[0.03]" />
+                <Quote className="absolute top-8 right-8 w-16 h-16 text-white/[0.05]" />
 
                 <div className="grid lg:grid-cols-4 gap-8 items-center">
                   <div className="relative lg:col-span-1">
-                    <div className="aspect-square overflow-hidden max-w-[200px]">
+                    <div className="aspect-square overflow-hidden max-w-[200px] border border-white/10">
                       <img src={t.image} alt={t.name} className="w-full h-full object-cover grayscale" />
                     </div>
-                    <div className="absolute inset-0 border border-black/10 max-w-[200px]" />
                   </div>
 
                   <div className="lg:col-span-3">
-                    <blockquote className="text-lg lg:text-xl xl:text-2xl text-black font-medium leading-relaxed mb-8">
+                    <blockquote className="text-lg lg:text-xl xl:text-2xl text-white font-medium leading-relaxed mb-8">
                       "{t.quote}"
                     </blockquote>
-                    <p className="text-black font-semibold">{t.name}</p>
-                    <p className="text-black/40 text-sm">{t.role}, {t.company}</p>
+                    <p className="text-white font-semibold">{t.name}</p>
+                    <p className="text-white/40 text-sm">{t.role}, {t.company}</p>
                   </div>
                 </div>
               </motion.div>
@@ -125,14 +124,14 @@ const TestimonialsSection = () => {
           </div>
 
           <div className="flex justify-center gap-2 mt-8">
-            <button onClick={() => { setDirection(-1); setCurrent(0); }} className={`h-1 rounded-full transition-all duration-500 ${current === 0 ? 'w-10 bg-black' : 'w-3 bg-black/20 hover:bg-black/40'}`} />
-            <button onClick={() => { setDirection(current < 1 ? 1 : -1); setCurrent(1); }} className={`h-1 rounded-full transition-all duration-500 ${current === 1 ? 'w-10 bg-black' : 'w-3 bg-black/20 hover:bg-black/40'}`} />
-            <button onClick={() => { setDirection(current < 2 ? 1 : -1); setCurrent(2); }} className={`h-1 rounded-full transition-all duration-500 ${current === 2 ? 'w-10 bg-black' : 'w-3 bg-black/20 hover:bg-black/40'}`} />
-            <button onClick={() => { setDirection(1); setCurrent(3); }} className={`h-1 rounded-full transition-all duration-500 ${current === 3 ? 'w-10 bg-black' : 'w-3 bg-black/20 hover:bg-black/40'}`} />
+            <button onClick={() => { setDirection(-1); setCurrent(0); }} className={`h-1 rounded-full transition-all duration-500 ${current === 0 ? 'w-10 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`} />
+            <button onClick={() => { setDirection(current < 1 ? 1 : -1); setCurrent(1); }} className={`h-1 rounded-full transition-all duration-500 ${current === 1 ? 'w-10 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`} />
+            <button onClick={() => { setDirection(current < 2 ? 1 : -1); setCurrent(2); }} className={`h-1 rounded-full transition-all duration-500 ${current === 2 ? 'w-10 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`} />
+            <button onClick={() => { setDirection(1); setCurrent(3); }} className={`h-1 rounded-full transition-all duration-500 ${current === 3 ? 'w-10 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`} />
           </div>
 
-          <div className="absolute bottom-0 right-0 text-sm text-black/30">
-            <span className="text-black font-medium">{String(current + 1).padStart(2, '0')}</span>
+          <div className="absolute bottom-0 right-0 text-sm text-white/30">
+            <span className="text-white font-medium">{String(current + 1).padStart(2, '0')}</span>
             <span className="mx-2">—</span>
             <span>{String(testimonials.length).padStart(2, '0')}</span>
           </div>
