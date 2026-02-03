@@ -178,7 +178,7 @@ All data is mocked in:
 ```
 
 ## Preview URL
-https://ukiyo-premium.preview.emergentagent.com
+https://trippie-web-revamp.preview.emergentagent.com
 
 ## Test Reports
 - `/app/test_reports/iteration_1.json` - Initial Home/Services test (PASS)
