@@ -1,42 +1,26 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { testimonials } from '../../data/mock';
 
 const TestimonialsSection = () => {
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(0);
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start']
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
 
   const slideVariants = {
     enter: (direction) => ({
-      x: direction > 0 ? 500 : -500,
+      x: direction > 0 ? 300 : -300,
       opacity: 0,
-      scale: 0.95
     }),
     center: {
       x: 0,
       opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1]
-      }
+      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
     },
     exit: (direction) => ({
-      x: direction < 0 ? 500 : -500,
+      x: direction < 0 ? 300 : -300,
       opacity: 0,
-      scale: 0.95,
-      transition: {
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1]
-      }
+      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
     })
   };
 
@@ -51,69 +35,58 @@ const TestimonialsSection = () => {
   };
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      paginate(1);
-    }, 6000);
+    const timer = setInterval(() => paginate(1), 7000);
     return () => clearInterval(timer);
   }, []);
 
   const currentTestimonial = testimonials[current];
 
   return (
-    <section ref={sectionRef} className="relative py-32 lg:py-48 bg-black overflow-hidden">
+    <section className="relative py-32 lg:py-48 bg-black overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(120,50,255,0.08),transparent_70%)]" />
-        <motion.div
-          style={{ y }}
-          className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-violet-500/5 blur-[100px]"
-        />
-        <motion.div
-          style={{ y: useTransform(scrollYProgress, [0, 1], [-100, 100]) }}
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-fuchsia-500/5 blur-[100px]"
-        />
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.02),transparent_70%)]" />
       </div>
 
-      <div className="relative z-10 max-w-[1800px] mx-auto px-6 lg:px-12">
-        {/* Section Header */}
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
-          <span className="inline-block text-sm font-medium text-violet-400 tracking-wider uppercase mb-4">
-            Testimonials
+          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">
+            (Praise from Clients)
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.1]">
-            Praise from
-            <br />
-            <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
-              our clients
-            </span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white">
+            What leaders say
           </h2>
         </motion.div>
 
-        {/* Testimonial Carousel */}
-        <div className="relative max-w-5xl mx-auto">
-          {/* Navigation Buttons */}
-          <button
-            onClick={() => paginate(-1)}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-20 z-20 w-12 h-12 lg:w-16 lg:h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all"
-          >
-            <ChevronLeft className="w-5 h-5 lg:w-6 lg:h-6" />
-          </button>
-          <button
-            onClick={() => paginate(1)}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-20 z-20 w-12 h-12 lg:w-16 lg:h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all"
-          >
-            <ChevronRight className="w-5 h-5 lg:w-6 lg:h-6" />
-          </button>
+        {/* Testimonial */}
+        <div className="relative">
+          {/* Navigation */}
+          <div className="absolute -left-4 lg:-left-20 top-1/2 -translate-y-1/2 z-20">
+            <button
+              onClick={() => paginate(-1)}
+              className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="absolute -right-4 lg:-right-20 top-1/2 -translate-y-1/2 z-20">
+            <button
+              onClick={() => paginate(1)}
+              className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
 
           {/* Testimonial Card */}
-          <div className="relative overflow-hidden">
+          <div className="overflow-hidden">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={current}
@@ -122,47 +95,45 @@ const TestimonialsSection = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="relative bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 rounded-3xl p-8 lg:p-16"
+                className="relative bg-white/[0.02] border border-white/[0.05] p-10 lg:p-16"
               >
                 {/* Quote Icon */}
-                <div className="absolute top-8 right-8 lg:top-12 lg:right-12">
-                  <Quote className="w-12 h-12 lg:w-20 lg:h-20 text-violet-500/20" />
-                </div>
+                <Quote className="absolute top-10 right-10 w-16 h-16 text-white/[0.03]" />
 
-                {/* Stars */}
-                <div className="flex gap-1 mb-8">
-                  {[...Array(currentTestimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-                  ))}
-                </div>
-
-                {/* Quote */}
-                <blockquote className="text-xl md:text-2xl lg:text-3xl text-white font-medium leading-relaxed mb-10">
-                  "{currentTestimonial.quote}"
-                </blockquote>
-
-                {/* Author */}
-                <div className="flex items-center gap-4">
+                <div className="grid lg:grid-cols-3 gap-10 items-center">
+                  {/* Image */}
                   <div className="relative">
-                    <img
-                      src={currentTestimonial.image}
-                      alt={currentTestimonial.name}
-                      className="w-14 h-14 lg:w-16 lg:h-16 rounded-full object-cover"
-                    />
-                    <div className="absolute inset-0 rounded-full border-2 border-violet-500/50" />
+                    <div className="aspect-square overflow-hidden">
+                      <img
+                        src={currentTestimonial.image}
+                        alt={currentTestimonial.name}
+                        className="w-full h-full object-cover grayscale"
+                      />
+                    </div>
+                    <div className="absolute inset-0 border border-white/10" />
                   </div>
-                  <div>
-                    <p className="text-white font-semibold text-lg">{currentTestimonial.name}</p>
-                    <p className="text-white/50">
-                      {currentTestimonial.role}, {currentTestimonial.company}
-                    </p>
+
+                  {/* Content */}
+                  <div className="lg:col-span-2">
+                    <blockquote className="text-xl lg:text-2xl xl:text-3xl text-white font-medium leading-relaxed mb-10">
+                      "{currentTestimonial.quote}"
+                    </blockquote>
+
+                    <div className="flex items-center gap-6">
+                      <div>
+                        <p className="text-white font-semibold text-lg">{currentTestimonial.name}</p>
+                        <p className="text-white/40">
+                          {currentTestimonial.role}, {currentTestimonial.company}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Pagination Dots */}
+          {/* Pagination */}
           <div className="flex justify-center gap-2 mt-10">
             {testimonials.map((_, index) => (
               <button
@@ -171,19 +142,17 @@ const TestimonialsSection = () => {
                   setDirection(index > current ? 1 : -1);
                   setCurrent(index);
                 }}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  index === current
-                    ? 'w-8 bg-violet-500'
-                    : 'bg-white/20 hover:bg-white/40'
+                className={`h-1 rounded-full transition-all duration-300 ${
+                  index === current ? 'w-10 bg-white' : 'w-4 bg-white/20 hover:bg-white/40'
                 }`}
               />
             ))}
           </div>
 
           {/* Counter */}
-          <div className="absolute -bottom-2 right-0 text-sm text-white/30 font-medium">
-            <span className="text-white">{String(current + 1).padStart(2, '0')}</span>
-            <span className="mx-2">/</span>
+          <div className="absolute -bottom-2 right-0 text-sm text-white/30">
+            <span className="text-white font-medium">{String(current + 1).padStart(2, '0')}</span>
+            <span className="mx-2">—</span>
             <span>{String(testimonials.length).padStart(2, '0')}</span>
           </div>
         </div>
