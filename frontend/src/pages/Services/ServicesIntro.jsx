@@ -5,8 +5,8 @@ import { Link } from 'react-router-dom';
 
 const ServicesIntro = () => {
   return (
-    <section className="relative py-24 lg:py-32 bg-black" data-testid="services-intro">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+    <section className="relative py-24 lg:py-32 bg-white" data-testid="services-intro">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
 
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24">
@@ -16,7 +16,7 @@ const ServicesIntro = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6"
+              className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6"
             >
               (What We Do)
             </motion.span>
@@ -26,10 +26,10 @@ const ServicesIntro = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.1 }}
-              className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-[1.15]"
+              className="text-3xl md:text-4xl lg:text-5xl font-bold text-black leading-[1.15]"
             >
               Brand strategy, identity, and experience built for
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">
                 {' '}growth at scale.
               </span>
             </motion.h2>
@@ -41,7 +41,7 @@ const ServicesIntro = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-base text-white/40 leading-relaxed mb-4"
+              className="text-base text-black/50 leading-relaxed mb-4"
             >
               Our work spans brand strategy, identity, and experience, delivered as a single integrated system. We lead engagements from positioning through messaging, identity design, digital experiences, and brand systems.
             </motion.p>
@@ -50,7 +50,7 @@ const ServicesIntro = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-base text-white/40 leading-relaxed mb-8"
+              className="text-base text-black/50 leading-relaxed mb-8"
             >
               The focus is practical by design: building brands that can be applied consistently across product, marketing, and communications.
             </motion.p>
@@ -65,7 +65,7 @@ const ServicesIntro = () => {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group inline-flex items-center gap-3 px-7 py-3.5 bg-white text-black rounded-full font-semibold text-sm hover:bg-gray-200 transition-colors"
+                  className="group inline-flex items-center gap-3 px-7 py-3.5 bg-black text-white rounded-full font-semibold text-sm hover:bg-black/80 transition-colors"
                   data-testid="services-intro-cta"
                 >
                   Book a Discovery Call
@@ -81,7 +81,7 @@ const ServicesIntro = () => {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1.5, delay: 0.3 }}
-          className="h-px bg-gradient-to-r from-white/20 via-white/10 to-transparent mt-20 origin-left"
+          className="h-px bg-gradient-to-r from-black/10 via-black/5 to-transparent mt-20 origin-left"
         />
       </div>
     </section>
