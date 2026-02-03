@@ -2,75 +2,78 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Instagram, Linkedin, Twitter, Youtube, Mail, MapPin } from 'lucide-react';
-import { footerLinks, companyInfo } from '../../data/mock';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-black border-t border-white/10">
+    <footer className="bg-black">
       {/* CTA Section */}
-      <div className="max-w-[1800px] mx-auto px-6 lg:px-12 py-24 lg:py-32">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight"
-            >
-              Ready to
-              <br />
-              <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
-                transform
-              </span>
-              <br />
-              your brand?
-            </motion.h2>
-          </div>
-          <div className="lg:text-right">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-lg text-white/60 mb-8 max-w-md lg:ml-auto"
-            >
-              Let's create something extraordinary together. Book a free consultation.
-            </motion.p>
-            <Link to="/contact">
-              <button className="group inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full text-lg font-semibold hover:bg-violet-500 hover:text-white transition-colors duration-300">
-                Book Free Consultation
-                <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </button>
-            </Link>
-          </div>
+      <section className="relative py-32 lg:py-48 overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        
+        {/* Background */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03),transparent_70%)]" />
         </div>
-      </div>
+
+        <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-10">
+              (Ready to Rally Around Your Big Idea?)
+            </span>
+            
+            <h2 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-white leading-[1.05] mb-10">
+              Let's create
+              <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">
+                something great
+              </span>
+            </h2>
+
+            <Link to="/contact">
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="group inline-flex items-center gap-3 px-10 py-5 bg-white text-black rounded-full font-semibold text-lg hover:bg-gray-200 transition-colors"
+              >
+                Book a Discovery Call
+                <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </motion.button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
 
       {/* Main Footer */}
-      <div className="border-t border-white/10">
-        <div className="max-w-[1800px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
+      <div className="border-t border-white/[0.05]">
+        <div className="max-w-[1800px] mx-auto px-6 lg:px-12 py-16 lg:py-24">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
             {/* Brand Column */}
             <div className="lg:col-span-1">
-              <Link to="/" className="inline-block mb-6">
+              <Link to="/" className="inline-block mb-8">
                 <span className="text-3xl font-bold text-white tracking-tighter">UKIYO</span>
-                <span className="block text-xs text-white/40 tracking-widest mt-1">PRODUCTIONS</span>
+                <span className="block text-[10px] text-white/30 tracking-[0.4em] mt-1">PRODUCTIONS</span>
               </Link>
-              <p className="text-white/50 text-sm leading-relaxed mb-6">
-                Creative branding & content activation for better engagement.
+              <p className="text-white/40 text-sm leading-relaxed mb-8 max-w-xs">
+                Creative branding & content activation for better engagement. We create exceptional brand experiences.
               </p>
-              <div className="flex items-center gap-4">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors">
+              <div className="flex items-center gap-3">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.08] transition-all">
                   <Instagram className="w-4 h-4" />
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.08] transition-all">
                   <Linkedin className="w-4 h-4" />
                 </a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors">
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.08] transition-all">
                   <Twitter className="w-4 h-4" />
                 </a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors">
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.08] transition-all">
                   <Youtube className="w-4 h-4" />
                 </a>
               </div>
@@ -78,19 +81,19 @@ const Footer = () => {
 
             {/* Services Column */}
             <div>
-              <h4 className="text-white font-semibold mb-6 text-sm tracking-wider uppercase">Services</h4>
+              <h4 className="text-[10px] text-white/40 font-medium tracking-[0.3em] uppercase mb-6">Services</h4>
               <ul className="space-y-4">
-                <li><Link to="/services#social" className="text-white/50 hover:text-white text-sm transition-colors">Social Media Management</Link></li>
-                <li><Link to="/services#ai" className="text-white/50 hover:text-white text-sm transition-colors">AI Automations</Link></li>
-                <li><Link to="/services#leads" className="text-white/50 hover:text-white text-sm transition-colors">Lead Generation</Link></li>
-                <li><Link to="/services#web" className="text-white/50 hover:text-white text-sm transition-colors">Website Design</Link></li>
-                <li><Link to="/services#media" className="text-white/50 hover:text-white text-sm transition-colors">Photo & Video</Link></li>
+                <li><Link to="/services" className="text-white/50 hover:text-white text-sm transition-colors">Brand Strategy</Link></li>
+                <li><Link to="/services" className="text-white/50 hover:text-white text-sm transition-colors">AI Automations</Link></li>
+                <li><Link to="/services" className="text-white/50 hover:text-white text-sm transition-colors">Brand Identity</Link></li>
+                <li><Link to="/services" className="text-white/50 hover:text-white text-sm transition-colors">Digital Experience</Link></li>
+                <li><Link to="/services" className="text-white/50 hover:text-white text-sm transition-colors">Content Production</Link></li>
               </ul>
             </div>
 
             {/* Company Column */}
             <div>
-              <h4 className="text-white font-semibold mb-6 text-sm tracking-wider uppercase">Company</h4>
+              <h4 className="text-[10px] text-white/40 font-medium tracking-[0.3em] uppercase mb-6">Company</h4>
               <ul className="space-y-4">
                 <li><Link to="/about" className="text-white/50 hover:text-white text-sm transition-colors">About Us</Link></li>
                 <li><Link to="/work" className="text-white/50 hover:text-white text-sm transition-colors">Our Work</Link></li>
@@ -101,20 +104,20 @@ const Footer = () => {
 
             {/* Contact Column */}
             <div>
-              <h4 className="text-white font-semibold mb-6 text-sm tracking-wider uppercase">Contact</h4>
+              <h4 className="text-[10px] text-white/40 font-medium tracking-[0.3em] uppercase mb-6">Contact</h4>
               <ul className="space-y-4">
                 <li>
                   <a href="mailto:hello@ukiyoprod.com" className="text-white/50 hover:text-white text-sm transition-colors inline-flex items-center gap-2">
                     <Mail className="w-4 h-4" /> hello@ukiyoprod.com
                   </a>
                 </li>
-                <li className="text-white/50 text-sm flex items-center gap-2">
+                <li className="text-white/40 text-sm flex items-center gap-2">
                   <MapPin className="w-4 h-4" /> Los Angeles, USA
                 </li>
-                <li className="text-white/50 text-sm flex items-center gap-2">
+                <li className="text-white/40 text-sm flex items-center gap-2">
                   <MapPin className="w-4 h-4" /> New York, USA
                 </li>
-                <li className="text-white/50 text-sm flex items-center gap-2">
+                <li className="text-white/40 text-sm flex items-center gap-2">
                   <MapPin className="w-4 h-4" /> Tokyo, Japan
                 </li>
               </ul>
@@ -124,15 +127,15 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10">
+      <div className="border-t border-white/[0.05]">
         <div className="max-w-[1800px] mx-auto px-6 lg:px-12 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/40 text-sm">
+            <p className="text-white/30 text-sm">
               © {currentYear} Ukiyo Productions. All rights reserved.
             </p>
-            <div className="flex items-center gap-6">
-              <Link to="/privacy" className="text-white/40 hover:text-white text-sm transition-colors">Privacy Policy</Link>
-              <Link to="/terms" className="text-white/40 hover:text-white text-sm transition-colors">Terms of Service</Link>
+            <div className="flex items-center gap-8">
+              <Link to="/privacy" className="text-white/30 hover:text-white text-sm transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="text-white/30 hover:text-white text-sm transition-colors">Terms of Service</Link>
             </div>
           </div>
         </div>
