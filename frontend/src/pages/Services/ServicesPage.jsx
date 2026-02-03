@@ -7,7 +7,7 @@ import ServicesCategoryGrid from './ServicesCategoryGrid';
 const ServicesPage = () => {
   return (
     <PageTransition>
-      <main className="bg-[#fafafa]" data-testid="services-page">
+      <main className="bg-black" data-testid="services-page">
         <ServicesHero />
         <ServicesIntro />
         <ServicesCategoryGrid />
