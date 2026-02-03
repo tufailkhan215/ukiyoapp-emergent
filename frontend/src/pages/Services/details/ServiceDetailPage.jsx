@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowLeft, Check, Sparkles, Quote, Plus, Minus } from 'lucide-react';
 import PageTransition from '../../../components/layout/PageTransition';
 import { serviceDetails, serviceCategories } from '../../../data/serviceDetails';
+import UseCasesSection4D from './UseCasesSection4D';
 
 // Canvas component
 const HeroCanvas = () => {
