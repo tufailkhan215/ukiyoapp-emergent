@@ -13,20 +13,30 @@ const HeroCanvas = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let animationId, time = 0;
+    let animationId, time = 0, mouseX = 0.5, mouseY = 0.5;
     const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
     resize();
     window.addEventListener('resize', resize);
+    const handleMouseMove = (e) => { mouseX = e.clientX / window.innerWidth; mouseY = e.clientY / window.innerHeight; };
+    window.addEventListener('mousemove', handleMouseMove);
     const animate = () => {
       time++;
-      ctx.fillStyle = '#fafafa';
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const mx = mouseX * canvas.width;
+      const my = mouseY * canvas.height;
+      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 400);
+      mg.addColorStop(0, 'rgba(255,255,255,0.05)');
+      mg.addColorStop(0.5, 'rgba(200,200,200,0.02)');
+      mg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = mg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       const x1 = canvas.width * (0.3 + Math.sin(time * 0.0002) * 0.2);
       const y1 = canvas.height * (0.4 + Math.cos(time * 0.00025) * 0.15);
       const g1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, canvas.width * 0.5);
-      g1.addColorStop(0, 'rgba(0,0,0,0.03)');
-      g1.addColorStop(0.4, 'rgba(0,0,0,0.01)');
-      g1.addColorStop(1, 'rgba(250,250,250,0)');
+      g1.addColorStop(0, 'rgba(255,255,255,0.05)');
+      g1.addColorStop(0.4, 'rgba(150,150,150,0.02)');
+      g1.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g1;
       ctx.beginPath();
       ctx.arc(x1, y1, canvas.width * 0.5, 0, Math.PI * 2);
@@ -34,7 +44,7 @@ const HeroCanvas = () => {
       animationId = requestAnimationFrame(animate);
     };
     animate();
-    return () => { cancelAnimationFrame(animationId); window.removeEventListener('resize', resize); };
+    return () => { cancelAnimationFrame(animationId); window.removeEventListener('resize', resize); window.removeEventListener('mousemove', handleMouseMove); };
   }, []);
   return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
 };
@@ -42,25 +52,25 @@ const HeroCanvas = () => {
 // Simple components
 const StatCard = ({ stat, num }) => (
   <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="group">
-    <div className="relative h-full bg-white border border-black/5 p-8 hover:bg-black/[0.01] hover:border-black/10 transition-all duration-500 shadow-sm">
-      <span className="absolute top-4 right-4 text-5xl font-bold text-black/[0.03]">{num}</span>
-      <div className="text-4xl lg:text-5xl font-bold text-black mb-2">{stat.value}</div>
-      <h3 className="text-base font-semibold text-black mb-1">{stat.label}</h3>
-      <p className="text-sm text-black/50">{stat.desc}</p>
+    <div className="relative h-full glass-card p-8 hover:bg-white/[0.05] transition-all duration-500">
+      <span className="absolute top-4 right-4 text-5xl font-bold text-white/[0.03]">{num}</span>
+      <div className="text-4xl lg:text-5xl font-bold text-white mb-2">{stat.value}</div>
+      <h3 className="text-base font-semibold text-white mb-1">{stat.label}</h3>
+      <p className="text-sm text-white/50">{stat.desc}</p>
     </div>
   </motion.div>
 );
 
 const FeatureCard = ({ feature }) => (
   <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="group">
-    <div className="relative h-full p-6 border border-black/5 bg-white hover:bg-black/[0.01] hover:border-black/10 transition-all duration-500 shadow-sm">
+    <div className="relative h-full p-6 glass-card hover:bg-white/[0.05] transition-all duration-500">
       <div className="flex items-start gap-4">
-        <div className="w-8 h-8 rounded-full bg-black/[0.03] border border-black/10 flex items-center justify-center flex-shrink-0">
-          <Check className="w-4 h-4 text-black/60" />
+        <div className="w-8 h-8 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center flex-shrink-0">
+          <Check className="w-4 h-4 text-white/60" />
         </div>
         <div>
-          <h4 className="text-lg font-semibold text-black mb-2">{feature.title}</h4>
-          <p className="text-sm text-black/50 leading-relaxed">{feature.desc}</p>
+          <h4 className="text-lg font-semibold text-white mb-2">{feature.title}</h4>
+          <p className="text-sm text-white/50 leading-relaxed">{feature.desc}</p>
         </div>
       </div>
     </div>
@@ -71,12 +81,12 @@ const ProcessStep = ({ step, isLast }) => (
   <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative">
     <div className="flex gap-8">
       <div className="flex flex-col items-center">
-        <div className="w-14 h-14 rounded-full bg-black/[0.02] border border-black/10 flex items-center justify-center text-black font-bold text-lg">{step.step}</div>
-        {!isLast && <div className="w-px h-full bg-black/10 my-4" />}
+        <div className="w-14 h-14 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-white font-bold text-lg">{step.step}</div>
+        {!isLast && <div className="w-px h-full bg-white/10 my-4" />}
       </div>
       <div className="pb-12">
-        <h4 className="text-xl font-bold text-black mb-2">{step.title}</h4>
-        <p className="text-black/50 leading-relaxed max-w-md">{step.desc}</p>
+        <h4 className="text-xl font-bold text-white mb-2">{step.title}</h4>
+        <p className="text-white/50 leading-relaxed max-w-md">{step.desc}</p>
       </div>
     </div>
   </motion.div>
@@ -84,13 +94,13 @@ const ProcessStep = ({ step, isLast }) => (
 
 const PricingTier = ({ tier, ctaLink }) => (
   <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className={`relative ${tier.highlighted ? 'lg:-mt-4 lg:mb-4' : ''}`}>
-    {tier.badge && <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-black text-white text-xs font-bold rounded-full">{tier.badge}</div>}
-    <div className={`h-full p-8 border shadow-sm ${tier.highlighted ? 'border-black/20 bg-white' : 'border-black/5 bg-[#fafafa]'}`}>
-      <h3 className="text-xl font-bold text-black mb-2">{tier.name}</h3>
-      <p className="text-sm text-black/50 mb-6">{tier.description}</p>
+    {tier.badge && <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-white text-black text-xs font-bold rounded-full">{tier.badge}</div>}
+    <div className={`h-full p-8 glass-card ${tier.highlighted ? 'border-white/20' : ''}`}>
+      <h3 className="text-xl font-bold text-white mb-2">{tier.name}</h3>
+      <p className="text-sm text-white/50 mb-6">{tier.description}</p>
       <div className="flex items-baseline gap-2 mb-6">
-        <span className="text-4xl font-bold text-black">{tier.price}</span>
-        <span className="text-black/40 text-sm">/ {tier.period}</span>
+        <span className="text-4xl font-bold text-white">{tier.price}</span>
+        <span className="text-white/40 text-sm">/ {tier.period}</span>
       </div>
       <div className="space-y-3 mb-8">
         <TierFeature text={tier.features[0]} />
@@ -103,7 +113,7 @@ const PricingTier = ({ tier, ctaLink }) => (
         {tier.features[7] && <TierFeature text={tier.features[7]} />}
       </div>
       <a href={ctaLink} target="_blank" rel="noopener noreferrer">
-        <button className={`w-full py-3 rounded-full font-semibold transition-all ${tier.highlighted ? 'bg-black text-white hover:bg-black/80' : 'border border-black/20 text-black hover:bg-black/5'}`}>Get Started</button>
+        <button className={`w-full py-3 rounded-full font-semibold transition-all ${tier.highlighted ? 'bg-white text-black hover:bg-gray-200' : 'border border-white/20 text-white hover:bg-white/10'}`}>Get Started</button>
       </a>
     </div>
   </motion.div>
@@ -111,41 +121,37 @@ const PricingTier = ({ tier, ctaLink }) => (
 
 const TierFeature = ({ text }) => text ? (
   <div className="flex items-start gap-3">
-    <Check className="w-4 h-4 text-black/50 mt-0.5 flex-shrink-0" />
-    <span className="text-sm text-black/60">{text}</span>
+    <Check className="w-4 h-4 text-white/50 mt-0.5 flex-shrink-0" />
+    <span className="text-sm text-white/60">{text}</span>
   </div>
 ) : null;
 
 const FaqItem = ({ faq, isOpen, onClick }) => (
-  <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="border border-black/5 bg-white shadow-sm">
+  <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass-card">
     <button onClick={onClick} className="w-full flex items-center justify-between p-6 text-left">
-      <span className="text-black font-medium pr-4">{faq.question}</span>
-      {isOpen ? <Minus className="w-5 h-5 text-black/40 flex-shrink-0" /> : <Plus className="w-5 h-5 text-black/40 flex-shrink-0" />}
+      <span className="text-white font-medium pr-4">{faq.question}</span>
+      {isOpen ? <Minus className="w-5 h-5 text-white/40 flex-shrink-0" /> : <Plus className="w-5 h-5 text-white/40 flex-shrink-0" />}
     </button>
-    {isOpen && <div className="px-6 pb-6"><p className="text-black/50 leading-relaxed">{faq.answer}</p></div>}
+    {isOpen && <div className="px-6 pb-6"><p className="text-white/50 leading-relaxed">{faq.answer}</p></div>}
   </motion.div>
-);
-
-const UseCaseTag = ({ text }) => (
-  <motion.span initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="px-5 py-2.5 border border-black/10 bg-white text-black/70 rounded-full text-sm hover:bg-black/5 hover:border-black/20 transition-all shadow-sm">{text}</motion.span>
 );
 
 const IncludedItem = ({ text }) => (
   <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="flex items-start gap-3">
-    <div className="w-5 h-5 rounded-full bg-black/5 flex items-center justify-center flex-shrink-0 mt-0.5">
-      <Check className="w-3 h-3 text-black/70" />
+    <div className="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0 mt-0.5">
+      <Check className="w-3 h-3 text-white/70" />
     </div>
-    <span className="text-black/60 text-sm">{text}</span>
+    <span className="text-white/60 text-sm">{text}</span>
   </motion.div>
 );
 
 const RelatedServiceCard = ({ service, serviceId }) => (
   <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
     <Link to={`/services/${serviceId}`} className="group block h-full">
-      <div className="h-full p-6 border border-black/5 bg-white hover:bg-black/[0.01] hover:border-black/10 transition-all shadow-sm">
-        <h3 className="text-lg font-bold text-black mb-2 group-hover:text-black/80 transition-colors">{service.title}</h3>
-        <p className="text-sm text-black/50 mb-4 line-clamp-2">{service.description}</p>
-        <span className="inline-flex items-center gap-2 text-sm text-black/50 group-hover:text-black transition-colors">
+      <div className="h-full p-6 glass-card hover:bg-white/[0.05] transition-all">
+        <h3 className="text-lg font-bold text-white mb-2 group-hover:text-white/80 transition-colors">{service.title}</h3>
+        <p className="text-sm text-white/50 mb-4 line-clamp-2">{service.description}</p>
+        <span className="inline-flex items-center gap-2 text-sm text-white/50 group-hover:text-white transition-colors">
           Learn more <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
         </span>
       </div>
@@ -161,10 +167,10 @@ const ServiceDetailPage = () => {
   if (!service) {
     return (
       <PageTransition>
-        <div className="min-h-screen bg-[#fafafa] flex items-center justify-center">
+        <div className="min-h-screen bg-black flex items-center justify-center">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-black mb-4">Service Not Found</h1>
-            <Link to="/services" className="text-black/60 hover:text-black">← Back to Services</Link>
+            <h1 className="text-4xl font-bold text-white mb-4">Service Not Found</h1>
+            <Link to="/services" className="text-white/60 hover:text-white">← Back to Services</Link>
           </div>
         </div>
       </PageTransition>
@@ -176,43 +182,43 @@ const ServiceDetailPage = () => {
 
   return (
     <PageTransition>
-      <main className="bg-[#fafafa]" data-testid={`service-detail-${serviceId}`}>
+      <main className="bg-black" data-testid={`service-detail-${serviceId}`}>
         {/* HERO */}
         <section className="relative min-h-screen flex items-center overflow-hidden">
           <HeroCanvas />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-[#fafafa]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black" />
           <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 py-32">
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="mb-10">
-              <Link to="/services" className="inline-flex items-center gap-2 text-black/40 hover:text-black transition-colors group">
+              <Link to="/services" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors group">
                 <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
                 <span className="text-sm">Back to Services</span>
               </Link>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mb-6">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/10 bg-white shadow-sm">
-                <Sparkles className="w-4 h-4 text-black/40" />
-                <span className="text-sm text-black/60">{category?.name}</span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
+                <Sparkles className="w-4 h-4 text-white/40" />
+                <span className="text-sm text-white/60">{category?.name}</span>
               </span>
             </motion.div>
-            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-black leading-[0.95] tracking-tight mb-6">
-              <span className="text-transparent bg-clip-text bg-gradient-to-b from-black via-black/70 to-black/40">{service.title}</span>
+            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.95] tracking-tight mb-6">
+              <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-white/70 to-white/40">{service.title}</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-xl md:text-2xl text-black/50 font-light mb-4 max-w-2xl">{service.subtitle}</motion.p>
-            <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="text-lg text-black/40 mb-10 max-w-xl">{service.heroTagline}</motion.p>
+            <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-xl md:text-2xl text-white/50 font-light mb-4 max-w-2xl">{service.subtitle}</motion.p>
+            <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="text-lg text-white/40 mb-10 max-w-xl">{service.heroTagline}</motion.p>
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="flex flex-wrap gap-4">
               <a href={ctaLink} target="_blank" rel="noopener noreferrer">
-                <button className="group px-8 py-4 bg-black text-white rounded-full font-semibold">
+                <button className="group px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition-colors">
                   <span className="flex items-center gap-2">Book Free Consultation <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
                 </button>
               </a>
-              <Link to="/work"><button className="px-8 py-4 border border-black/20 text-black rounded-full font-semibold hover:bg-black/5 transition-all">View Case Studies</button></Link>
+              <Link to="/work"><button className="px-8 py-4 border border-white/20 text-white rounded-full font-semibold hover:bg-white/5 transition-all">View Case Studies</button></Link>
             </motion.div>
           </div>
         </section>
 
         {/* STATS */}
-        <section className="relative py-20 lg:py-28 bg-[#fafafa]">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+        <section className="relative py-20 lg:py-28 bg-black">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard stat={service.stats[0]} num="01" />
@@ -225,31 +231,31 @@ const ServiceDetailPage = () => {
 
         {/* IMPACT STATEMENT */}
         {service.impactStatement && (
-          <section className="relative py-20 lg:py-28 bg-white">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-black">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             <div className="max-w-[1000px] mx-auto px-6 lg:px-12 text-center">
               <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(Our Approach)</span>
-                <p className="text-2xl md:text-3xl text-black/70 leading-relaxed font-light">{service.impactStatement}</p>
+                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(Our Approach)</span>
+                <p className="text-2xl md:text-3xl text-white/70 leading-relaxed font-light">{service.impactStatement}</p>
               </motion.div>
             </div>
           </section>
         )}
 
         {/* DESCRIPTION */}
-        <section className="relative py-20 lg:py-28 bg-[#fafafa]">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+        <section className="relative py-20 lg:py-28 bg-black">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
               <div>
-                <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(Overview)</motion.span>
-                <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl lg:text-5xl font-bold text-black leading-[1.1]">
-                  What is <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">{service.title}?</span>
+                <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(Overview)</motion.span>
+                <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-[1.1]">
+                  What is <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">{service.title}?</span>
                 </motion.h2>
               </div>
               <div className="lg:pt-8">
-                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-lg text-black/50 leading-relaxed mb-6">{service.description}</motion.p>
-                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-base text-black/40 leading-relaxed">{service.longDescription}</motion.p>
+                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-lg text-white/50 leading-relaxed mb-6">{service.description}</motion.p>
+                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-base text-white/40 leading-relaxed">{service.longDescription}</motion.p>
               </div>
             </div>
           </div>
@@ -257,13 +263,13 @@ const ServiceDetailPage = () => {
 
         {/* WHAT'S INCLUDED */}
         {service.whatsIncluded && (
-          <section className="relative py-20 lg:py-28 bg-white">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-black">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
               <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
                 <div>
-                  <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(What's Included)</motion.span>
-                  <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl font-bold text-black leading-[1.1] mb-6">{service.whatsIncluded.title}</motion.h2>
+                  <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(What's Included)</motion.span>
+                  <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl font-bold text-white leading-[1.1] mb-6">{service.whatsIncluded.title}</motion.h2>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <IncludedItem text={service.whatsIncluded.items[0]} />
@@ -283,12 +289,12 @@ const ServiceDetailPage = () => {
         )}
 
         {/* FEATURES */}
-        <section className="relative py-20 lg:py-28 bg-[#fafafa]">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+        <section className="relative py-20 lg:py-28 bg-black">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-              <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Key Features)</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-black">What You <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Get</span></h2>
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Key Features)</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-white">What You <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Get</span></h2>
             </motion.div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               <FeatureCard feature={service.features[0]} />
@@ -302,14 +308,14 @@ const ServiceDetailPage = () => {
         </section>
 
         {/* PROCESS */}
-        <section className="relative py-20 lg:py-28 bg-white">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+        <section className="relative py-20 lg:py-28 bg-black">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
               <div className="lg:sticky lg:top-32 lg:self-start">
-                <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(Our Process)</motion.span>
-                <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl font-bold text-black leading-[1.1] mb-8">How We <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Deliver</span></motion.h2>
-                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-base text-black/50 leading-relaxed">Our proven process ensures exceptional results every time.</motion.p>
+                <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(Our Process)</motion.span>
+                <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl font-bold text-white leading-[1.1] mb-8">How We <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Deliver</span></motion.h2>
+                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-base text-white/50 leading-relaxed">Our proven process ensures exceptional results every time.</motion.p>
               </div>
               <div>
                 <ProcessStep step={service.process[0]} isLast={false} />
@@ -325,13 +331,13 @@ const ServiceDetailPage = () => {
 
         {/* 3-TIER PRICING */}
         {service.pricing?.tiers && (
-          <section className="relative py-20 lg:py-28 bg-[#fafafa]" id="pricing">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-black" id="pricing">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
               <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-                <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Investment)</span>
-                <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Plan</span></h2>
-                <p className="text-black/50 max-w-xl mx-auto">Select the package that best fits your needs. All plans include our signature quality and support.</p>
+                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Investment)</span>
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Plan</span></h2>
+                <p className="text-white/50 max-w-xl mx-auto">Select the package that best fits your needs. All plans include our signature quality and support.</p>
               </motion.div>
               <div className="grid lg:grid-cols-3 gap-6">
                 <PricingTier tier={service.pricing.tiers[0]} ctaLink={ctaLink} />
@@ -340,7 +346,7 @@ const ServiceDetailPage = () => {
               </div>
               {service.pricing.monthlyAddon?.available && (
                 <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center mt-8">
-                  <p className="text-black/50 text-sm">Need ongoing support? Add <span className="text-black font-semibold">{service.pricing.monthlyAddon.price}</span> for {service.pricing.monthlyAddon.description}</p>
+                  <p className="text-white/50 text-sm">Need ongoing support? Add <span className="text-white font-semibold">{service.pricing.monthlyAddon.price}</span> for {service.pricing.monthlyAddon.description}</p>
                 </motion.div>
               )}
             </div>
@@ -349,16 +355,16 @@ const ServiceDetailPage = () => {
 
         {/* TESTIMONIAL */}
         {service.testimonial && (
-          <section className="relative py-20 lg:py-28 bg-white">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-black">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             <div className="relative z-10 max-w-[1000px] mx-auto px-6 lg:px-12 text-center">
-              <Quote className="w-16 h-16 text-black/[0.05] mx-auto mb-8" />
-              <motion.blockquote initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-xl md:text-2xl lg:text-3xl text-black font-medium leading-relaxed mb-10">"{service.testimonial.quote}"</motion.blockquote>
+              <Quote className="w-16 h-16 text-white/[0.05] mx-auto mb-8" />
+              <motion.blockquote initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-xl md:text-2xl lg:text-3xl text-white font-medium leading-relaxed mb-10">"{service.testimonial.quote}"</motion.blockquote>
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-center justify-center gap-4">
-                {service.testimonial.image && <img src={service.testimonial.image} alt={service.testimonial.author} className="w-12 h-12 rounded-full object-cover grayscale" />}
+                {service.testimonial.image && <img src={service.testimonial.image} alt={service.testimonial.author} className="w-12 h-12 rounded-full object-cover grayscale border border-white/10" />}
                 <div className="text-left">
-                  <p className="text-black font-semibold">{service.testimonial.author}</p>
-                  <p className="text-black/50 text-sm">{service.testimonial.role}, {service.testimonial.company}</p>
+                  <p className="text-white font-semibold">{service.testimonial.author}</p>
+                  <p className="text-white/50 text-sm">{service.testimonial.role}, {service.testimonial.company}</p>
                 </div>
               </motion.div>
             </div>
@@ -370,12 +376,12 @@ const ServiceDetailPage = () => {
 
         {/* FAQs */}
         {service.faqs && (
-          <section className="relative py-20 lg:py-28 bg-[#fafafa]">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-black">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             <div className="max-w-[900px] mx-auto px-6 lg:px-12">
               <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-                <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(FAQ)</span>
-                <h2 className="text-3xl md:text-4xl font-bold text-black">Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Questions</span></h2>
+                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(FAQ)</span>
+                <h2 className="text-3xl md:text-4xl font-bold text-white">Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Questions</span></h2>
               </motion.div>
               <div className="space-y-3">
                 <FaqItem faq={service.faqs[0]} isOpen={openFaq === 0} onClick={() => setOpenFaq(openFaq === 0 ? null : 0)} />
@@ -391,12 +397,12 @@ const ServiceDetailPage = () => {
 
         {/* RELATED SERVICES */}
         {service.relatedServices && (
-          <section className="relative py-20 lg:py-28 bg-white">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-black">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
               <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-                <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Related Services)</span>
-                <h2 className="text-3xl md:text-4xl font-bold text-black">You Might Also <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Like</span></h2>
+                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Related Services)</span>
+                <h2 className="text-3xl md:text-4xl font-bold text-white">You Might Also <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Like</span></h2>
               </motion.div>
               <div className="grid md:grid-cols-3 gap-6">
                 {serviceDetails[service.relatedServices[0]] && <RelatedServiceCard service={serviceDetails[service.relatedServices[0]]} serviceId={service.relatedServices[0]} />}
@@ -416,7 +422,7 @@ const ServiceDetailPage = () => {
             <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-lg text-white/40 mb-10 max-w-xl mx-auto">{service.cta?.subheadline || `Let's discuss how ${service.title} can transform your business.`}</motion.p>
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <a href={ctaLink} target="_blank" rel="noopener noreferrer">
-                <button className="group px-10 py-5 bg-white text-black rounded-full font-semibold text-lg">
+                <button className="group px-10 py-5 bg-white text-black rounded-full font-semibold text-lg hover:bg-gray-200 transition-colors">
                   <span className="flex items-center gap-3">{service.cta?.buttonText || 'Book Free Consultation'} <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
                 </button>
               </a>
