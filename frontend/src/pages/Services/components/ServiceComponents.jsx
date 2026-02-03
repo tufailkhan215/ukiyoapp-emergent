@@ -16,12 +16,16 @@ export const UseCaseCard = ({ useCase, index }) => (
     </div>
     <h3 className="text-xl font-bold text-white mb-3">{useCase.title}</h3>
     <p className="text-white/40 text-sm leading-relaxed mb-6">{useCase.description}</p>
-    <div className="flex flex-wrap gap-2">
-      {useCase.services.map((s, i) => (
-        <span key={i} className="px-3 py-1 bg-white/[0.05] rounded-full text-xs text-white/50">{s}</span>
-      ))}
-    </div>
+    <ServiceTags services={useCase.services} />
   </motion.div>
+);
+
+const ServiceTags = ({ services }) => (
+  <div className="flex flex-wrap gap-2">
+    {services.map((s, i) => (
+      <span key={i} className="px-3 py-1 bg-white/[0.05] rounded-full text-xs text-white/50">{s}</span>
+    ))}
+  </div>
 );
 
 export const ServiceTab = ({ service, isActive, onClick }) => (
@@ -35,31 +39,40 @@ export const ServiceTab = ({ service, isActive, onClick }) => (
         <ArrowUpRight className="w-4 h-4 text-white" />
       </Link>
     </div>
-    {isActive && (
-      <div className="mt-3 pt-3 border-t border-white/[0.05]">
-        <p className="text-sm text-white/30">{service.description}</p>
-        <div className="flex flex-wrap gap-2 mt-3">
-          {service.features.map((f, i) => (
-            <span key={i} className="flex items-center gap-1 text-xs text-white/40">
-              <Check className="w-3 h-3" /> {f}
-            </span>
-          ))}
-        </div>
-      </div>
-    )}
+    {isActive && <ServiceTabExpanded service={service} />}
+  </div>
+);
+
+const ServiceTabExpanded = ({ service }) => (
+  <div className="mt-3 pt-3 border-t border-white/[0.05]">
+    <p className="text-sm text-white/30">{service.description}</p>
+    <FeatureList features={service.features} />
+  </div>
+);
+
+const FeatureList = ({ features }) => (
+  <div className="flex flex-wrap gap-2 mt-3">
+    {features.map((f, i) => (
+      <span key={i} className="flex items-center gap-1 text-xs text-white/40">
+        <Check className="w-3 h-3" /> {f}
+      </span>
+    ))}
+  </div>
+);
+
+const MarqueeContent = ({ items }) => (
+  <div className="flex">
+    {items.map((item, i) => (
+      <span key={i} className="text-lg text-white/20 uppercase tracking-[0.2em] mx-12">{item}</span>
+    ))}
   </div>
 );
 
 export const MarqueeText = ({ items }) => (
   <div className="overflow-hidden whitespace-nowrap border-y border-white/[0.05] py-6">
     <motion.div animate={{ x: ['0%', '-50%'] }} transition={{ duration: 30, repeat: Infinity, ease: 'linear' }} className="inline-flex">
-      {[0, 1].map((i) => (
-        <div key={i} className="flex">
-          {items.map((item, j) => (
-            <span key={j} className="text-lg text-white/20 uppercase tracking-[0.2em] mx-12">{item}</span>
-          ))}
-        </div>
-      ))}
+      <MarqueeContent items={items} />
+      <MarqueeContent items={items} />
     </motion.div>
   </div>
 );
