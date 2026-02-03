@@ -365,26 +365,8 @@ const ServiceDetailPage = () => {
           </section>
         )}
 
-        {/* USE CASES */}
-        <section className="relative py-20 lg:py-28 bg-black">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Perfect For)</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white">Use <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Cases</span></h2>
-            </motion.div>
-            <div className="flex flex-wrap justify-center gap-3">
-              <UseCaseTag text={service.useCases[0]} />
-              <UseCaseTag text={service.useCases[1]} />
-              <UseCaseTag text={service.useCases[2]} />
-              <UseCaseTag text={service.useCases[3]} />
-              <UseCaseTag text={service.useCases[4]} />
-              <UseCaseTag text={service.useCases[5]} />
-              <UseCaseTag text={service.useCases[6]} />
-              <UseCaseTag text={service.useCases[7]} />
-            </div>
-          </div>
-        </section>
+        {/* USE CASES - 4D Interactive */}
+        <UseCasesSection4D useCases={service.useCases} />
 
         {/* FAQs */}
         {service.faqs && (
