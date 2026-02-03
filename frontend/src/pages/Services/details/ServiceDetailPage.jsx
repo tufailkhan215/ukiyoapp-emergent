@@ -19,14 +19,14 @@ const HeroCanvas = () => {
     window.addEventListener('resize', resize);
     const animate = () => {
       time++;
-      ctx.fillStyle = '#000';
+      ctx.fillStyle = '#fafafa';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       const x1 = canvas.width * (0.3 + Math.sin(time * 0.0002) * 0.2);
       const y1 = canvas.height * (0.4 + Math.cos(time * 0.00025) * 0.15);
       const g1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, canvas.width * 0.5);
-      g1.addColorStop(0, 'rgba(255,255,255,0.08)');
-      g1.addColorStop(0.4, 'rgba(255,255,255,0.03)');
-      g1.addColorStop(1, 'rgba(0,0,0,0)');
+      g1.addColorStop(0, 'rgba(0,0,0,0.03)');
+      g1.addColorStop(0.4, 'rgba(0,0,0,0.01)');
+      g1.addColorStop(1, 'rgba(250,250,250,0)');
       ctx.fillStyle = g1;
       ctx.beginPath();
       ctx.arc(x1, y1, canvas.width * 0.5, 0, Math.PI * 2);
@@ -42,25 +42,25 @@ const HeroCanvas = () => {
 // Simple components
 const StatCard = ({ stat, num }) => (
   <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="group">
-    <div className="relative h-full bg-white/[0.02] border border-white/[0.05] p-8 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-500">
-      <span className="absolute top-4 right-4 text-5xl font-bold text-white/[0.03]">{num}</span>
-      <div className="text-4xl lg:text-5xl font-bold text-white mb-2">{stat.value}</div>
-      <h3 className="text-base font-semibold text-white mb-1">{stat.label}</h3>
-      <p className="text-sm text-white/40">{stat.desc}</p>
+    <div className="relative h-full bg-white border border-black/5 p-8 hover:bg-black/[0.01] hover:border-black/10 transition-all duration-500 shadow-sm">
+      <span className="absolute top-4 right-4 text-5xl font-bold text-black/[0.03]">{num}</span>
+      <div className="text-4xl lg:text-5xl font-bold text-black mb-2">{stat.value}</div>
+      <h3 className="text-base font-semibold text-black mb-1">{stat.label}</h3>
+      <p className="text-sm text-black/50">{stat.desc}</p>
     </div>
   </motion.div>
 );
 
 const FeatureCard = ({ feature }) => (
   <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="group">
-    <div className="relative h-full p-6 border border-white/[0.05] bg-white/[0.01] hover:bg-white/[0.03] hover:border-white/10 transition-all duration-500">
+    <div className="relative h-full p-6 border border-black/5 bg-white hover:bg-black/[0.01] hover:border-black/10 transition-all duration-500 shadow-sm">
       <div className="flex items-start gap-4">
-        <div className="w-8 h-8 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center flex-shrink-0">
-          <Check className="w-4 h-4 text-white/60" />
+        <div className="w-8 h-8 rounded-full bg-black/[0.03] border border-black/10 flex items-center justify-center flex-shrink-0">
+          <Check className="w-4 h-4 text-black/60" />
         </div>
         <div>
-          <h4 className="text-lg font-semibold text-white mb-2">{feature.title}</h4>
-          <p className="text-sm text-white/40 leading-relaxed">{feature.desc}</p>
+          <h4 className="text-lg font-semibold text-black mb-2">{feature.title}</h4>
+          <p className="text-sm text-black/50 leading-relaxed">{feature.desc}</p>
         </div>
       </div>
     </div>
@@ -71,12 +71,12 @@ const ProcessStep = ({ step, isLast }) => (
   <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative">
     <div className="flex gap-8">
       <div className="flex flex-col items-center">
-        <div className="w-14 h-14 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-white font-bold text-lg">{step.step}</div>
-        {!isLast && <div className="w-px h-full bg-white/10 my-4" />}
+        <div className="w-14 h-14 rounded-full bg-black/[0.02] border border-black/10 flex items-center justify-center text-black font-bold text-lg">{step.step}</div>
+        {!isLast && <div className="w-px h-full bg-black/10 my-4" />}
       </div>
       <div className="pb-12">
-        <h4 className="text-xl font-bold text-white mb-2">{step.title}</h4>
-        <p className="text-white/40 leading-relaxed max-w-md">{step.desc}</p>
+        <h4 className="text-xl font-bold text-black mb-2">{step.title}</h4>
+        <p className="text-black/50 leading-relaxed max-w-md">{step.desc}</p>
       </div>
     </div>
   </motion.div>
@@ -84,13 +84,13 @@ const ProcessStep = ({ step, isLast }) => (
 
 const PricingTier = ({ tier, ctaLink }) => (
   <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className={`relative ${tier.highlighted ? 'lg:-mt-4 lg:mb-4' : ''}`}>
-    {tier.badge && <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-white text-black text-xs font-bold rounded-full">{tier.badge}</div>}
-    <div className={`h-full p-8 border ${tier.highlighted ? 'border-white/20 bg-white/[0.03]' : 'border-white/[0.05] bg-white/[0.01]'}`}>
-      <h3 className="text-xl font-bold text-white mb-2">{tier.name}</h3>
-      <p className="text-sm text-white/40 mb-6">{tier.description}</p>
+    {tier.badge && <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-black text-white text-xs font-bold rounded-full">{tier.badge}</div>}
+    <div className={`h-full p-8 border shadow-sm ${tier.highlighted ? 'border-black/20 bg-white' : 'border-black/5 bg-[#fafafa]'}`}>
+      <h3 className="text-xl font-bold text-black mb-2">{tier.name}</h3>
+      <p className="text-sm text-black/50 mb-6">{tier.description}</p>
       <div className="flex items-baseline gap-2 mb-6">
-        <span className="text-4xl font-bold text-white">{tier.price}</span>
-        <span className="text-white/40 text-sm">/ {tier.period}</span>
+        <span className="text-4xl font-bold text-black">{tier.price}</span>
+        <span className="text-black/40 text-sm">/ {tier.period}</span>
       </div>
       <div className="space-y-3 mb-8">
         <TierFeature text={tier.features[0]} />
