@@ -34,15 +34,15 @@ const StatCard = ({ value, prefix, suffix, label, desc, num, isInView }) => (
     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
     className="group"
   >
-    <div className="relative h-full bg-black p-8 lg:p-10 border border-white/[0.05] hover:bg-white/[0.02] hover:border-white/10 transition-all duration-700">
-      <span className="absolute top-4 right-4 text-5xl font-bold text-white/[0.02] group-hover:text-white/[0.05] transition-colors duration-700">{num}</span>
+    <div className="relative h-full bg-white p-8 lg:p-10 border border-black/[0.05] hover:bg-black/[0.01] hover:border-black/10 transition-all duration-700 shadow-sm">
+      <span className="absolute top-4 right-4 text-5xl font-bold text-black/[0.02] group-hover:text-black/[0.05] transition-colors duration-700">{num}</span>
 
       <div className="relative z-10">
-        <div className="text-4xl lg:text-5xl font-bold text-white mb-3">
+        <div className="text-4xl lg:text-5xl font-bold text-black mb-3">
           <AnimatedCounter value={value} prefix={prefix} suffix={suffix} isInView={isInView} />
         </div>
-        <h3 className="text-base font-semibold text-white mb-1">{label}</h3>
-        <p className="text-sm text-white/40">{desc}</p>
+        <h3 className="text-base font-semibold text-black mb-1">{label}</h3>
+        <p className="text-sm text-black/40">{desc}</p>
       </div>
     </div>
   </motion.div>
@@ -53,12 +53,12 @@ const StatsSection = () => {
   const isInView = useInView(sectionRef, { once: true, margin: '-20%' });
 
   return (
-    <section ref={sectionRef} className="relative py-28 lg:py-40 bg-black overflow-hidden" data-testid="stats-section">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+    <section ref={sectionRef} className="relative py-28 lg:py-40 bg-[#fafafa] overflow-hidden" data-testid="stats-section">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
       <motion.div
-        animate={{ scale: [1, 1.2, 1], opacity: [0.02, 0.04, 0.02] }}
+        animate={{ scale: [1, 1.2, 1], opacity: [0.01, 0.02, 0.01] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-white blur-[180px]"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-black blur-[180px]"
       />
 
       <div className="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12">
@@ -68,13 +68,13 @@ const StatsSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-5">(Our Impact)</span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
-            Numbers that <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">matter</span>
+          <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-5">(Our Impact)</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-black">
+            Numbers that <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">matter</span>
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard value={50} prefix="$" suffix="M+" label="Revenue Generated" desc="For clients through strategic campaigns" num="01" isInView={isInView} />
           <StatCard value={340} prefix="" suffix="%" label="Average Growth" desc="Monthly revenue increase" num="02" isInView={isInView} />
           <StatCard value={98} prefix="" suffix="%" label="Client Retention" desc="Long-term partnerships" num="03" isInView={isInView} />
