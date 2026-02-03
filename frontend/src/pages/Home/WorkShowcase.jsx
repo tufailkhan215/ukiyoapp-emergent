@@ -1,111 +1,8 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { caseStudies } from '../../data/mock';
-
-const CaseStudyCard = ({ study, index }) => {
-  const cardRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ['start end', 'center center']
-  });
-
-  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [0, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [100, 0]);
-
-  return (
-    <motion.div
-      ref={cardRef}
-      style={{ scale, opacity, y }}
-      className={`relative ${index % 2 === 0 ? 'lg:mt-0' : 'lg:mt-24'}`}
-    >
-      <Link to={`/work/${study.id}`} className="group block">
-        <div className="relative overflow-hidden rounded-2xl lg:rounded-3xl aspect-[4/5]">
-          {/* Image */}
-          <motion.img
-            src={study.image}
-            alt={study.title}
-            className="absolute inset-0 w-full h-full object-cover"
-            whileHover={{ scale: 1.1 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          />
-          
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80" />
-          
-          {/* Content */}
-          <div className="absolute inset-0 p-6 lg:p-8 flex flex-col justify-end">
-            {/* Category */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-4"
-            >
-              <span 
-                className="inline-block px-3 py-1 text-xs font-medium rounded-full border"
-                style={{ 
-                  borderColor: `${study.color}40`,
-                  color: study.color,
-                  backgroundColor: `${study.color}10`
-                }}
-              >
-                {study.category}
-              </span>
-            </motion.div>
-
-            {/* Client & Title */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <p className="text-sm text-white/60 mb-2">{study.client}</p>
-              <h3 className="text-xl lg:text-2xl font-bold text-white mb-3 group-hover:text-violet-300 transition-colors">
-                {study.title}
-              </h3>
-            </motion.div>
-
-            {/* Results */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex flex-wrap gap-2 mb-4"
-            >
-              {study.results.slice(0, 2).map((result, i) => (
-                <span key={i} className="text-xs text-white/50">
-                  {result}
-                </span>
-              ))}
-            </motion.div>
-
-            {/* CTA */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileHover={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-2 text-white opacity-0 group-hover:opacity-100 transition-opacity"
-            >
-              <span className="text-sm font-medium">View Case Study</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </motion.div>
-          </div>
-
-          {/* Hover Border */}
-          <div 
-            className="absolute inset-0 rounded-2xl lg:rounded-3xl border-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-            style={{ borderColor: study.color }}
-          />
-        </div>
-      </Link>
-    </motion.div>
-  );
-};
 
 const WorkShowcase = () => {
   const sectionRef = useRef(null);
@@ -114,77 +11,171 @@ const WorkShowcase = () => {
     offset: ['start end', 'end start']
   });
 
-  const marqueeX = useTransform(scrollYProgress, [0, 1], [0, -500]);
-
   return (
     <section ref={sectionRef} className="relative py-32 lg:py-48 bg-black overflow-hidden">
-      {/* Marquee Background */}
-      <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full overflow-hidden pointer-events-none">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <motion.div
-          style={{ x: marqueeX }}
-          className="flex whitespace-nowrap"
-        >
-          {[...Array(3)].map((_, i) => (
-            <span
-              key={i}
-              className="text-[200px] lg:text-[300px] font-bold text-white/[0.02] mx-8 select-none"
-            >
-              SELECTED WORK
-            </span>
-          ))}
-        </motion.div>
+          style={{ y: useTransform(scrollYProgress, [0, 1], [0, -100]) }}
+          className="absolute top-1/4 right-0 w-[600px] h-[600px] rounded-full bg-white/[0.02] blur-[150px]"
+        />
       </div>
 
       <div className="relative z-10 max-w-[1800px] mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8"
-          >
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-end">
             <div>
-              <motion.span
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="inline-block text-sm font-medium text-violet-400 tracking-wider uppercase mb-4"
+                className="inline-flex items-center gap-3 mb-6"
               >
-                Our Work
-              </motion.span>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.1]">
-                Selected
+                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase">(Selected Work)</span>
+              </motion.div>
+              
+              <motion.h2
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05]"
+              >
+                Recent
                 <br />
-                <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">
                   case studies
                 </span>
-              </h2>
+              </motion.h2>
             </div>
-            <div className="lg:max-w-md">
-              <p className="text-white/60 text-lg leading-relaxed mb-6">
-                Explore our portfolio of transformative brand experiences and business results.
-              </p>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="lg:text-right"
+            >
               <Link to="/work">
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="group inline-flex items-center gap-2 text-white font-medium"
-                >
+                <span className="group inline-flex items-center gap-3 text-white font-medium hover:text-white/70 transition-colors">
                   View all projects
                   <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </motion.button>
+                </span>
               </Link>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
 
-        {/* Case Studies Grid */}
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-12">
-          {caseStudies.map((study, index) => (
-            <CaseStudyCard key={study.id} study={study} index={index} />
+        {/* Featured Work Grid */}
+        <div className="space-y-2">
+          {caseStudies.slice(0, 2).map((study, index) => (
+            <motion.div
+              key={study.id}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: index * 0.15 }}
+            >
+              <Link to="/work" className="group block">
+                <div className="relative overflow-hidden bg-white/[0.02] border border-white/[0.05] hover:border-white/10 transition-all duration-500">
+                  <div className="grid lg:grid-cols-2">
+                    {/* Image */}
+                    <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[500px] overflow-hidden">
+                      <img
+                        src={study.image}
+                        alt={study.title}
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors duration-500" />
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-10 lg:p-16 flex flex-col justify-center">
+                      {/* Category & Number */}
+                      <div className="flex items-center justify-between mb-8">
+                        <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase">
+                          {study.category}
+                        </span>
+                        <span className="text-6xl font-bold text-white/[0.05]">
+                          0{index + 1}
+                        </span>
+                      </div>
+
+                      {/* Client */}
+                      <p className="text-sm text-white/40 mb-3">{study.client}</p>
+
+                      {/* Title */}
+                      <h3 className="text-2xl lg:text-3xl xl:text-4xl font-bold text-white mb-4 group-hover:text-gray-200 transition-colors">
+                        {study.title}
+                      </h3>
+
+                      {/* Description */}
+                      <p className="text-white/40 leading-relaxed mb-8">
+                        {study.description}
+                      </p>
+
+                      {/* Results */}
+                      <div className="flex flex-wrap gap-3 mb-8">
+                        {study.results.map((result, i) => (
+                          <span
+                            key={i}
+                            className="px-4 py-2 text-xs font-medium uppercase tracking-wider bg-white/5 text-white/50 border border-white/5 rounded-full"
+                          >
+                            {result}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Link */}
+                      <div className="flex items-center gap-3 text-white/50 group-hover:text-white transition-colors">
+                        <span className="text-sm font-medium">View case study</span>
+                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Bottom Grid */}
+        <div className="grid md:grid-cols-2 gap-2 mt-2">
+          {caseStudies.slice(2, 4).map((study, index) => (
+            <motion.div
+              key={study.id}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+            >
+              <Link to="/work" className="group block">
+                <div className="relative aspect-[4/3] overflow-hidden bg-white/[0.02] border border-white/[0.05] hover:border-white/10 transition-all duration-500">
+                  <img
+                    src={study.image}
+                    alt={study.title}
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+                  
+                  <div className="absolute bottom-0 left-0 right-0 p-8">
+                    <span className="text-[10px] font-medium text-white/40 tracking-[0.2em] uppercase block mb-3">
+                      {study.category}
+                    </span>
+                    <h3 className="text-xl lg:text-2xl font-bold text-white group-hover:text-gray-200 transition-colors">
+                      {study.title}
+                    </h3>
+                  </div>
+
+                  {/* Hover Arrow */}
+                  <div className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <ArrowUpRight className="w-5 h-5 text-white" />
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>
