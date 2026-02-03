@@ -12,23 +12,23 @@ const ServiceCard = ({ icon: Icon, title, subtitle, desc, num }) => (
     className="group"
   >
     <Link to="/services" className="block h-full">
-      <div className="relative h-full bg-white border border-black/[0.05] p-7 lg:p-9 overflow-hidden hover:bg-black/[0.01] hover:border-black/10 transition-all duration-500 shadow-sm hover:shadow-md">
-        <span className="absolute -right-3 -top-6 text-[100px] font-bold text-black/[0.02] group-hover:text-black/[0.04] transition-colors duration-500 leading-none select-none">
+      <div className="relative h-full bg-white/[0.02] border border-white/[0.05] p-7 lg:p-9 overflow-hidden hover:bg-white/[0.04] hover:border-white/10 transition-all duration-500">
+        <span className="absolute -right-3 -top-6 text-[100px] font-bold text-white/[0.02] group-hover:text-white/[0.04] transition-colors duration-500 leading-none select-none">
           {num}
         </span>
         
-        <div className="absolute inset-0 bg-gradient-to-br from-black/[0.01] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         
         <div className="relative z-10">
-          <div className="w-11 h-11 mb-6 rounded-full bg-black/[0.03] border border-black/10 flex items-center justify-center group-hover:bg-black/[0.06] group-hover:border-black/20 transition-all duration-500">
-            <Icon className="w-5 h-5 text-black/40 group-hover:text-black/70 transition-colors" />
+          <div className="w-11 h-11 mb-6 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center group-hover:bg-white/[0.08] group-hover:border-white/20 transition-all duration-500">
+            <Icon className="w-5 h-5 text-white/50 group-hover:text-white/70 transition-colors" />
           </div>
           
-          <h3 className="text-xl lg:text-2xl font-bold text-black mb-2">{title}</h3>
-          <p className="text-black/50 text-sm mb-3">{subtitle}</p>
-          <p className="text-black/40 text-sm leading-relaxed mb-6">{desc}</p>
+          <h3 className="text-xl lg:text-2xl font-bold text-white mb-2">{title}</h3>
+          <p className="text-white/40 text-sm mb-3">{subtitle}</p>
+          <p className="text-white/30 text-sm leading-relaxed mb-6">{desc}</p>
           
-          <span className="inline-flex items-center gap-2 text-black/40 group-hover:text-black/70 text-sm transition-colors">
+          <span className="inline-flex items-center gap-2 text-white/40 group-hover:text-white/70 text-sm transition-colors">
             <span>Explore</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </span>
@@ -40,13 +40,13 @@ const ServiceCard = ({ icon: Icon, title, subtitle, desc, num }) => (
 
 const ServicesSection = () => {
   return (
-    <section className="relative py-28 lg:py-40 bg-[#fafafa] overflow-hidden" data-testid="services-section">
+    <section className="relative py-28 lg:py-40 bg-black overflow-hidden" data-testid="services-section">
       <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-0 w-[700px] h-[700px] rounded-full bg-black/[0.01] blur-[180px]" />
-        <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] rounded-full bg-black/[0.01] blur-[140px]" />
+        <div className="absolute top-1/4 left-0 w-[700px] h-[700px] rounded-full bg-white/[0.01] blur-[180px]" />
+        <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] rounded-full bg-white/[0.01] blur-[140px]" />
       </div>
 
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
       <div className="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 mb-20">
@@ -56,7 +56,7 @@ const ServicesSection = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-5"
+              className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-5"
             >
               (What We Do)
             </motion.span>
@@ -65,11 +65,11 @@ const ServicesSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-black leading-[1.05]"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.05]"
             >
               Services that
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">
                 drive growth
               </span>
             </motion.h2>
@@ -81,7 +81,7 @@ const ServicesSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-base text-black/50 leading-relaxed mb-6"
+              className="text-base text-white/50 leading-relaxed mb-6"
             >
               We work with founders, CEOs, and leadership teams to shape defining ideas
               and build the strategy and systems that carry them through growth.
@@ -92,7 +92,7 @@ const ServicesSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              <Link to="/services" className="group inline-flex items-center gap-2 text-black font-medium hover:text-black/70 transition-colors">
+              <Link to="/services" className="group inline-flex items-center gap-2 text-white font-medium hover:text-white/70 transition-colors">
                 Explore all services
                 <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
