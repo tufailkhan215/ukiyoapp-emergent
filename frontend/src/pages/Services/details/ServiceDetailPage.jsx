@@ -225,31 +225,31 @@ const ServiceDetailPage = () => {
 
         {/* IMPACT STATEMENT */}
         {service.impactStatement && (
-          <section className="relative py-20 lg:py-28 bg-black">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-white">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
             <div className="max-w-[1000px] mx-auto px-6 lg:px-12 text-center">
               <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(Our Approach)</span>
-                <p className="text-2xl md:text-3xl text-white/70 leading-relaxed font-light">{service.impactStatement}</p>
+                <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(Our Approach)</span>
+                <p className="text-2xl md:text-3xl text-black/70 leading-relaxed font-light">{service.impactStatement}</p>
               </motion.div>
             </div>
           </section>
         )}
 
         {/* DESCRIPTION */}
-        <section className="relative py-20 lg:py-28 bg-black">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <section className="relative py-20 lg:py-28 bg-[#fafafa]">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
           <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
               <div>
-                <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(Overview)</motion.span>
-                <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-[1.1]">
-                  What is <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">{service.title}?</span>
+                <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(Overview)</motion.span>
+                <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl lg:text-5xl font-bold text-black leading-[1.1]">
+                  What is <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">{service.title}?</span>
                 </motion.h2>
               </div>
               <div className="lg:pt-8">
-                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-lg text-white/50 leading-relaxed mb-6">{service.description}</motion.p>
-                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-base text-white/40 leading-relaxed">{service.longDescription}</motion.p>
+                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-lg text-black/50 leading-relaxed mb-6">{service.description}</motion.p>
+                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-base text-black/40 leading-relaxed">{service.longDescription}</motion.p>
               </div>
             </div>
           </div>
@@ -257,13 +257,13 @@ const ServiceDetailPage = () => {
 
         {/* WHAT'S INCLUDED */}
         {service.whatsIncluded && (
-          <section className="relative py-20 lg:py-28 bg-black">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-white">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
             <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
               <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
                 <div>
-                  <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(What's Included)</motion.span>
-                  <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl font-bold text-white leading-[1.1] mb-6">{service.whatsIncluded.title}</motion.h2>
+                  <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(What's Included)</motion.span>
+                  <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl font-bold text-black leading-[1.1] mb-6">{service.whatsIncluded.title}</motion.h2>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <IncludedItem text={service.whatsIncluded.items[0]} />
@@ -283,12 +283,12 @@ const ServiceDetailPage = () => {
         )}
 
         {/* FEATURES */}
-        <section className="relative py-20 lg:py-28 bg-black">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <section className="relative py-20 lg:py-28 bg-[#fafafa]">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Key Features)</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white">What You <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Get</span></h2>
+              <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Key Features)</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-black">What You <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Get</span></h2>
             </motion.div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               <FeatureCard feature={service.features[0]} />
@@ -302,14 +302,14 @@ const ServiceDetailPage = () => {
         </section>
 
         {/* PROCESS */}
-        <section className="relative py-20 lg:py-28 bg-black">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <section className="relative py-20 lg:py-28 bg-white">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
           <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
               <div className="lg:sticky lg:top-32 lg:self-start">
-                <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(Our Process)</motion.span>
-                <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl font-bold text-white leading-[1.1] mb-8">How We <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Deliver</span></motion.h2>
-                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-base text-white/40 leading-relaxed">Our proven process ensures exceptional results every time.</motion.p>
+                <motion.span initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(Our Process)</motion.span>
+                <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl font-bold text-black leading-[1.1] mb-8">How We <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Deliver</span></motion.h2>
+                <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-base text-black/50 leading-relaxed">Our proven process ensures exceptional results every time.</motion.p>
               </div>
               <div>
                 <ProcessStep step={service.process[0]} isLast={false} />
@@ -325,13 +325,13 @@ const ServiceDetailPage = () => {
 
         {/* 3-TIER PRICING */}
         {service.pricing?.tiers && (
-          <section className="relative py-20 lg:py-28 bg-black" id="pricing">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-[#fafafa]" id="pricing">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
             <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
               <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Investment)</span>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Plan</span></h2>
-                <p className="text-white/40 max-w-xl mx-auto">Select the package that best fits your needs. All plans include our signature quality and support.</p>
+                <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Investment)</span>
+                <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Plan</span></h2>
+                <p className="text-black/50 max-w-xl mx-auto">Select the package that best fits your needs. All plans include our signature quality and support.</p>
               </motion.div>
               <div className="grid lg:grid-cols-3 gap-6">
                 <PricingTier tier={service.pricing.tiers[0]} ctaLink={ctaLink} />
@@ -340,7 +340,7 @@ const ServiceDetailPage = () => {
               </div>
               {service.pricing.monthlyAddon?.available && (
                 <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center mt-8">
-                  <p className="text-white/40 text-sm">Need ongoing support? Add <span className="text-white font-semibold">{service.pricing.monthlyAddon.price}</span> for {service.pricing.monthlyAddon.description}</p>
+                  <p className="text-black/50 text-sm">Need ongoing support? Add <span className="text-black font-semibold">{service.pricing.monthlyAddon.price}</span> for {service.pricing.monthlyAddon.description}</p>
                 </motion.div>
               )}
             </div>
@@ -349,16 +349,16 @@ const ServiceDetailPage = () => {
 
         {/* TESTIMONIAL */}
         {service.testimonial && (
-          <section className="relative py-20 lg:py-28 bg-black">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <section className="relative py-20 lg:py-28 bg-white">
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
             <div className="relative z-10 max-w-[1000px] mx-auto px-6 lg:px-12 text-center">
-              <Quote className="w-16 h-16 text-white/10 mx-auto mb-8" />
-              <motion.blockquote initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-xl md:text-2xl lg:text-3xl text-white font-medium leading-relaxed mb-10">"{service.testimonial.quote}"</motion.blockquote>
+              <Quote className="w-16 h-16 text-black/[0.05] mx-auto mb-8" />
+              <motion.blockquote initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-xl md:text-2xl lg:text-3xl text-black font-medium leading-relaxed mb-10">"{service.testimonial.quote}"</motion.blockquote>
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-center justify-center gap-4">
                 {service.testimonial.image && <img src={service.testimonial.image} alt={service.testimonial.author} className="w-12 h-12 rounded-full object-cover grayscale" />}
                 <div className="text-left">
-                  <p className="text-white font-semibold">{service.testimonial.author}</p>
-                  <p className="text-white/40 text-sm">{service.testimonial.role}, {service.testimonial.company}</p>
+                  <p className="text-black font-semibold">{service.testimonial.author}</p>
+                  <p className="text-black/50 text-sm">{service.testimonial.role}, {service.testimonial.company}</p>
                 </div>
               </motion.div>
             </div>
