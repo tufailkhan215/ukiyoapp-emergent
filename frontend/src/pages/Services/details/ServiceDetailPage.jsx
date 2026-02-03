@@ -103,7 +103,7 @@ const PricingTier = ({ tier, ctaLink }) => (
         {tier.features[7] && <TierFeature text={tier.features[7]} />}
       </div>
       <a href={ctaLink} target="_blank" rel="noopener noreferrer">
-        <button className={`w-full py-3 rounded-full font-semibold transition-all ${tier.highlighted ? 'bg-white text-black hover:bg-gray-200' : 'border border-white/20 text-white hover:bg-white/5'}`}>Get Started</button>
+        <button className={`w-full py-3 rounded-full font-semibold transition-all ${tier.highlighted ? 'bg-black text-white hover:bg-black/80' : 'border border-black/20 text-black hover:bg-black/5'}`}>Get Started</button>
       </a>
     </div>
   </motion.div>
@@ -111,41 +111,41 @@ const PricingTier = ({ tier, ctaLink }) => (
 
 const TierFeature = ({ text }) => text ? (
   <div className="flex items-start gap-3">
-    <Check className="w-4 h-4 text-white/50 mt-0.5 flex-shrink-0" />
-    <span className="text-sm text-white/60">{text}</span>
+    <Check className="w-4 h-4 text-black/50 mt-0.5 flex-shrink-0" />
+    <span className="text-sm text-black/60">{text}</span>
   </div>
 ) : null;
 
 const FaqItem = ({ faq, isOpen, onClick }) => (
-  <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="border border-white/[0.05] bg-white/[0.01]">
+  <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="border border-black/5 bg-white shadow-sm">
     <button onClick={onClick} className="w-full flex items-center justify-between p-6 text-left">
-      <span className="text-white font-medium pr-4">{faq.question}</span>
-      {isOpen ? <Minus className="w-5 h-5 text-white/40 flex-shrink-0" /> : <Plus className="w-5 h-5 text-white/40 flex-shrink-0" />}
+      <span className="text-black font-medium pr-4">{faq.question}</span>
+      {isOpen ? <Minus className="w-5 h-5 text-black/40 flex-shrink-0" /> : <Plus className="w-5 h-5 text-black/40 flex-shrink-0" />}
     </button>
-    {isOpen && <div className="px-6 pb-6"><p className="text-white/50 leading-relaxed">{faq.answer}</p></div>}
+    {isOpen && <div className="px-6 pb-6"><p className="text-black/50 leading-relaxed">{faq.answer}</p></div>}
   </motion.div>
 );
 
 const UseCaseTag = ({ text }) => (
-  <motion.span initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="px-5 py-2.5 border border-white/10 bg-white/[0.02] text-white/70 rounded-full text-sm hover:bg-white/[0.05] hover:border-white/20 transition-all">{text}</motion.span>
+  <motion.span initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="px-5 py-2.5 border border-black/10 bg-white text-black/70 rounded-full text-sm hover:bg-black/5 hover:border-black/20 transition-all shadow-sm">{text}</motion.span>
 );
 
 const IncludedItem = ({ text }) => (
   <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="flex items-start gap-3">
-    <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-      <Check className="w-3 h-3 text-white/70" />
+    <div className="w-5 h-5 rounded-full bg-black/5 flex items-center justify-center flex-shrink-0 mt-0.5">
+      <Check className="w-3 h-3 text-black/70" />
     </div>
-    <span className="text-white/60 text-sm">{text}</span>
+    <span className="text-black/60 text-sm">{text}</span>
   </motion.div>
 );
 
 const RelatedServiceCard = ({ service, serviceId }) => (
   <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
     <Link to={`/services/${serviceId}`} className="group block h-full">
-      <div className="h-full p-6 border border-white/[0.05] bg-white/[0.01] hover:bg-white/[0.03] hover:border-white/10 transition-all">
-        <h3 className="text-lg font-bold text-white mb-2 group-hover:text-gray-200 transition-colors">{service.title}</h3>
-        <p className="text-sm text-white/40 mb-4 line-clamp-2">{service.description}</p>
-        <span className="inline-flex items-center gap-2 text-sm text-white/50 group-hover:text-white transition-colors">
+      <div className="h-full p-6 border border-black/5 bg-white hover:bg-black/[0.01] hover:border-black/10 transition-all shadow-sm">
+        <h3 className="text-lg font-bold text-black mb-2 group-hover:text-black/80 transition-colors">{service.title}</h3>
+        <p className="text-sm text-black/50 mb-4 line-clamp-2">{service.description}</p>
+        <span className="inline-flex items-center gap-2 text-sm text-black/50 group-hover:text-black transition-colors">
           Learn more <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
         </span>
       </div>
@@ -161,10 +161,10 @@ const ServiceDetailPage = () => {
   if (!service) {
     return (
       <PageTransition>
-        <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="min-h-screen bg-[#fafafa] flex items-center justify-center">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-white mb-4">Service Not Found</h1>
-            <Link to="/services" className="text-white/60 hover:text-white">← Back to Services</Link>
+            <h1 className="text-4xl font-bold text-black mb-4">Service Not Found</h1>
+            <Link to="/services" className="text-black/60 hover:text-black">← Back to Services</Link>
           </div>
         </div>
       </PageTransition>
@@ -176,43 +176,43 @@ const ServiceDetailPage = () => {
 
   return (
     <PageTransition>
-      <main className="bg-black" data-testid={`service-detail-${serviceId}`}>
+      <main className="bg-[#fafafa]" data-testid={`service-detail-${serviceId}`}>
         {/* HERO */}
         <section className="relative min-h-screen flex items-center overflow-hidden">
           <HeroCanvas />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-[#fafafa]" />
           <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 py-32">
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="mb-10">
-              <Link to="/services" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors group">
+              <Link to="/services" className="inline-flex items-center gap-2 text-black/40 hover:text-black transition-colors group">
                 <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
                 <span className="text-sm">Back to Services</span>
               </Link>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mb-6">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.02]">
-                <Sparkles className="w-4 h-4 text-white/60" />
-                <span className="text-sm text-white/60">{category?.name}</span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/10 bg-white shadow-sm">
+                <Sparkles className="w-4 h-4 text-black/40" />
+                <span className="text-sm text-black/60">{category?.name}</span>
               </span>
             </motion.div>
-            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.95] tracking-tight mb-6">
-              <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-600">{service.title}</span>
+            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-black leading-[0.95] tracking-tight mb-6">
+              <span className="text-transparent bg-clip-text bg-gradient-to-b from-black via-black/70 to-black/40">{service.title}</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-xl md:text-2xl text-white/50 font-light mb-4 max-w-2xl">{service.subtitle}</motion.p>
-            <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="text-lg text-white/40 mb-10 max-w-xl">{service.heroTagline}</motion.p>
+            <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-xl md:text-2xl text-black/50 font-light mb-4 max-w-2xl">{service.subtitle}</motion.p>
+            <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="text-lg text-black/40 mb-10 max-w-xl">{service.heroTagline}</motion.p>
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="flex flex-wrap gap-4">
               <a href={ctaLink} target="_blank" rel="noopener noreferrer">
-                <button className="group px-8 py-4 bg-white text-black rounded-full font-semibold">
+                <button className="group px-8 py-4 bg-black text-white rounded-full font-semibold">
                   <span className="flex items-center gap-2">Book Free Consultation <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
                 </button>
               </a>
-              <Link to="/work"><button className="px-8 py-4 border border-white/20 text-white rounded-full font-semibold hover:bg-white/5 transition-all">View Case Studies</button></Link>
+              <Link to="/work"><button className="px-8 py-4 border border-black/20 text-black rounded-full font-semibold hover:bg-black/5 transition-all">View Case Studies</button></Link>
             </motion.div>
           </div>
         </section>
 
         {/* STATS */}
-        <section className="relative py-20 lg:py-28 bg-black">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <section className="relative py-20 lg:py-28 bg-[#fafafa]">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard stat={service.stats[0]} num="01" />
