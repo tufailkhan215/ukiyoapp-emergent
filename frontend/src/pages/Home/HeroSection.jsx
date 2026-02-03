@@ -30,25 +30,25 @@ const HeroSection = () => {
 
     const animate = () => {
       time++;
-      ctx.fillStyle = '#000';
+      ctx.fillStyle = '#fafafa';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Mouse-following blob
       const mx = mouseX * canvas.width;
       const my = mouseY * canvas.height;
-      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 350);
-      mg.addColorStop(0, 'rgba(255,255,255,0.06)');
-      mg.addColorStop(1, 'rgba(0,0,0,0)');
+      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 400);
+      mg.addColorStop(0, 'rgba(0,0,0,0.03)');
+      mg.addColorStop(1, 'rgba(250,250,250,0)');
       ctx.fillStyle = mg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Blob 1 - large
+      // Blob 1 - large elegant
       const x1 = canvas.width * (0.2 + Math.sin(time * 0.0003) * 0.1);
       const y1 = canvas.height * (0.35 + Math.cos(time * 0.0004) * 0.1);
       const g1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, canvas.width * 0.4);
-      g1.addColorStop(0, 'rgba(255,255,255,0.05)');
-      g1.addColorStop(0.5, 'rgba(200,200,200,0.02)');
-      g1.addColorStop(1, 'rgba(0,0,0,0)');
+      g1.addColorStop(0, 'rgba(0,0,0,0.02)');
+      g1.addColorStop(0.5, 'rgba(0,0,0,0.01)');
+      g1.addColorStop(1, 'rgba(250,250,250,0)');
       ctx.fillStyle = g1;
       ctx.beginPath();
       ctx.arc(x1, y1, canvas.width * 0.4, 0, Math.PI * 2);
@@ -58,9 +58,9 @@ const HeroSection = () => {
       const x2 = canvas.width * (0.8 + Math.sin(time * 0.0004 + 2) * 0.1);
       const y2 = canvas.height * (0.6 + Math.cos(time * 0.0003 + 2) * 0.08);
       const g2 = ctx.createRadialGradient(x2, y2, 0, x2, y2, canvas.width * 0.3);
-      g2.addColorStop(0, 'rgba(255,255,255,0.04)');
-      g2.addColorStop(0.5, 'rgba(180,180,180,0.02)');
-      g2.addColorStop(1, 'rgba(0,0,0,0)');
+      g2.addColorStop(0, 'rgba(0,0,0,0.02)');
+      g2.addColorStop(0.5, 'rgba(0,0,0,0.008)');
+      g2.addColorStop(1, 'rgba(250,250,250,0)');
       ctx.fillStyle = g2;
       ctx.beginPath();
       ctx.arc(x2, y2, canvas.width * 0.3, 0, Math.PI * 2);
@@ -70,8 +70,8 @@ const HeroSection = () => {
       const x3 = canvas.width * (0.5 + Math.sin(time * 0.00035 + 4) * 0.12);
       const y3 = canvas.height * (0.8 + Math.cos(time * 0.00045 + 4) * 0.08);
       const g3 = ctx.createRadialGradient(x3, y3, 0, x3, y3, canvas.width * 0.28);
-      g3.addColorStop(0, 'rgba(255,255,255,0.035)');
-      g3.addColorStop(1, 'rgba(0,0,0,0)');
+      g3.addColorStop(0, 'rgba(0,0,0,0.015)');
+      g3.addColorStop(1, 'rgba(250,250,250,0)');
       ctx.fillStyle = g3;
       ctx.beginPath();
       ctx.arc(x3, y3, canvas.width * 0.28, 0, Math.PI * 2);
@@ -89,15 +89,15 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative min-h-[110vh] flex items-center justify-center overflow-hidden bg-black" data-testid="hero-section">
+    <section className="relative min-h-[110vh] flex items-center justify-center overflow-hidden bg-[#fafafa]" data-testid="hero-section">
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-transparent to-[#fafafa]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-transparent to-white/30" />
 
       <div 
-        className="absolute inset-0 opacity-[0.02]"
+        className="absolute inset-0 opacity-[0.015]"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+          backgroundImage: 'linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px)',
           backgroundSize: '80px 80px'
         }}
       />
@@ -111,14 +111,14 @@ const HeroSection = () => {
         >
           <div className="inline-flex items-center gap-4">
             <motion.span 
-              className="w-14 h-px bg-gradient-to-r from-transparent to-white/40"
+              className="w-14 h-px bg-gradient-to-r from-transparent to-black/20"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 1, delay: 0.5 }}
             />
-            <span className="text-[11px] font-medium text-white/50 tracking-[0.35em] uppercase">Creative Branding Agency</span>
+            <span className="text-[11px] font-medium text-black/40 tracking-[0.35em] uppercase">Creative Branding Agency</span>
             <motion.span 
-              className="w-14 h-px bg-gradient-to-l from-transparent to-white/40"
+              className="w-14 h-px bg-gradient-to-l from-transparent to-black/20"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 1, delay: 0.5 }}
@@ -133,11 +133,11 @@ const HeroSection = () => {
             transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[9rem] font-bold leading-[0.9] tracking-tight"
           >
-            <span className="text-white">We Create</span>
+            <span className="text-black">We Create</span>
             <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-600">Exceptional</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-b from-black via-black/60 to-black/30">Exceptional</span>
             <br />
-            <span className="text-white">Brand Experiences</span>
+            <span className="text-black">Brand Experiences</span>
           </motion.h1>
         </div>
 
@@ -145,7 +145,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.8 }}
-          className="text-base md:text-lg lg:text-xl text-white/40 max-w-2xl mx-auto mb-12 leading-relaxed font-light"
+          className="text-base md:text-lg lg:text-xl text-black/50 max-w-2xl mx-auto mb-12 leading-relaxed font-light"
         >
           Through strategy, creativity, and cutting-edge automation—delivering
           impactful results that transform businesses.
@@ -161,7 +161,7 @@ const HeroSection = () => {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="group relative px-8 py-4 bg-white text-black rounded-full font-semibold text-base overflow-hidden"
+              className="group relative px-8 py-4 bg-black text-white rounded-full font-semibold text-base overflow-hidden"
               data-testid="hero-cta-primary"
             >
               <span className="relative z-10 flex items-center gap-2">
@@ -174,7 +174,7 @@ const HeroSection = () => {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="group px-8 py-4 border border-white/20 text-white rounded-full font-semibold text-base hover:bg-white/5 transition-all"
+              className="group px-8 py-4 border border-black/20 text-black rounded-full font-semibold text-base hover:bg-black/5 transition-all"
               data-testid="hero-cta-secondary"
             >
               <span className="flex items-center gap-2">
@@ -192,16 +192,16 @@ const HeroSection = () => {
         transition={{ delay: 1.5 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
       >
-        <span className="text-[10px] text-white/30 tracking-[0.4em] uppercase">Scroll</span>
+        <span className="text-[10px] text-black/30 tracking-[0.4em] uppercase">Scroll</span>
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-5 h-8 border border-white/20 rounded-full flex justify-center pt-1.5"
+          className="w-5 h-8 border border-black/20 rounded-full flex justify-center pt-1.5"
         >
           <motion.div
             animate={{ y: [0, 12, 0], opacity: [1, 0.3, 1] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-1 h-1.5 bg-white/50 rounded-full"
+            className="w-1 h-1.5 bg-black/50 rounded-full"
           />
         </motion.div>
       </motion.div>
