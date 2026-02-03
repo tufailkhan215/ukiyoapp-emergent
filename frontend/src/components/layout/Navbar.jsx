@@ -3,15 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 
-const navigation = [
-  { name: 'Home', path: '/' },
-  { name: 'Services', path: '/services', hasDropdown: true },
-  { name: 'Work', path: '/work' },
-  { name: 'About', path: '/about' },
-  { name: 'Blog', path: '/blog' },
-  { name: 'Contact', path: '/contact' }
-];
-
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -45,14 +36,14 @@ const Navbar = () => {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-black/90 backdrop-blur-xl border-b border-white/10' : 'bg-transparent'}`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-white/90 backdrop-blur-xl border-b border-black/5 shadow-sm' : 'bg-transparent'}`}
       >
         <div className="max-w-[1800px] mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-20 lg:h-24">
             <Link to="/" className="relative z-50">
               <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-2">
-                <span className="text-2xl lg:text-3xl font-bold text-white tracking-tighter">UKIYO</span>
-                <span className="text-[10px] text-white/60 font-light tracking-widest hidden sm:block">PRODUCTIONS</span>
+                <span className="text-2xl lg:text-3xl font-bold text-black tracking-tighter">UKIYO</span>
+                <span className="text-[10px] text-black/50 font-light tracking-widest hidden sm:block">PRODUCTIONS</span>
               </motion.div>
             </Link>
 
@@ -61,14 +52,14 @@ const Navbar = () => {
               
               <div className="relative" onMouseEnter={() => setActiveDropdown('Services')} onMouseLeave={() => setActiveDropdown(null)}>
                 <Link to="/services" className="group relative flex items-center gap-1">
-                  <span className={`text-sm font-medium tracking-wide transition-colors duration-300 ${location.pathname.startsWith('/services') ? 'text-white' : 'text-white/60 hover:text-white'}`}>Services</span>
-                  <ChevronDown className={`w-4 h-4 text-white/40 transition-transform duration-300 ${activeDropdown === 'Services' ? 'rotate-180' : ''}`} />
+                  <span className={`text-sm font-medium tracking-wide transition-colors duration-300 ${location.pathname.startsWith('/services') ? 'text-black' : 'text-black/60 hover:text-black'}`}>Services</span>
+                  <ChevronDown className={`w-4 h-4 text-black/40 transition-transform duration-300 ${activeDropdown === 'Services' ? 'rotate-180' : ''}`} />
                 </Link>
                 
                 <AnimatePresence>
                   {activeDropdown === 'Services' && (
                     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.2 }} className="absolute top-full left-0 pt-4">
-                      <div className="w-[600px] bg-black/95 backdrop-blur-xl border border-white/10 p-6 grid grid-cols-2 gap-6">
+                      <div className="w-[600px] bg-white/95 backdrop-blur-xl border border-black/10 shadow-2xl p-6 grid grid-cols-2 gap-6">
                         <DropdownCategory title="Brand Strategy" services={[
                           { name: 'Company Agent Builder', path: '/services/company-agent-builder' },
                           { name: 'Partnership & Collaboration', path: '/services/partnership-collaboration' }
@@ -107,7 +98,7 @@ const Navbar = () => {
 
             <div className="hidden lg:block">
               <Link to="/contact">
-                <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="group flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full text-sm font-semibold hover:bg-gray-200 transition-colors duration-300">
+                <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="group flex items-center gap-2 px-6 py-3 bg-black text-white rounded-full text-sm font-semibold hover:bg-black/80 transition-colors duration-300">
                   Start Project
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </motion.button>
@@ -122,7 +113,7 @@ const Navbar = () => {
                   </motion.div>
                 ) : (
                   <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                    <Menu className="w-6 h-6 text-white" />
+                    <Menu className="w-6 h-6 text-black" />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -156,14 +147,14 @@ const Navbar = () => {
 
 const NavLink = ({ name, path, location }) => (
   <Link to={path} className="group relative">
-    <span className={`text-sm font-medium tracking-wide transition-colors duration-300 ${location.pathname === path ? 'text-white' : 'text-white/60 hover:text-white'}`}>{name}</span>
-    <motion.span className="absolute -bottom-1 left-0 h-[2px] bg-gradient-to-r from-white to-gray-400" initial={{ width: 0 }} animate={{ width: location.pathname === path ? '100%' : 0 }} whileHover={{ width: '100%' }} transition={{ duration: 0.3 }} />
+    <span className={`text-sm font-medium tracking-wide transition-colors duration-300 ${location.pathname === path ? 'text-black' : 'text-black/60 hover:text-black'}`}>{name}</span>
+    <motion.span className="absolute -bottom-1 left-0 h-[2px] bg-gradient-to-r from-black to-black/50" initial={{ width: 0 }} animate={{ width: location.pathname === path ? '100%' : 0 }} whileHover={{ width: '100%' }} transition={{ duration: 0.3 }} />
   </Link>
 );
 
 const DropdownCategory = ({ title, services }) => (
   <div>
-    <span className="text-xs font-medium text-white/40 tracking-[0.2em] uppercase mb-3 block">{title}</span>
+    <span className="text-xs font-medium text-black/40 tracking-[0.2em] uppercase mb-3 block">{title}</span>
     <div className="space-y-2">
       {services.length > 0 && <DropdownLink service={services[0]} />}
       {services.length > 1 && <DropdownLink service={services[1]} />}
@@ -173,7 +164,7 @@ const DropdownCategory = ({ title, services }) => (
 );
 
 const DropdownLink = ({ service }) => (
-  <Link to={service.path} className="block text-sm text-white/70 hover:text-white hover:translate-x-1 transition-all py-1">{service.name}</Link>
+  <Link to={service.path} className="block text-sm text-black/70 hover:text-black hover:translate-x-1 transition-all py-1">{service.name}</Link>
 );
 
 const MobileNavLink = ({ name, path, i, variants }) => (
