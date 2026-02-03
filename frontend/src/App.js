@@ -15,6 +15,7 @@ import ServiceDetailPage from './pages/Services/details/ServiceDetailPage';
 import WorkPage from './pages/Work/WorkPage';
 import AboutPage from './pages/About/AboutPage';
 import BlogPage from './pages/Blog/BlogPage';
+import BlogCategoryPage from './pages/Blog/BlogCategoryPage';
 import ContactPage from './pages/Contact/ContactPage';
 
 function App() {
@@ -33,6 +34,7 @@ function App() {
               <Route path="/work/:id" element={<WorkPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/category/:categoryId" element={<BlogCategoryPage />} />
               <Route path="/blog/:id" element={<BlogPage />} />
               <Route path="/contact" element={<ContactPage />} />
             </Routes>
