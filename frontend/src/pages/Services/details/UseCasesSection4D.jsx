@@ -48,6 +48,7 @@ const UseCaseCard = ({ text, index, onClick }) => (
     whileHover={{ scale: 1.03, y: -5 }}
     onClick={onClick}
     className="group cursor-pointer relative"
+    data-testid={`use-case-card-${index}`}
   >
     <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-white/10 to-white/5 opacity-0 group-hover:opacity-100 blur-lg transition-opacity" />
     <div className="relative px-6 py-5 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 transition-all">
