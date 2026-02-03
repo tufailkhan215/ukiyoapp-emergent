@@ -5,7 +5,8 @@ import MarqueeLogos from './MarqueeLogos';
 import BigStatement from './BigStatement';
 import TransformationSection from './TransformationSection';
 import ServicesSection from './ServicesSection';
-import ValueStackSection from './ValueStackSection';
+import ServiceBundleSection from './ServiceBundleSection';
+import FunnyInfographic from './FunnyInfographic';
 import WorkSection from './WorkSection';
 import StatsSection from './StatsSection';
 import TestimonialsSection from './TestimonialsSection';
@@ -13,6 +14,7 @@ import GuaranteeSection from './GuaranteeSection';
 import LeadMagnetSection from './LeadMagnetSection';
 import UrgencySection from './UrgencySection';
 import AboutSection from './AboutSection';
+import AssholesPopup from './AssholesPopup';
 
 const HomePage = () => {
   return (
@@ -23,7 +25,8 @@ const HomePage = () => {
         <BigStatement />
         <TransformationSection />
         <ServicesSection />
-        <ValueStackSection />
+        <ServiceBundleSection />
+        <FunnyInfographic />
         <WorkSection />
         <StatsSection />
         <TestimonialsSection />
@@ -31,6 +34,7 @@ const HomePage = () => {
         <LeadMagnetSection />
         <UrgencySection />
         <AboutSection />
+        <AssholesPopup />
       </main>
     </PageTransition>
   );
