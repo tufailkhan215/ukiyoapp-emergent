@@ -4,8 +4,8 @@ import { ArrowUpRight, Filter, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageTransition from '../../components/layout/PageTransition';
 
-// Clean Canvas Background
-const CanvasBackground = () => {
+// Marble Canvas Background
+const MarbleCanvas = () => {
   const canvasRef = useRef(null);
   
   useEffect(() => {
@@ -14,6 +14,8 @@ const CanvasBackground = () => {
     const ctx = canvas.getContext('2d');
     let animationId;
     let time = 0;
+    let mouseX = 0.5;
+    let mouseY = 0.5;
     
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -22,19 +24,50 @@ const CanvasBackground = () => {
     resize();
     window.addEventListener('resize', resize);
     
+    const handleMouseMove = (e) => {
+      mouseX = e.clientX / window.innerWidth;
+      mouseY = e.clientY / window.innerHeight;
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    
     const animate = () => {
       time++;
-      ctx.fillStyle = '#fafafa';
+      ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      // Subtle blob
+      // Mouse glow
+      const mx = mouseX * canvas.width;
+      const my = mouseY * canvas.height;
+      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 350);
+      mg.addColorStop(0, 'rgba(255,255,255,0.04)');
+      mg.addColorStop(0.5, 'rgba(200,200,200,0.02)');
+      mg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = mg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      // Marble blob 1
       const x1 = canvas.width * (0.3 + Math.sin(time * 0.0003) * 0.1);
       const y1 = canvas.height * (0.4 + Math.cos(time * 0.0004) * 0.1);
-      const g1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, 400);
-      g1.addColorStop(0, 'rgba(0,0,0,0.02)');
+      const g1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, canvas.width * 0.4);
+      g1.addColorStop(0, 'rgba(255,255,255,0.05)');
+      g1.addColorStop(0.4, 'rgba(150,150,150,0.02)');
       g1.addColorStop(1, 'transparent');
       ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      ctx.arc(x1, y1, canvas.width * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Marble blob 2
+      const x2 = canvas.width * (0.7 + Math.sin(time * 0.00025 + 2) * 0.1);
+      const y2 = canvas.height * (0.6 + Math.cos(time * 0.0003 + 2) * 0.1);
+      const g2 = ctx.createRadialGradient(x2, y2, 0, x2, y2, canvas.width * 0.35);
+      g2.addColorStop(0, 'rgba(255,255,255,0.04)');
+      g2.addColorStop(0.5, 'rgba(150,150,150,0.015)');
+      g2.addColorStop(1, 'transparent');
+      ctx.fillStyle = g2;
+      ctx.beginPath();
+      ctx.arc(x2, y2, canvas.width * 0.35, 0, Math.PI * 2);
+      ctx.fill();
       
       animationId = requestAnimationFrame(animate);
     };
@@ -43,10 +76,11 @@ const CanvasBackground = () => {
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
   
-  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
+  return <canvas ref={canvasRef} className="fixed inset-0 w-full h-full pointer-events-none" />;
 };
 
 // Project Card
@@ -66,7 +100,7 @@ const ProjectCard = ({ project, index, size = 'normal' }) => {
       viewport={{ once: true }}
       transition={{ duration: 0.8, delay: index * 0.1 }}
       layout
-      className={`group relative ${sizeClasses[size]} overflow-hidden bg-white border border-black/5 shadow-sm hover:shadow-lg transition-shadow`}
+      className={`group relative ${sizeClasses[size]} overflow-hidden glass-card`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -78,9 +112,9 @@ const ProjectCard = ({ project, index, size = 'normal' }) => {
         className="absolute inset-0 w-full h-full object-cover"
       />
       
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
       
-      <div className="absolute top-4 left-4 px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full">
+      <div className="absolute top-4 left-4 px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full border border-white/10">
         <span className="text-xs text-white uppercase tracking-wider">{project.category}</span>
       </div>
       
@@ -97,7 +131,7 @@ const ProjectCard = ({ project, index, size = 'normal' }) => {
         
         <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: isHovered ? 0 : 20, opacity: isHovered ? 1 : 0 }} transition={{ duration: 0.3, delay: 0.15 }} className="flex flex-wrap gap-2 mb-4">
           {project.results.slice(0, 3).map((result, i) => (
-            <span key={i} className="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-xs text-white/80">{result}</span>
+            <span key={i} className="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-xs text-white/80 border border-white/10">{result}</span>
           ))}
         </motion.div>
         
@@ -114,9 +148,9 @@ const ProjectCard = ({ project, index, size = 'normal' }) => {
 
 // Gallery Item
 const BrandingItem = ({ item, index }) => (
-  <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.05 }} className="group relative aspect-square overflow-hidden bg-white border border-black/5 hover:border-black/10 transition-all shadow-sm">
+  <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.05 }} className="group relative aspect-square overflow-hidden glass-card">
     <img src={item.image} alt={item.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-500" />
-    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+    <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
       <span className="text-white text-sm font-medium">{item.title}</span>
     </div>
   </motion.div>
@@ -125,8 +159,8 @@ const BrandingItem = ({ item, index }) => (
 // Stat Item
 const StatItem = ({ stat, index }) => (
   <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.1 }} className="text-center">
-    <div className="text-4xl md:text-5xl lg:text-6xl font-black text-black mb-2">{stat.value}</div>
-    <p className="text-black/40 text-sm uppercase tracking-wider">{stat.label}</p>
+    <div className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-2">{stat.value}</div>
+    <p className="text-white/40 text-sm uppercase tracking-wider">{stat.label}</p>
   </motion.div>
 );
 
@@ -171,19 +205,19 @@ const WorkPage = () => {
 
   return (
     <PageTransition>
-      <main className="bg-[#fafafa] min-h-screen" data-testid="work-page">
+      <main className="bg-black min-h-screen relative" data-testid="work-page">
+        <MarbleCanvas />
+        
         {/* HERO */}
         <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden">
-          <CanvasBackground />
-          
           <motion.div style={{ opacity: heroOpacity }} className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-32 pb-20">
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="text-center">
-              <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-6">(Our Work)</span>
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-black leading-[0.9] tracking-tight mb-8">
-                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-black via-black/70 to-black/40">ACTIVATIONS &</span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-black/60 via-black/40 to-black/20">CASE STUDIES</span>
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">(Our Work)</span>
+              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[0.9] tracking-tight mb-8">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white via-white/70 to-white/40">ACTIVATIONS &</span>
+                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white/60 via-white/40 to-white/20">CASE STUDIES</span>
               </h1>
-              <p className="text-lg md:text-xl text-black/50 max-w-2xl mx-auto mb-12">
+              <p className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-12">
                 Discover our diverse projects and activations tailored to meet your needs. We're committed to delivering innovative solutions that drive success.
               </p>
               
@@ -195,19 +229,19 @@ const WorkPage = () => {
         </section>
 
         {/* BRANDING */}
-        <section className="relative py-32 lg:py-40 bg-white">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+        <section className="relative py-32 lg:py-40">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
             <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
               <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Branding)</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">Brand <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Activations</span></h2>
-                <p className="text-black/50 leading-relaxed">Branding is key to a standout identity and success. We activate your brand with powerful social media content, strategic partnerships, and engaging articles.</p>
+                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Branding)</span>
+                <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Brand <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Activations</span></h2>
+                <p className="text-white/50 leading-relaxed">Branding is key to a standout identity and success. We activate your brand with powerful social media content, strategic partnerships, and engaging articles.</p>
               </motion.div>
               
               <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="flex justify-end">
-                <Link to="/contact" className="group inline-flex items-center gap-3 px-8 py-4 bg-black text-white rounded-full font-semibold hover:bg-black/80 transition-colors">
+                <Link to="/contact" className="group inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition-colors">
                   <span>Start Your Project</span>
                   <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </Link>
@@ -221,25 +255,25 @@ const WorkPage = () => {
         </section>
 
         {/* CASE STUDIES */}
-        <section className="relative py-32 lg:py-40 bg-[#fafafa]">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent" />
+        <section className="relative py-32 lg:py-40">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           
-          <div className="max-w-[1600px] mx-auto px-6 lg:px-12">
+          <div className="max-w-[1600px] mx-auto px-6 lg:px-12 relative z-10">
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
               <div>
-                <span className="text-[10px] font-medium text-black/40 tracking-[0.3em] uppercase block mb-4">(Case Studies)</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-black">Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-black/60 to-black/30">Projects</span></h2>
+                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Case Studies)</span>
+                <h2 className="text-4xl md:text-5xl font-bold text-white">Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Projects</span></h2>
               </div>
               
               <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide">
-                <Filter className="w-4 h-4 text-black/40 flex-shrink-0" />
+                <Filter className="w-4 h-4 text-white/40 flex-shrink-0" />
                 {categories.map((category) => (
-                  <motion.button key={category} onClick={() => setActiveFilter(category)} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 ${activeFilter === category ? 'bg-black text-white' : 'bg-white text-black/60 border border-black/10 hover:bg-black/[0.02] shadow-sm'}`}>
+                  <motion.button key={category} onClick={() => setActiveFilter(category)} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 ${activeFilter === category ? 'bg-white text-black' : 'bg-white/5 text-white/60 border border-white/10 hover:bg-white/10'}`}>
                     {category}
                   </motion.button>
                 ))}
                 {activeFilter !== 'All' && (
-                  <button onClick={() => setActiveFilter('All')} className="p-2 rounded-full bg-white text-black/60 hover:bg-black/[0.05] transition-colors shadow-sm">
+                  <button onClick={() => setActiveFilter('All')} className="p-2 rounded-full bg-white/5 text-white/60 hover:bg-white/10 transition-colors border border-white/10">
                     <X className="w-4 h-4" />
                   </button>
                 )}
@@ -254,17 +288,18 @@ const WorkPage = () => {
             
             {filteredProjects.length === 0 && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-20">
-                <p className="text-black/50 text-lg">No projects found in this category.</p>
+                <p className="text-white/50 text-lg">No projects found in this category.</p>
               </motion.div>
             )}
           </div>
         </section>
 
         {/* CTA */}
-        <section className="relative py-32 lg:py-48 overflow-hidden bg-black">
+        <section className="relative py-32 lg:py-48 overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03),transparent_70%)]" />
           
-          <div className="relative max-w-[1000px] mx-auto px-6 lg:px-12 text-center">
+          <div className="relative max-w-[1000px] mx-auto px-6 lg:px-12 text-center z-10">
             <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Let's Create Something Extraordinary</h2>
               <p className="text-lg text-white/50 mb-10 max-w-xl mx-auto">Ready to transform your brand? Let's discuss how we can help you achieve results that matter.</p>
