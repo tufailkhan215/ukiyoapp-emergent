@@ -1,7 +1,37 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
-import { testimonials } from '../../data/mock';
+
+const testimonials = [
+  {
+    name: "Sarah Chen",
+    role: "CEO",
+    company: "TechVenture AI",
+    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80",
+    quote: "Ukiyo transformed our entire digital presence. Their AI automation solutions saved us over $500K annually while dramatically improving customer satisfaction."
+  },
+  {
+    name: "Marcus Williams",
+    role: "Founder",
+    company: "Luxe Lifestyle",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",
+    quote: "The team at Ukiyo doesn't just deliver—they exceed every expectation. Our brand went from unknown startup to industry leader in just 18 months."
+  },
+  {
+    name: "Emily Rodriguez",
+    role: "CMO",
+    company: "GreenTech Solutions",
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80",
+    quote: "Working with Ukiyo was a game-changer. Their strategic approach to content and automation helped us achieve sustainability goals while growing revenue."
+  },
+  {
+    name: "David Park",
+    role: "Director of Marketing",
+    company: "Urban Eats",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80",
+    quote: "Ukiyo's creative vision and execution are unmatched. They turned our local brand into a national phenomenon with their innovative strategies."
+  }
+];
 
 const TestimonialsSection = () => {
   const [current, setCurrent] = useState(0);
@@ -10,9 +40,9 @@ const TestimonialsSection = () => {
   const isInView = useInView(sectionRef, { once: true, margin: '-20%' });
 
   const variants = {
-    enter: (dir) => ({ x: dir > 0 ? 500 : -500, opacity: 0, scale: 0.9 }),
-    center: { x: 0, opacity: 1, scale: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-    exit: (dir) => ({ x: dir < 0 ? 500 : -500, opacity: 0, scale: 0.9, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } })
+    enter: (dir) => ({ x: dir > 0 ? 400 : -400, opacity: 0 }),
+    center: { x: 0, opacity: 1, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+    exit: (dir) => ({ x: dir < 0 ? 400 : -400, opacity: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } })
   };
 
   const paginate = (dir) => {
@@ -28,45 +58,39 @@ const TestimonialsSection = () => {
   const t = testimonials[current];
 
   return (
-    <section ref={sectionRef} className="relative py-32 lg:py-48 bg-black overflow-hidden">
-      {/* Background */}
+    <section ref={sectionRef} className="relative py-28 lg:py-40 bg-black overflow-hidden" data-testid="testimonials-section">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.02),transparent_70%)]" />
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header */}
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          className="text-center mb-16"
         >
-          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-6">
-            (What Leaders Say)
-          </span>
-          <h2 className="text-5xl md:text-6xl font-bold text-white">
-            Client
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600"> praise</span>
+          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-5">(What Leaders Say)</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white">
+            Client <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">praise</span>
           </h2>
         </motion.div>
 
-        {/* Testimonial */}
         <div className="relative">
-          {/* Nav buttons */}
           <button
             onClick={() => paginate(-1)}
-            className="absolute -left-4 lg:-left-20 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all duration-500"
+            className="absolute -left-2 lg:-left-16 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all duration-500"
+            data-testid="testimonial-prev"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={() => paginate(1)}
-            className="absolute -right-4 lg:-right-20 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all duration-500"
+            className="absolute -right-2 lg:-right-16 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all duration-500"
+            data-testid="testimonial-next"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-5 h-5" />
           </button>
 
-          {/* Card */}
           <div className="overflow-hidden">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
@@ -76,61 +100,37 @@ const TestimonialsSection = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="relative bg-white/[0.02] border border-white/[0.05] p-10 lg:p-16"
+                className="relative bg-white/[0.02] border border-white/[0.05] p-8 lg:p-14"
               >
-                <Quote className="absolute top-10 right-10 w-20 h-20 text-white/[0.03]" />
+                <Quote className="absolute top-8 right-8 w-16 h-16 text-white/[0.03]" />
 
-                <div className="grid lg:grid-cols-4 gap-10 items-center">
-                  {/* Image */}
+                <div className="grid lg:grid-cols-4 gap-8 items-center">
                   <div className="relative lg:col-span-1">
-                    <motion.div 
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.6, delay: 0.2 }}
-                      className="aspect-square overflow-hidden"
-                    >
+                    <div className="aspect-square overflow-hidden max-w-[200px]">
                       <img src={t.image} alt={t.name} className="w-full h-full object-cover grayscale" />
-                    </motion.div>
-                    <div className="absolute inset-0 border border-white/10" />
+                    </div>
+                    <div className="absolute inset-0 border border-white/10 max-w-[200px]" />
                   </div>
 
-                  {/* Content */}
                   <div className="lg:col-span-3">
-                    <motion.blockquote
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: 0.3 }}
-                      className="text-xl lg:text-2xl xl:text-3xl text-white font-medium leading-relaxed mb-10"
-                    >
+                    <blockquote className="text-lg lg:text-xl xl:text-2xl text-white font-medium leading-relaxed mb-8">
                       "{t.quote}"
-                    </motion.blockquote>
-
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: 0.4 }}
-                    >
-                      <p className="text-white font-semibold text-lg">{t.name}</p>
-                      <p className="text-white/40">{t.role}, {t.company}</p>
-                    </motion.div>
+                    </blockquote>
+                    <p className="text-white font-semibold">{t.name}</p>
+                    <p className="text-white/40 text-sm">{t.role}, {t.company}</p>
                   </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Dots */}
-          <div className="flex justify-center gap-2 mt-10">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
-                className={`h-1 rounded-full transition-all duration-500 ${i === current ? 'w-12 bg-white' : 'w-4 bg-white/20 hover:bg-white/40'}`}
-              />
-            ))}
+          <div className="flex justify-center gap-2 mt-8">
+            <button onClick={() => { setDirection(-1); setCurrent(0); }} className={`h-1 rounded-full transition-all duration-500 ${current === 0 ? 'w-10 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`} />
+            <button onClick={() => { setDirection(current < 1 ? 1 : -1); setCurrent(1); }} className={`h-1 rounded-full transition-all duration-500 ${current === 1 ? 'w-10 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`} />
+            <button onClick={() => { setDirection(current < 2 ? 1 : -1); setCurrent(2); }} className={`h-1 rounded-full transition-all duration-500 ${current === 2 ? 'w-10 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`} />
+            <button onClick={() => { setDirection(1); setCurrent(3); }} className={`h-1 rounded-full transition-all duration-500 ${current === 3 ? 'w-10 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`} />
           </div>
 
-          {/* Counter */}
           <div className="absolute bottom-0 right-0 text-sm text-white/30">
             <span className="text-white font-medium">{String(current + 1).padStart(2, '0')}</span>
             <span className="mx-2">—</span>
