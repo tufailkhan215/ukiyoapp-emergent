@@ -85,7 +85,7 @@ const UseCaseModal = ({ useCase, onClose }) => {
         <div className="absolute -inset-1 bg-gradient-to-r from-white/10 to-white/5 rounded-2xl blur-xl" />
         
         <div className="relative bg-black/90 border border-white/20 rounded-2xl p-8">
-          <button onClick={onClose} className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10">
+          <button onClick={onClose} className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10" data-testid="modal-close-button">
             <X className="w-5 h-5 text-white/60" />
           </button>
           
