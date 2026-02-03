@@ -11,6 +11,7 @@ import SmoothScroll from './components/layout/SmoothScroll';
 // Pages
 import HomePage from './pages/Home/HomePage';
 import ServicesPage from './pages/Services/ServicesPage';
+import ServiceDetailPage from './pages/Services/details/ServiceDetailPage';
 import WorkPage from './pages/Work/WorkPage';
 import AboutPage from './pages/About/AboutPage';
 import BlogPage from './pages/Blog/BlogPage';
@@ -26,6 +27,8 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/services" element={<ServicesPage />} />
+              {/* Service Detail Pages */}
+              <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
               <Route path="/work" element={<WorkPage />} />
               <Route path="/work/:id" element={<WorkPage />} />
               <Route path="/about" element={<AboutPage />} />
