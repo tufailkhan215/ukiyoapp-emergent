@@ -126,7 +126,7 @@ const UseCasesSection4D = ({ useCases }) => {
   const [selected, setSelected] = useState(null);
   
   return (
-    <section className="relative py-28 lg:py-40 bg-black overflow-hidden">
+    <section className="relative py-28 lg:py-40 bg-black overflow-hidden" data-testid="use-cases-section-4d">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.02),transparent_70%)]" />
       
