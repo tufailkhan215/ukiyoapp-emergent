@@ -1,171 +1,177 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { companyInfo } from '../../data/mock';
 
 const HeroSection = () => {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end start']
-  });
+  const canvasRef = useRef(null);
 
-  const y = useTransform(scrollYProgress, [0, 1], [0, 300]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
+  // Lava lamp / marble fluid animation
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    let animationId;
+    let time = 0;
 
-  const springConfig = { stiffness: 100, damping: 30, restDelta: 0.001 };
-  const ySpring = useSpring(y, springConfig);
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
 
-  const words = companyInfo.heroHeadline.split(' ');
+    const blobs = [
+      { x: 0.3, y: 0.3, radius: 0.25, speed: 0.0003 },
+      { x: 0.7, y: 0.6, radius: 0.2, speed: 0.0004 },
+      { x: 0.5, y: 0.8, radius: 0.18, speed: 0.0005 },
+      { x: 0.2, y: 0.7, radius: 0.15, speed: 0.00035 },
+    ];
 
-  const container = {
-    hidden: { opacity: 0 },
-    visible: (i = 1) => ({
-      opacity: 1,
-      transition: { staggerChildren: 0.12, delayChildren: 0.3 * i },
-    }),
-  };
+    const animate = () => {
+      time += 1;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  const child = {
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: 'spring',
-        damping: 12,
-        stiffness: 100,
-      },
-    },
-    hidden: {
-      opacity: 0,
-      y: 80,
-    },
-  };
+      // Create gradient blobs
+      blobs.forEach((blob, i) => {
+        const x = canvas.width * (blob.x + Math.sin(time * blob.speed + i) * 0.1);
+        const y = canvas.height * (blob.y + Math.cos(time * blob.speed * 1.3 + i) * 0.1);
+        const radius = Math.min(canvas.width, canvas.height) * blob.radius;
+
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+        gradient.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+        gradient.addColorStop(0.5, 'rgba(200, 200, 200, 0.04)');
+        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Add noise/grain texture
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const noise = (Math.random() - 0.5) * 15;
+        data[i] += noise;
+        data[i + 1] += noise;
+        data[i + 2] += noise;
+      }
+      ctx.putImageData(imageData, 0, 0);
+
+      animationId = requestAnimationFrame(animate);
+    };
+
+    animate();
+
+    return () => {
+      cancelAnimationFrame(animationId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  const words = ['We', 'Create', 'Exceptional', 'Brand', 'Experiences'];
 
   return (
-    <section
-      ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black"
-    >
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(120,50,255,0.15),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,50,150,0.1),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(50,150,255,0.1),transparent_60%)]" />
-        
-        {/* Grid Pattern */}
-        <div 
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '100px 100px'
-          }}
-        />
-        
-        {/* Floating Orbs */}
-        <motion.div
-          animate={{
-            x: [0, 100, 0],
-            y: [0, -50, 0],
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-          className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-violet-500/20 blur-[100px]"
-        />
-        <motion.div
-          animate={{
-            x: [0, -80, 0],
-            y: [0, 60, 0],
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-          className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-fuchsia-500/20 blur-[100px]"
-        />
-      </div>
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Animated Canvas Background */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full"
+        style={{ opacity: 0.6 }}
+      />
 
-      <motion.div
-        style={{ y: ySpring, opacity, scale }}
-        className="relative z-10 max-w-[1800px] mx-auto px-6 lg:px-12 pt-32 pb-20"
-      >
+      {/* Gradient Overlays */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-60" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black opacity-40" />
+
+      {/* Grid Pattern */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+          backgroundSize: '60px 60px'
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1800px] mx-auto px-6 lg:px-12 pt-32 pb-20">
         <div className="text-center">
-          {/* Badge */}
+          {/* Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8"
+            className="inline-flex items-center gap-3 mb-10"
           >
-            <Sparkles className="w-4 h-4 text-violet-400" />
-            <span className="text-sm text-white/70">Creative Branding & Content Activation</span>
+            <span className="w-12 h-px bg-white/30" />
+            <span className="text-xs font-medium text-white/50 tracking-[0.3em] uppercase">Creative Agency</span>
+            <span className="w-12 h-px bg-white/30" />
           </motion.div>
 
-          {/* Main Headline */}
-          <motion.h1
-            variants={container}
-            initial="hidden"
-            animate="visible"
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold text-white leading-[0.95] tracking-tight mb-8"
-          >
+          {/* Main Headline - Staggered Animation */}
+          <div className="overflow-hidden mb-8">
             {words.map((word, index) => (
               <motion.span
                 key={index}
-                variants={child}
-                className="inline-block mr-[0.25em]"
+                initial={{ y: 120, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{
+                  duration: 0.8,
+                  delay: 0.3 + index * 0.1,
+                  ease: [0.22, 1, 0.36, 1]
+                }}
+                className={`inline-block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tight mr-[0.2em] ${
+                  word === 'Exceptional' || word === 'Experiences'
+                    ? 'text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-gray-500'
+                    : 'text-white'
+                }`}
               >
-                {word === 'Exceptional' || word === 'Experiences' ? (
-                  <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
-                    {word}
-                  </span>
-                ) : (
-                  word
-                )}
+                {word}
               </motion.span>
             ))}
-          </motion.h1>
+          </div>
 
           {/* Subheadline */}
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="text-lg md:text-xl lg:text-2xl text-white/60 max-w-3xl mx-auto mb-12 leading-relaxed"
+            transition={{ duration: 0.8, delay: 0.9 }}
+            className="text-lg md:text-xl lg:text-2xl text-white/50 max-w-3xl mx-auto mb-14 leading-relaxed font-light"
           >
-            {companyInfo.heroSubheadline}
+            Through strategy, creativity, and cutting-edge automation—delivering
+            impactful results that transform businesses and captivate audiences.
           </motion.p>
 
           {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            transition={{ duration: 0.8, delay: 1.1 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-5"
           >
             <Link to="/contact">
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative px-8 py-4 bg-white text-black rounded-full font-semibold text-lg overflow-hidden"
+                className="group px-10 py-5 bg-white text-black rounded-full font-semibold text-lg hover:bg-gray-200 transition-colors duration-300"
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  Book Free Consultation
+                <span className="flex items-center gap-3">
+                  Book Discovery Call
                   <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </span>
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-violet-500 to-fuchsia-500"
-                  initial={{ x: '-100%' }}
-                  whileHover={{ x: 0 }}
-                  transition={{ duration: 0.3 }}
-                />
               </motion.button>
             </Link>
             <Link to="/work">
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group px-8 py-4 border border-white/20 text-white rounded-full font-semibold text-lg hover:bg-white/5 transition-colors"
+                className="group px-10 py-5 border border-white/20 text-white rounded-full font-semibold text-lg hover:bg-white/5 transition-all duration-300"
               >
-                <span className="flex items-center gap-2">
-                  View Our Work
+                <span className="flex items-center gap-3">
+                  View Case Studies
                   <ArrowUpRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                 </span>
               </motion.button>
@@ -178,17 +184,22 @@ const HeroSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
         >
-          <span className="text-xs text-white/40 tracking-widest uppercase">Scroll</span>
+          <span className="text-[10px] text-white/30 tracking-[0.3em] uppercase">Scroll to explore</span>
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="w-6 h-10 border border-white/20 rounded-full flex items-start justify-center p-2"
           >
-            <ArrowDown className="w-5 h-5 text-white/40" />
+            <motion.div
+              animate={{ y: [0, 12, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="w-1 h-2 bg-white/50 rounded-full"
+            />
           </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 };
