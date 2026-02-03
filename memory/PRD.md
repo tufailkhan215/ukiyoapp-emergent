@@ -69,14 +69,18 @@ Each service has a dedicated landing page at `/services/:serviceId`:
 
 **Each Service Detail Page Includes:**
 - HeroSection with canvas animation, category badge, title, CTAs
-- StatsSection with 4 metric cards
+- StatsSection with 4 metric cards (e.g., "35% Conversion Lift", "$2.4M Revenue Driven")
+- ImpactStatement - centered quote highlighting approach
 - DescriptionSection - overview and detailed description
+- **What's Included Section** - 8-10 deliverables with checkmarks
 - FeaturesSection - 6 feature cards with checkmarks
 - ProcessSection - 6-step delivery timeline
-- TestimonialSection - client quote
-- UseCasesSection - 6 use case tags
-- PricingSection - starting price and includes
-- CTASection - final call-to-action
+- **3-Tier Pricing Section** - Essential/Professional/Enterprise with features and "Most Popular" badge
+- TestimonialSection - client quote with image
+- UseCasesSection - 8 use case tags
+- **FAQs Section** - 6 expandable accordion questions with answers
+- **Related Services Section** - 3 linked service cards
+- CTASection - final call-to-action with booking link
 
 #### Other Pages
 - Work Page (`/work`) - Case study showcase
