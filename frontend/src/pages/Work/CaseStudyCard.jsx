@@ -19,11 +19,10 @@ const CaseStudyCard = ({ study, index }) => {
       style={{ scale, y }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
     >
-      <Link to={`/work/${study.id}`} className="group block">
+      <Link to="/work" className="group block">
         <div className="relative aspect-[16/10] rounded-2xl lg:rounded-3xl overflow-hidden mb-6">
-          <motion.img
+          <img
             src={study.image}
             alt={study.title}
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
@@ -32,14 +31,7 @@ const CaseStudyCard = ({ study, index }) => {
           <div className="absolute inset-0 bg-violet-500/0 group-hover:bg-violet-500/20 transition-colors duration-500" />
           
           <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
-            <span 
-              className="inline-block px-3 py-1 text-xs font-medium rounded-full border mb-4"
-              style={{ 
-                borderColor: `${study.color}40`,
-                color: study.color,
-                backgroundColor: `${study.color}10`
-              }}
-            >
+            <span className="inline-block px-3 py-1 text-xs font-medium rounded-full border border-violet-400/40 text-violet-400 bg-violet-400/10 mb-4">
               {study.category}
             </span>
             
@@ -57,16 +49,9 @@ const CaseStudyCard = ({ study, index }) => {
             </div>
           </div>
 
-          <motion.div
-            className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-          >
+          <div className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
             <ArrowUpRight className="w-5 h-5 text-white" />
-          </motion.div>
-
-          <div 
-            className="absolute inset-0 rounded-2xl lg:rounded-3xl border-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-            style={{ borderColor: study.color }}
-          />
+          </div>
         </div>
 
         <div className="flex items-center justify-between">

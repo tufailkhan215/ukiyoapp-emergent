@@ -20,12 +20,11 @@ const ServiceDetail = ({ service, index, isReversed }) => {
       className="relative py-24 lg:py-32 border-t border-white/10"
     >
       <div className="max-w-[1800px] mx-auto px-6 lg:px-12">
-        <div className={`grid lg:grid-cols-2 gap-12 lg:gap-24 items-center`}>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
           <motion.div
             initial={{ opacity: 0, x: isReversed ? 50 : -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
             className={isReversed ? 'lg:order-2' : ''}
           >
             <div className="flex items-center gap-4 mb-6">
@@ -49,31 +48,20 @@ const ServiceDetail = ({ service, index, isReversed }) => {
 
             <div className="grid sm:grid-cols-2 gap-4 mb-10">
               {service.features.map((feature, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="flex items-center gap-3"
-                >
+                <div key={i} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-violet-500/20 flex items-center justify-center flex-shrink-0">
                     <Check className="w-3 h-3 text-violet-400" />
                   </div>
                   <span className="text-white/70">{feature}</span>
-                </motion.div>
+                </div>
               ))}
             </div>
 
             <Link to="/contact">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="group inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 text-white rounded-full font-medium hover:bg-white hover:text-black transition-all duration-300"
-              >
+              <button className="group inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 text-white rounded-full font-medium hover:bg-white hover:text-black transition-all duration-300">
                 Get Started
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </motion.button>
+              </button>
             </Link>
           </motion.div>
 
@@ -81,7 +69,6 @@ const ServiceDetail = ({ service, index, isReversed }) => {
             initial={{ opacity: 0, x: isReversed ? -50 : 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
             className={isReversed ? 'lg:order-1' : ''}
           >
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden group">
