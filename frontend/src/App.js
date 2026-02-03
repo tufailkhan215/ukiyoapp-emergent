@@ -19,7 +19,7 @@ import ContactPage from './pages/Contact/ContactPage';
 
 function App() {
   return (
-    <div className="App bg-black min-h-screen">
+    <div className="App bg-[#fafafa] min-h-screen">
       <BrowserRouter>
         <SmoothScroll>
           <Navbar />
