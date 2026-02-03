@@ -27,10 +27,15 @@ A premium, high-end brand website for Ukiyo Productions - a creative branding an
 - HeroSection with animated canvas marble/lava lamp effect
 - MarqueeLogos - infinite scrolling brand logos
 - BigStatement - large quote section
+- **TransformationSection** - Alex Hormozi-style Before/After comparison with 3 client case studies (E-Commerce, SaaS, Local Service) showing revenue growth, leads, conversion, work hours
 - ServicesSection - 6 service preview cards
+- **ValueStackSection** - Value stack with 6 services and interactive ROI Calculator
 - WorkSection - case study showcase
 - StatsSection - 4 animated counters
 - TestimonialsSection - carousel with 4 testimonials
+- **GuaranteeSection** - Risk reversal with 4 guarantees (Money-Back, Unlimited Revisions, On-Time, Results) + 90-Day Iron-Clad badge
+- **LeadMagnetSection** - $991 Value Resource Pack opt-in with 3 bonuses and email form
+- **UrgencySection** - Scarcity with "3 Spots Left", countdown timer, and CTA
 - AboutSection - company intro
 
 #### Services Page (`/services`)
