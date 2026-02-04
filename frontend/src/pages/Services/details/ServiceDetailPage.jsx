@@ -130,6 +130,7 @@ const RelatedServiceCard = ({ service, serviceId }) => (
 const ServiceDetailPage = () => {
   const { serviceId } = useParams();
   const service = serviceDetails[serviceId];
+  const infographics = getServiceInfographics(serviceId);
   const [openFaq, setOpenFaq] = useState(null);
 
   if (!service) {
