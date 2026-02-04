@@ -42,12 +42,14 @@ function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/category/:categoryId" element={<BlogCategoryPage />} />
-              <Route path="/blog/:id" element={<BlogPage />} />
+              <Route path="/blog/:id" element={<BlogArticlePage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/membership" element={<MembershipPage />} />
               <Route path="/membership/success" element={<MembershipSuccessPage />} />
               <Route path="/shop/:categorySlug" element={<ShopCategoryPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
             </Routes>
           </AnimatePresence>
           <Footer />
