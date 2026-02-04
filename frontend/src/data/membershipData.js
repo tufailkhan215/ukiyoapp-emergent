@@ -750,10 +750,13 @@ export const getAllShopifySections = () => {
     sections.forEach((section) => {
       allSections.push({
         ...section,
+        slug: section.id, // Use id as slug for consistency
         type: categoryLabels[category] || category,
         category: category,
         price: 29,
-        image: images[index % images.length]
+        image: images[index % images.length],
+        description: section.intent,
+        features: [section.pattern, 'Shopify 2.0 Compatible', 'No Code Required', 'Fully Customizable']
       });
       index++;
     });

@@ -51,7 +51,7 @@ const FeatureCard = ({ icon: Icon, title, description }) => (
 );
 
 const ProductDetailPage = () => {
-  const { productSlug } = useParams();
+  const { categorySlug, productSlug } = useParams();
   const product = getProductBySlug(productSlug);
   const [openFaq, setOpenFaq] = useState(null);
   const [selectedTab, setSelectedTab] = useState('overview');
