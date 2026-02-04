@@ -192,6 +192,9 @@ const ServiceDetailPage = () => {
           </div>
         </section>
 
+        {/* USE CASES - 4D Interactive - Moved to second position */}
+        <UseCasesSection4D useCases={service.useCases} />
+
         {/* SERVICE INFOGRAPHICS - Pain Points, Solutions, Tools, Timeline */}
         <ServiceInfographics infographics={infographics} serviceId={serviceId} />
 
