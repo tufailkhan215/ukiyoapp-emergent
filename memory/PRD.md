@@ -63,6 +63,8 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 │   ├── layout/
 │   │   ├── Navbar.jsx            # Mobile dropdowns
 │   │   └── Footer.jsx            # z-50, conditional CTA
+│   ├── shop/
+│   │   └── CategoryInfoSections.jsx  # NEW: Infographics for all categories
 │   └── ui/
 ├── data/
 │   ├── mock.js
@@ -83,15 +85,15 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 │   │   ├── PrivacyPage.jsx
 │   │   └── TermsPage.jsx
 │   ├── Membership/
-│   │   ├── MembershipPage.jsx
+│   │   ├── MembershipPage.jsx    # UPDATED: Deep Dive section
 │   │   └── MembershipSuccessPage.jsx
 │   ├── Services/
 │   │   ├── ServicesPage.jsx
 │   │   └── details/
 │   │       └── ServiceDetailPage.jsx
 │   ├── Shop/
-│   │   ├── ShopCategoryPage.jsx  # Product cards with Links
-│   │   └── ProductDetailPage.jsx # Individual product pages ✨ NEW
+│   │   ├── ShopCategoryPage.jsx  # UPDATED: Info sections per category
+│   │   └── ProductDetailPage.jsx # Individual product pages
 │   └── Work/
 │       ├── WorkPage.jsx
 │       └── CaseStudyDetailPage.jsx
