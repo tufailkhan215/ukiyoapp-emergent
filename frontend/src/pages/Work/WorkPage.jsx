@@ -3,6 +3,9 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Filter, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageTransition from '../../components/layout/PageTransition';
+import TrustedBySection from '../Home/TrustedBySection';
+import WorkInfographics from './WorkInfographics';
+import DynamicCTA from '../../components/common/DynamicCTA';
 
 // Marble Canvas Background
 const MarbleCanvas = () => {
