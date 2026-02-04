@@ -1,7 +1,7 @@
 import React from 'react';
 import PageTransition from '../../components/layout/PageTransition';
 import HeroSection from './HeroSection';
-import MarqueeLogos from './MarqueeLogos';
+import TrustedBySection from './TrustedBySection';
 import BigStatement from './BigStatement';
 import TransformationSection from './TransformationSection';
 import ServicesSection from './ServicesSection';
@@ -15,13 +15,14 @@ import LeadMagnetSection from './LeadMagnetSection';
 import UrgencySection from './UrgencySection';
 import AboutSection from './AboutSection';
 import AssholesPopup from './AssholesPopup';
+import DynamicCTA from '../../components/common/DynamicCTA';
 
 const HomePage = () => {
   return (
     <PageTransition>
       <main className="bg-black">
         <HeroSection />
-        <MarqueeLogos />
+        <TrustedBySection />
         <BigStatement />
         <TransformationSection />
         <ServicesSection />
@@ -34,6 +35,11 @@ const HomePage = () => {
         <LeadMagnetSection />
         <UrgencySection />
         <AboutSection />
+        <DynamicCTA 
+          variant="home" 
+          title="Let's create something legendary"
+          subtitle="Ready to transform your brand into a market leader?"
+        />
         <AssholesPopup />
       </main>
     </PageTransition>
