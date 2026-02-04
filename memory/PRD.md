@@ -12,17 +12,48 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 
 ## Current State (Updated: Feb 4, 2026)
 
-### ✅ COMPLETED - Latest Session (Content Migration)
+### ✅ COMPLETED - This Session (Service Infographics & Bug Fixes)
+
+#### Critical Bug Fix
+- [x] **Fixed Babel Plugin Stack Overflow Error**
+  - Removed broken/incomplete JSX from ServiceDetailPage.jsx
+  - Refactored MembershipPage.jsx to use isolated small components
+  - Extracted all `.map()` loops into separate components to avoid babel-metadata-plugin crash
+
+#### Service Infographics (NEW)
+- [x] **Educational Infographics on all 15 Service Pages**
+  - "Challenges We Solve" section with pain points (red-themed cards)
+  - "How We Help" section with solutions (green-themed cards)
+  - Tech Stack badges showing tools used
+  - Project Milestones timeline
+- [x] **Data file:** `/app/frontend/src/data/serviceInfographicsData.js`
+- [x] **Components:** `/app/frontend/src/components/common/ServiceInfographics.jsx`
+- [x] Infographics added for all services including:
+  - Company Agent Builder
+  - AI Revenue Concierge
+  - Partnership & Collaboration
+  - Web Development
+  - Mobile App Development
+  - Graphic Design
+  - Monthly Content Calendar
+  - Pinterest SEO
+  - SEO Blog
+  - Klaviyo Flows
+  - Paid Ads Creative
+  - Virtual Assistance
+  - AI Content Generator
+  - AI Analytics Dashboard
+  - Business Plan Creation
+
+### ✅ Previously Completed
 
 #### Membership System
 - [x] **Membership Landing Page** (`/membership`)
   - 3 pricing tiers: Monthly $100, Quarterly $350, Annual $1200
   - Value proposition section (Unlimited Downloads, Instant Access, New Releases, Community)
   - Library preview with 4 category cards
+  - Featured products: Templates, Courses, AI Agents
 - [x] **Membership Success Page** (`/membership/success`)
-  - Purchase confirmation with success icon
-  - Next steps cards (Download Assets, Join Community, Get Support)
-  - Navigation buttons (Browse Library, Return Home)
 
 #### Shop Category Pages
 - [x] **Automation Templates** (`/shop/automation-templates`) - 8 templates at $99 each
@@ -34,86 +65,63 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 - [x] **Gallery** (`/gallery`) - Brand activations showcase
 - [x] Grid layout with 12+ brand partner images
 - [x] Category badges (Brand Showcase, Travel & Experience)
-- [x] Hover effects with brand name overlays
 
 #### Case Study Detail Pages
 - [x] **Dynamic route** (`/work/:caseStudyId`)
 - [x] Full-height hero with background image
 - [x] Challenge & Solution sections
 - [x] Project gallery grid
-- [x] Works with existing case studies (resiklo, lexus-lab, etc.)
 
-#### Navigation Updates
-- [x] Navbar: Added Gallery, Shop (points to /membership) links
-- [x] Footer: Added Gallery, Membership links
+#### Navigation
+- [x] Navbar: Home, Services, Work, Gallery, About, Shop, Contact
+- [x] Footer: Gallery, Membership links
 - [x] All internal navigation working correctly
 
-### ✅ Previously Completed (Prior Sessions)
+#### Enhanced UI Components
+- [x] "Trusted By Industry Leaders" Section with animated brand cards
+- [x] Philosophy/Mission/Standard Carousel (BigStatement)
+- [x] Email Capture in AssholesPopup with 3-step flow
+- [x] Work Page Infographics with animated stats
+- [x] Dynamic Service Hero Backgrounds (ServiceHeroCanvas)
+- [x] Dynamic CTA Components with 6 animation variants
 
-#### Enhanced "Trusted By Industry Leaders" Section
-- [x] Animated brand card grid (POLAROID, SXSW, COACHELLA, WANDRD, ADIDAS, APPLE, SPOTIFY, NIKE)
-- [x] Dual-direction animated marquee with text strokes
-- [x] Present on Home, About, Work, Contact pages
-
-#### Philosophy/Mission/Standard Carousel
-- [x] BigStatement rotates through 3 statements automatically
-- [x] Navigation dots for manual switching
-
-#### Email Capture in Popup
-- [x] AssholesPopup with 3-step flow (Values → Email → Success)
-
-#### Work Page Infographics
-- [x] WorkInfographics component with animated stats
-- [x] Achievement badges (SXSW, Coachella, Polaroid, 50+ Brands)
-
-#### 3 New Services Added
-- [x] AI Content Generator, AI Analytics Dashboard, Business Plan Creation
-
-#### Dynamic Service Hero Backgrounds
-- [x] ServiceHeroCanvas with 6 unique animation styles
-
-#### Dynamic CTA Components
-- [x] DynamicCTA component with 6 animation variants
-
-### File Structure
+## File Structure
 ```
 /app/frontend/src/
 ├── components/
 │   ├── common/
-│   │   └── DynamicCTA.jsx
+│   │   ├── DynamicCTA.jsx
+│   │   └── ServiceInfographics.jsx    # NEW
 │   ├── layout/
-│   │   ├── Navbar.jsx              # UPDATED - Gallery, Shop links
-│   │   └── Footer.jsx              # UPDATED - Gallery, Membership links
+│   │   ├── Navbar.jsx
+│   │   └── Footer.jsx
 │   └── ui/ (shadcn components)
 ├── data/
 │   ├── mock.js
-│   ├── serviceDetails.js           # 15 services
-│   ├── caseStudiesData.js          # Case studies + brand activations
-│   └── membershipData.js           # NEW - Membership plans, shop products
+│   ├── serviceDetails.js              # 15 services
+│   ├── serviceInfographicsData.js     # NEW - infographics data
+│   ├── caseStudiesData.js
+│   └── membershipData.js
 ├── pages/
 │   ├── Home/
-│   │   ├── HomePage.jsx
-│   │   ├── TrustedBySection.jsx
-│   │   ├── BigStatement.jsx
-│   │   └── AssholesPopup.jsx
+│   │   └── HomePage.jsx
 │   ├── Gallery/
-│   │   └── GalleryPage.jsx         # NEW - Brand activations
+│   │   └── GalleryPage.jsx
 │   ├── Membership/
-│   │   ├── MembershipPage.jsx      # NEW - Pricing page
-│   │   └── MembershipSuccessPage.jsx # NEW - Success page
+│   │   ├── MembershipPage.jsx         # REFACTORED
+│   │   └── MembershipSuccessPage.jsx
 │   ├── Shop/
-│   │   └── ShopCategoryPage.jsx    # NEW - Dynamic category pages
+│   │   └── ShopCategoryPage.jsx
 │   ├── Work/
-│   │   ├── WorkPage.jsx
-│   │   └── CaseStudyDetailPage.jsx # NEW - Dynamic detail pages
+│   │   └── CaseStudyDetailPage.jsx
 │   └── Services/
 │       └── details/
-│           ├── ServiceDetailPage.jsx
+│           ├── ServiceDetailPage.jsx  # UPDATED with infographics
 │           └── ServiceHeroCanvas.jsx
-└── App.js                          # UPDATED - New routes
+└── App.js
 ```
 
-## Current Services (15 Total)
+## Services (15 Total)
 
 ### Brand Strategy (3)
 1. Company Agent Builder - $5,000+
@@ -152,13 +160,13 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 
 Includes: All Automation Templates, All Courses, All AI Agents, All Shopify Sections
 
-## P0: Upcoming Tasks
+## P0: Next Priority Tasks
 1. **Shopify Sections Page** (`/shop/shopify-sections`)
    - Implement the Shopify sections category with filtering
    - Hero, CTA, Media, Collection, Content sections
 
 2. **Enhanced Animations**
-   - Add editorial scroll-based animations as requested
+   - Continue adding editorial scroll-based animations
    - Gentle fade + vertical translate (8-24px max)
    - Mask reveals, staggered text lines
    - Content should "arrive, not dance"
@@ -177,13 +185,14 @@ Includes: All Automation Templates, All Courses, All AI Agents, All Shopify Sect
    - Search functionality
 
 ## Test Reports
+- `/app/test_reports/iteration_11.json` - Service infographics (100% PASS - 9 tests)
 - `/app/test_reports/iteration_10.json` - Content migration (100% PASS - 11 tests)
 - `/app/test_reports/iteration_9.json` - New features (100% PASS - 12 tests)
-- `/app/test_reports/iteration_8.json` - Dark marble theme (100% PASS)
 
 ## Important Notes
 - **ALL DATA IS MOCKED** - No backend exists yet
 - Services, pricing, products, and case studies are all hardcoded in local JS files
 - Email capture in popup stores nothing - needs backend integration
-- The `babel-metadata-plugin.js` error can occur with large components - solution is to refactor into smaller child components
-- Pages kept simple to avoid Babel plugin stack overflow errors
+- The `babel-metadata-plugin.js` error can occur with large components - solution is to refactor into smaller child components, isolate all `.map()` loops
+- Pages kept modular to avoid Babel plugin stack overflow errors
+- Preview URL: https://editorial-motion-1.preview.emergentagent.com
