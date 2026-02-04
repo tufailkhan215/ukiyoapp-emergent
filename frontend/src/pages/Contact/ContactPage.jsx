@@ -116,7 +116,7 @@ const StatCard = ({ value, suffix = '', label, icon: Icon, delay = 0 }) => {
       transition={{ delay }}
       className="text-center p-6 rounded-2xl bg-white/[0.02] border border-white/10"
     >
-      <Icon className="w-8 h-8 text-purple-400 mx-auto mb-4" />
+      <Icon className="w-8 h-8 text-white/60 mx-auto mb-4" />
       <div className="text-3xl font-black text-white mb-1">
         <AnimatedCounter end={value} suffix={suffix} duration={2} />
       </div>
@@ -133,7 +133,7 @@ const ServiceCard = ({ icon: Icon, title, description, color }) => (
     viewport={{ once: true }}
     className="group"
   >
-    <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-purple-500/30 transition-all duration-300 h-full">
+    <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all duration-300 h-full">
       <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
         <Icon className="w-6 h-6 text-white" />
       </div>
