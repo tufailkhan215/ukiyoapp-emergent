@@ -192,6 +192,9 @@ const ServiceDetailPage = () => {
           </div>
         </section>
 
+        {/* SERVICE INFOGRAPHICS - Pain Points, Solutions, Tools, Timeline */}
+        <ServiceInfographics infographics={infographics} />
+
         {/* IMPACT STATEMENT */}
         {service.impactStatement && (
           <section className="relative py-20 lg:py-28 bg-black">
