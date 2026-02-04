@@ -1,18 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Sparkles, Download, Zap, Users, ArrowRight, Workflow, GraduationCap, Bot, Layout } from 'lucide-react';
+import { Sparkles, Download, Zap, Users, ArrowRight } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
 import { membershipPlans, shopCategories, getTotalLibraryItems } from '../../data/membershipData';
+import PricingCard from './PricingCard';
+import CategoryCard from './CategoryCard';
 
 const MembershipPage = () => {
   const totalItems = getTotalLibraryItems();
-  
-  const iconMap = {
-    'Workflow': Workflow,
-    'GraduationCap': GraduationCap,
-    'Bot': Bot,
-    'Layout': Layout
-  };
 
   return (
     <PageTransition>
@@ -43,7 +38,7 @@ const MembershipPage = () => {
                 courses, AI agents, and Shopify sections.
               </p>
               
-              {/* Stats Row */}
+              {/* Stats */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
                 <div className="text-center">
                   <div className="text-3xl md:text-4xl font-black text-white mb-1">{totalItems.templates}+</div>
@@ -132,59 +127,7 @@ const MembershipPage = () => {
             
             <div className="grid md:grid-cols-3 gap-6">
               {membershipPlans.map((plan) => (
-                <div 
-                  key={plan.id}
-                  className={`relative p-8 rounded-2xl border transition-all duration-500 ${
-                    plan.popular 
-                      ? 'bg-white/5 border-white/20 md:-mt-8' 
-                      : 'bg-white/[0.02] border-white/10'
-                  }`}
-                  data-testid={`pricing-card-${plan.id}`}
-                >
-                  {plan.popular && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-white text-black text-xs font-bold uppercase tracking-wider rounded-full">
-                      Most Popular
-                    </div>
-                  )}
-                  
-                  <div className="mb-6">
-                    <h3 className="text-2xl font-bold text-white mb-2">{plan.name}</h3>
-                    <p className="text-white/50 text-sm">{plan.description}</p>
-                  </div>
-                  
-                  <div className="mb-6">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-5xl font-black text-white">${plan.price}</span>
-                      <span className="text-white/40">/{plan.period}</span>
-                    </div>
-                    <p className="text-white/40 text-sm mt-1">{plan.billing}</p>
-                    {plan.savings && (
-                      <span className="inline-block mt-2 px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-medium rounded-full">
-                        {plan.savings}
-                      </span>
-                    )}
-                  </div>
-                  
-                  <ul className="space-y-3 mb-8">
-                    {plan.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3 text-white/70">
-                        <Check className="w-5 h-5 text-white/40 flex-shrink-0 mt-0.5" />
-                        <span className="text-sm">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  
-                  <Link
-                    to="/contact"
-                    className={`block w-full py-4 text-center font-semibold rounded-full transition-all duration-300 ${
-                      plan.popular
-                        ? 'bg-white text-black hover:bg-gray-200'
-                        : 'bg-white/10 text-white hover:bg-white/20 border border-white/10'
-                    }`}
-                  >
-                    Get Started
-                  </Link>
-                </div>
+                <PricingCard key={plan.id} plan={plan} />
               ))}
             </div>
           </div>
@@ -208,29 +151,9 @@ const MembershipPage = () => {
             </div>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {shopCategories.map((category) => {
-                const Icon = iconMap[category.icon] || Sparkles;
-                return (
-                  <Link 
-                    key={category.id}
-                    to={`/shop/${category.slug}`}
-                    className="group block h-full p-8 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all duration-500"
-                    data-testid={`category-card-${category.id}`}
-                  >
-                    <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${category.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500`}>
-                      <Icon className="w-7 h-7 text-white" />
-                    </div>
-                    
-                    <h3 className="text-xl font-bold text-white mb-2">{category.name}</h3>
-                    <p className="text-white/50 text-sm mb-4 line-clamp-2">{category.description}</p>
-                    
-                    <div className="flex items-center justify-between">
-                      <span className="text-white/40 text-sm">{category.itemCount}+ items</span>
-                      <ArrowRight className="w-5 h-5 text-white/30 group-hover:text-white/60 group-hover:translate-x-1 transition-all duration-300" />
-                    </div>
-                  </Link>
-                );
-              })}
+              {shopCategories.map((category) => (
+                <CategoryCard key={category.id} category={category} />
+              ))}
             </div>
           </div>
         </section>
