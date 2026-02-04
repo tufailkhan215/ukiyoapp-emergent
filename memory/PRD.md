@@ -50,6 +50,8 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 - [x] **Use Cases Section Repositioned** - Now second in service page flow
 - [x] **Unique Shop Category Heroes** - Different color themes per category
 - [x] **Product Detail Pages** - Premium design with tabs, FAQs, breadcrumbs, trust badges ✨ NEW
+- [x] **Shop Category Infographics** - Stats bars, features, process steps, use cases per category ✨ NEW
+- [x] **Membership Page Deep Dive** - Detailed category cards with stats and feature highlights ✨ NEW
 
 ## File Structure
 ```
