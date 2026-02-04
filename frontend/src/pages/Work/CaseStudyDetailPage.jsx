@@ -2,8 +2,8 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Check } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
-import { MarbleCanvas, RevealText, FadeInStagger } from '../../components/common/AnimationHelpers';
-import { getCaseStudyBySlug, getAllCaseStudies } from '../../data/caseStudiesData';
+import { getCaseStudyBySlug } from '../../data/caseStudiesData';
+import { ServiceCard, RelatedStudyCard } from './CaseStudyCards';
 
 const CaseStudyDetailPage = () => {
   const { caseStudyId } = useParams();
@@ -12,10 +12,9 @@ const CaseStudyDetailPage = () => {
   if (!caseStudy) {
     return (
       <PageTransition>
-        <main className="bg-black min-h-screen relative flex items-center justify-center">
+        <main className="bg-black min-h-screen flex items-center justify-center">
           <div className="text-center px-6">
             <h1 className="text-4xl font-bold text-white mb-4">Case Study Not Found</h1>
-            <p className="text-white/50 mb-8">The requested case study does not exist.</p>
             <Link to="/work" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full font-semibold">
               <ArrowLeft className="w-5 h-5" />
               <span>Back to Work</span>
@@ -32,8 +31,7 @@ const CaseStudyDetailPage = () => {
 
   return (
     <PageTransition>
-      <main className="bg-black min-h-screen relative" data-testid={`case-study-${caseStudyId}`}>
-        <MarbleCanvas />
+      <main className="bg-black min-h-screen" data-testid={`case-study-${caseStudyId}`}>
         
         {/* HERO */}
         <section className="relative h-screen">
@@ -64,8 +62,8 @@ const CaseStudyDetailPage = () => {
         </section>
 
         {/* OVERVIEW */}
-        <section className="relative py-24 lg:py-32">
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
+        <section className="py-24 lg:py-32">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-16 mb-20">
               <div>
                 <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(The Challenge)</span>
@@ -90,15 +88,11 @@ const CaseStudyDetailPage = () => {
         </section>
 
         {/* EXPECTATIONS & OUTCOMES */}
-        <section className="relative py-24 lg:py-32">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
+        <section className="py-24 lg:py-32 border-t border-white/5">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-16">
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
-                  Client <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Expectations</span>
-                </h2>
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">Client Expectations</h2>
                 <ul className="space-y-4">
                   {caseStudy.expectations.map((item, i) => (
                     <li key={i} className="flex items-start gap-4 text-white/70">
@@ -110,9 +104,7 @@ const CaseStudyDetailPage = () => {
               </div>
               
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
-                  Delivered <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Outcomes</span>
-                </h2>
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">Delivered Outcomes</h2>
                 <ul className="space-y-4">
                   {caseStudy.outcomes.map((item, i) => (
                     <li key={i} className="flex items-start gap-4 text-white/70">
@@ -129,50 +121,30 @@ const CaseStudyDetailPage = () => {
         </section>
 
         {/* SERVICES */}
-        <section className="relative py-24 lg:py-32">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
+        <section className="py-24 lg:py-32 border-t border-white/5">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="text-center mb-16">
               <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Services Provided)</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white">
-                How We <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Delivered</span>
-              </h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-white">How We Delivered</h2>
             </div>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {caseStudy.services.map((service, i) => (
-                <div key={i} className="rounded-2xl bg-white/[0.02] border border-white/10 overflow-hidden">
-                  <div className="aspect-video relative overflow-hidden">
-                    <img src={service.image} alt={service.title} className="absolute inset-0 w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                  </div>
-                  <div className="p-6">
-                    <h4 className="text-xl font-bold text-white mb-3">{service.title}</h4>
-                    <p className="text-white/50 text-sm mb-4">{service.description}</p>
-                    <ul className="space-y-2">
-                      {service.features.map((f, j) => (
-                        <li key={j} className="text-white/40 text-sm">• {f}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                <ServiceCard key={i} service={service} />
               ))}
             </div>
           </div>
         </section>
 
         {/* GALLERY */}
-        <section className="relative py-24 lg:py-32">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
+        <section className="py-24 lg:py-32 border-t border-white/5">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-16 text-center">(Project Gallery)</span>
             
             <div className="grid md:grid-cols-2 gap-6">
               {caseStudy.galleryImages.map((img, i) => (
                 <div key={i} className="aspect-[4/3] rounded-2xl overflow-hidden bg-white/5">
-                  <img src={img} alt={`${caseStudy.client} project ${i + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                  <img src={img} alt={`Project ${i + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                 </div>
               ))}
             </div>
@@ -181,10 +153,8 @@ const CaseStudyDetailPage = () => {
 
         {/* TESTIMONIAL */}
         {caseStudy.testimonial && (
-          <section className="relative py-24 lg:py-32">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-            
-            <div className="max-w-[900px] mx-auto px-6 lg:px-12 relative z-10 text-center">
+          <section className="py-24 lg:py-32 border-t border-white/5">
+            <div className="max-w-[900px] mx-auto px-6 lg:px-12 text-center">
               <Quote className="w-16 h-16 text-white/10 mx-auto mb-8" />
               
               <blockquote className="text-2xl md:text-3xl lg:text-4xl text-white font-light leading-relaxed mb-8">
@@ -204,10 +174,8 @@ const CaseStudyDetailPage = () => {
 
         {/* RELATED */}
         {relatedStudies.length > 0 && (
-          <section className="relative py-24 lg:py-32">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-            
-            <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
+          <section className="py-24 lg:py-32 border-t border-white/5">
+            <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
               <div className="flex items-end justify-between mb-12">
                 <div>
                   <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Related Work)</span>
@@ -220,20 +188,8 @@ const CaseStudyDetailPage = () => {
               </div>
               
               <div className="grid md:grid-cols-3 gap-6">
-                {relatedStudies.map((cs, i) => (
-                  <Link key={cs.id} to={`/work/${cs.slug}`} className="group block rounded-2xl overflow-hidden bg-white/[0.02] border border-white/10 hover:border-white/20">
-                    <div className="aspect-video relative overflow-hidden">
-                      <img src={cs.thumbnailImage} alt={cs.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                      <div className="absolute bottom-4 left-4">
-                        <span className="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-xs text-white/70">{cs.category}</span>
-                      </div>
-                    </div>
-                    <div className="p-6">
-                      <h4 className="text-lg font-bold text-white mb-2">{cs.client}</h4>
-                      <p className="text-white/50 text-sm line-clamp-2">{cs.title}</p>
-                    </div>
-                  </Link>
+                {relatedStudies.map((cs) => (
+                  <RelatedStudyCard key={cs.id} study={cs} />
                 ))}
               </div>
             </div>
@@ -241,16 +197,14 @@ const CaseStudyDetailPage = () => {
         )}
 
         {/* CTA */}
-        <section className="relative py-24 lg:py-32">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          
-          <div className="max-w-[800px] mx-auto px-6 lg:px-12 relative z-10 text-center">
+        <section className="py-24 lg:py-32 border-t border-white/5">
+          <div className="max-w-[800px] mx-auto px-6 lg:px-12 text-center">
             <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
-              Ready to Start <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Your Project?</span>
+              Ready to Start Your Project?
             </h2>
             
             <p className="text-white/50 text-lg mb-8">
-              Let&apos;s discuss how we can help transform your brand and drive results.
+              Let&apos;s discuss how we can help transform your brand.
             </p>
             
             <Link to="/contact" className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition-colors">
