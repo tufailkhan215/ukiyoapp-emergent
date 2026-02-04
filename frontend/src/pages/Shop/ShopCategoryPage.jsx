@@ -566,6 +566,7 @@ const HeroSections = ({ category }) => {
     </div>
   </section>
 );
+};
 
 // ================== MAIN COMPONENT ==================
 
