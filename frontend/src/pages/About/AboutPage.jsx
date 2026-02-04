@@ -367,10 +367,10 @@ const AboutPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="relative p-8 rounded-3xl bg-gradient-to-br from-emerald-500/5 to-teal-500/5 border border-emerald-500/20"
+                className="relative p-8 rounded-3xl bg-gradient-to-br from-gray-500/5 to-gray-700/5 border border-white/10"
               >
-                <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl" />
-                <span className="text-[10px] font-medium text-emerald-400 tracking-[0.3em] uppercase block mb-4">(AI Solutions)</span>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-gray-500/5 rounded-full blur-3xl" />
+                <span className="text-[10px] font-medium text-white/60 tracking-[0.3em] uppercase block mb-4">(AI Solutions)</span>
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">AUTOMATEIQ</h2>
                 <p className="text-white/50 leading-relaxed mb-6">
                   We leverage AI-driven automation and data optimizations to help brands work smarter and faster.
@@ -378,7 +378,7 @@ const AboutPage = () => {
                 <p className="text-white/50 leading-relaxed">Our technology adapts to the market, keeping you ahead of the competition.</p>
                 <div className="flex gap-2 mt-6">
                   {['AI', 'Automation', 'Data'].map(tag => (
-                    <span key={tag} className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs">{tag}</span>
+                    <span key={tag} className="px-3 py-1 rounded-full bg-white/10 text-white/60 text-xs">{tag}</span>
                   ))}
                 </div>
               </motion.div>
@@ -396,8 +396,8 @@ const AboutPage = () => {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <span className="text-[10px] font-medium text-purple-400 tracking-[0.3em] uppercase block mb-4">(Our Process)</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">How We <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Deliver</span></h2>
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Our Process)</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">How We <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Deliver</span></h2>
               <p className="text-white/50 max-w-xl mx-auto">A proven methodology that transforms ideas into impactful results.</p>
             </motion.div>
             
@@ -414,11 +414,11 @@ const AboutPage = () => {
                 viewport={{ once: true }}
                 className="relative rounded-3xl overflow-hidden h-[500px] lg:h-auto"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-500/20" />
+                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-gray-500/10" />
                 <img
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
                   alt="Team collaboration"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                 <div className="absolute bottom-8 left-8 right-8">
