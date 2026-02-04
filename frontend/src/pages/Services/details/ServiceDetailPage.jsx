@@ -340,9 +340,6 @@ const ServiceDetailPage = () => {
           </section>
         )}
 
-        {/* USE CASES - 4D Interactive */}
-        <UseCasesSection4D useCases={service.useCases} />
-
         {/* FAQs */}
         {service.faqs && (
           <section className="relative py-20 lg:py-28 bg-black">
