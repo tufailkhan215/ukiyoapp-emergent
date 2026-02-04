@@ -2768,14 +2768,17 @@ export const servicesNavigation = [
     path: '/services#brand-strategy',
     items: [
       { name: 'Company Agent Builder', path: '/services/company-agent-builder' },
-      { name: 'Partnership & Collaboration', path: '/services/partnership-collaboration' }
+      { name: 'Partnership & Collaboration', path: '/services/partnership-collaboration' },
+      { name: 'Business Plan Creation', path: '/services/business-plan-creation' }
     ]
   },
   {
     category: 'AI Automations',
     path: '/services#ai-automations',
     items: [
-      { name: 'AI Revenue Concierge', path: '/services/ai-revenue-concierge' }
+      { name: 'AI Revenue Concierge', path: '/services/ai-revenue-concierge' },
+      { name: 'AI Content Generator', path: '/services/ai-content-generator' },
+      { name: 'AI Analytics Dashboard', path: '/services/ai-analytics-dashboard' }
     ]
   },
   {
