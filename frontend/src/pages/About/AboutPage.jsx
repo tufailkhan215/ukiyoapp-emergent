@@ -1,7 +1,9 @@
 import React, { useRef, useEffect } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { ArrowUpRight, Sparkles, Instagram, Mail } from 'lucide-react';
+import { Sparkles, Instagram, Mail } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
+import TrustedBySection from '../Home/TrustedBySection';
+import DynamicCTA from '../../components/common/DynamicCTA';
 
 // Marble Canvas Background
 const MarbleCanvas = () => {
