@@ -227,7 +227,7 @@ const ContactForm = () => {
           rows={5}
           value={formData.message}
           onChange={(e) => setFormData({...formData, message: e.target.value})}
-          className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-purple-500/50 focus:outline-none transition-colors resize-none"
+          className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-white/30 focus:outline-none transition-colors resize-none"
           placeholder="Describe your project goals, timeline, and any specific requirements..."
         />
       </div>
