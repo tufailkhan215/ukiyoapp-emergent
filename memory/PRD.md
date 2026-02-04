@@ -159,5 +159,5 @@ Brand Strategy (3), AI Automations (3), Brand Identity (1), Digital Experience (
 
 ## Important Notes
 - **ALL DATA IS MOCKED** - No backend exists yet
-- Preview URL: https://editorial-motion-1.preview.emergentagent.com
+- Preview URL: https://animated-brand-5.preview.emergentagent.com
 - All content is hardcoded in local JS files in `/app/frontend/src/data/`
