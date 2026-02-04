@@ -91,8 +91,9 @@ const Navbar = () => {
               </div>
               
               <NavLink name="Work" path="/work" location={location} />
+              <NavLink name="Gallery" path="/gallery" location={location} />
               <NavLink name="About" path="/about" location={location} />
-              <NavLink name="Blog" path="/blog" location={location} />
+              <NavLink name="Shop" path="/membership" location={location} />
               <NavLink name="Contact" path="/contact" location={location} />
             </div>
 
