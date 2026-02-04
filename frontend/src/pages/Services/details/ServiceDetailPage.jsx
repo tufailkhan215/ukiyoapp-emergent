@@ -144,7 +144,8 @@ const ServiceDetailPage = () => {
       <main className="bg-black" data-testid={`service-detail-${serviceId}`}>
         {/* HERO */}
         <section className="relative min-h-screen flex items-center overflow-hidden">
-          <HeroCanvas />
+          <ServiceHeroCanvas category={service.category} />
+          <FloatingElements category={service.category} />
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black" />
           <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 py-32">
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="mb-10">
