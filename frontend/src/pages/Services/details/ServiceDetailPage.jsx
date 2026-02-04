@@ -5,6 +5,8 @@ import { ArrowUpRight, ArrowLeft, Check, Sparkles, Quote, Plus, Minus } from 'lu
 import PageTransition from '../../../components/layout/PageTransition';
 import { serviceDetails, serviceCategories } from '../../../data/serviceDetails';
 import UseCasesSection4D from './UseCasesSection4D';
+import { ServiceHeroCanvas, FloatingElements } from './ServiceHeroCanvas';
+import DynamicCTA from '../../../components/common/DynamicCTA';
 
 // Canvas component
 const HeroCanvas = () => {
