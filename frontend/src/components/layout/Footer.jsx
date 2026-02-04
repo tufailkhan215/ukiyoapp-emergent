@@ -22,7 +22,7 @@ const Footer = () => {
   );
 
   return (
-    <footer className="bg-black" data-testid="site-footer">
+    <footer className="bg-black relative z-50" data-testid="site-footer">
       {/* CTA Section - Only show if page doesn't have its own */}
       {!hasOwnCTA && (
         <section className="relative py-32 lg:py-48 overflow-hidden">
