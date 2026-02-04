@@ -218,7 +218,9 @@ const ProductDetailPage = () => {
 
   return (
     <PageTransition>
-      <main className="bg-black min-h-screen" data-testid="product-detail-page">
+      <main className="bg-black min-h-screen relative" data-testid="product-detail-page">
+        {/* Animated Background */}
+        <ProductBackground category={product.category} />
         {/* Breadcrumb */}
         <div className="pt-28 pb-8">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
