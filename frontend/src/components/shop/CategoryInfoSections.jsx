@@ -64,10 +64,10 @@ export const AutomationTemplatesInfo = () => (
         viewport={{ once: true }}
         className="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 rounded-2xl bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/20 mb-16"
       >
-        <StatBlock value="50+" label="Automation Scenarios" color="gradient" />
-        <StatBlock value="100hrs" label="Time Saved Monthly" />
-        <StatBlock value="5min" label="Avg Setup Time" />
-        <StatBlock value="99.9%" label="Uptime Rate" />
+        <StatBlock value="50" suffix="+" label="Automation Scenarios" color="gradient" />
+        <StatBlock value="100" suffix="hrs" label="Time Saved Monthly" />
+        <StatBlock value="5" suffix="min" label="Avg Setup Time" />
+        <StatBlock value="99.9" suffix="%" label="Uptime Rate" />
       </motion.div>
 
       {/* Two Column Info */}
