@@ -1,18 +1,18 @@
 // Ukiyo Productions - Enhanced Service Details Data
-// All 12 premium services with 3-tier pricing, FAQs, and expanded content
+// All 15 premium services with 3-tier pricing, FAQs, and expanded content
 
 export const serviceCategories = {
   'brand-strategy': {
     name: 'Brand Strategy',
     tagline: 'Define your edge',
     description: 'Position your brand for category leadership with positioning, strategic narrative, and brand architecture.',
-    services: ['company-agent-builder', 'partnership-collaboration']
+    services: ['company-agent-builder', 'partnership-collaboration', 'business-plan-creation']
   },
   'ai-automations': {
     name: 'AI Automations',
     tagline: 'Streamline operations',
     description: 'Intelligent AI solutions that automate tasks, enhance efficiency, and free up your time to focus on growth.',
-    services: ['ai-revenue-concierge']
+    services: ['ai-revenue-concierge', 'ai-content-generator', 'ai-analytics-dashboard']
   },
   'brand-identity': {
     name: 'Brand Identity',
