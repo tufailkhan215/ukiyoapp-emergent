@@ -153,7 +153,7 @@ const TeamMember = ({ member, index }) => {
       className="group relative"
     >
       <motion.div
-        className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-purple-500/20 to-pink-500/20 blur-xl"
+        className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-white/10 to-gray-500/10 blur-xl"
         animate={{ opacity: isHovered ? 1 : 0 }}
         transition={{ duration: 0.3 }}
       />
@@ -177,7 +177,7 @@ const TeamMember = ({ member, index }) => {
           </motion.div>
         </div>
         <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
-        <p className="text-purple-400 text-sm mb-2">{member.role}</p>
+        <p className="text-white/60 text-sm mb-2">{member.role}</p>
         <p className="text-white/50 text-sm leading-relaxed">{member.bio}</p>
       </div>
     </motion.div>
@@ -199,8 +199,8 @@ const CultureItem = ({ number, title, description, icon: Icon }) => (
     </div>
     <div className="flex-1">
       <div className="flex items-center gap-3 mb-2">
-        <Icon className="w-5 h-5 text-purple-400" />
-        <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">{title}</h3>
+        <Icon className="w-5 h-5 text-white/60" />
+        <h3 className="text-xl font-bold text-white group-hover:text-white/80 transition-colors">{title}</h3>
       </div>
       <p className="text-white/50 leading-relaxed">{description}</p>
     </div>
@@ -216,9 +216,9 @@ const AccomplishmentCard = ({ icon: Icon, title, description, stat, index }) => 
     transition={{ delay: index * 0.1 }}
     className="group"
   >
-    <div className="h-full p-8 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-purple-500/30 hover:bg-white/[0.04] transition-all duration-500">
-      <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-        <Icon className="w-7 h-7 text-purple-400" />
+    <div className="h-full p-8 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 hover:bg-white/[0.04] transition-all duration-500">
+      <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-white/10 to-gray-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+        <Icon className="w-7 h-7 text-white/70" />
       </div>
       <div className="text-3xl font-black text-white mb-2">{stat}</div>
       <h3 className="text-lg font-bold text-white mb-2">{title}</h3>
