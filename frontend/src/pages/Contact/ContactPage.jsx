@@ -3,6 +3,7 @@ import PageTransition from '../../components/layout/PageTransition';
 import ContactHero from './ContactHero';
 import ContactForm from './ContactForm';
 import ContactInfo from './ContactInfo';
+import TrustedBySection from '../Home/TrustedBySection';
 
 const ContactPage = () => {
   return (
@@ -22,6 +23,8 @@ const ContactPage = () => {
             </div>
           </div>
         </section>
+        
+        <TrustedBySection />
       </main>
     </PageTransition>
   );
