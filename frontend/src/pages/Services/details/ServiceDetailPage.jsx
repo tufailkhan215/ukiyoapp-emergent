@@ -1,12 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowLeft, Check, Sparkles, Quote, Plus, Minus } from 'lucide-react';
 import PageTransition from '../../../components/layout/PageTransition';
 import { serviceDetails, serviceCategories } from '../../../data/serviceDetails';
+import { serviceInfographics } from '../../../data/serviceInfographicsData';
 import UseCasesSection4D from './UseCasesSection4D';
 import { ServiceHeroCanvas, FloatingElements } from './ServiceHeroCanvas';
 import DynamicCTA from '../../../components/common/DynamicCTA';
+import { ServiceInfographics } from '../../../components/common/ServiceInfographics';
 
 // Simple components
 const StatCard = ({ stat, num }) => (
