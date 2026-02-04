@@ -130,10 +130,11 @@ const Navbar = () => {
               <MobileNavLink name="Home" path="/" i={0} variants={linkVariants} />
               <MobileNavLink name="Services" path="/services" i={1} variants={linkVariants} />
               <MobileNavLink name="Work" path="/work" i={2} variants={linkVariants} />
-              <MobileNavLink name="About" path="/about" i={3} variants={linkVariants} />
-              <MobileNavLink name="Blog" path="/blog" i={4} variants={linkVariants} />
-              <MobileNavLink name="Contact" path="/contact" i={5} variants={linkVariants} />
-              <motion.div custom={6} variants={linkVariants} className="mt-8">
+              <MobileNavLink name="Gallery" path="/gallery" i={3} variants={linkVariants} />
+              <MobileNavLink name="About" path="/about" i={4} variants={linkVariants} />
+              <MobileNavLink name="Shop" path="/membership" i={5} variants={linkVariants} />
+              <MobileNavLink name="Contact" path="/contact" i={6} variants={linkVariants} />
+              <motion.div custom={7} variants={linkVariants} className="mt-8">
                 <Link to="/contact" className="flex items-center gap-2 px-8 py-4 bg-white text-black rounded-full text-lg font-semibold">
                   Start Project <ArrowUpRight className="w-5 h-5" />
                 </Link>
