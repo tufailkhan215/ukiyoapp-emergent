@@ -8,49 +8,6 @@ import UseCasesSection4D from './UseCasesSection4D';
 import { ServiceHeroCanvas, FloatingElements } from './ServiceHeroCanvas';
 import DynamicCTA from '../../../components/common/DynamicCTA';
 
-// Canvas component
-const HeroCanvas = () => {
-  const canvasRef = useRef(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let animationId, time = 0, mouseX = 0.5, mouseY = 0.5;
-    const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
-    resize();
-    window.addEventListener('resize', resize);
-    const handleMouseMove = (e) => { mouseX = e.clientX / window.innerWidth; mouseY = e.clientY / window.innerHeight; };
-    window.addEventListener('mousemove', handleMouseMove);
-    const animate = () => {
-      time++;
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const mx = mouseX * canvas.width;
-      const my = mouseY * canvas.height;
-      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 400);
-      mg.addColorStop(0, 'rgba(255,255,255,0.05)');
-      mg.addColorStop(0.5, 'rgba(200,200,200,0.02)');
-      mg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = mg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const x1 = canvas.width * (0.3 + Math.sin(time * 0.0002) * 0.2);
-      const y1 = canvas.height * (0.4 + Math.cos(time * 0.00025) * 0.15);
-      const g1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, canvas.width * 0.5);
-      g1.addColorStop(0, 'rgba(255,255,255,0.05)');
-      g1.addColorStop(0.4, 'rgba(150,150,150,0.02)');
-      g1.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g1;
-      ctx.beginPath();
-      ctx.arc(x1, y1, canvas.width * 0.5, 0, Math.PI * 2);
-      ctx.fill();
-      animationId = requestAnimationFrame(animate);
-    };
-    animate();
-    return () => { cancelAnimationFrame(animationId); window.removeEventListener('resize', resize); window.removeEventListener('mousemove', handleMouseMove); };
-  }, []);
-  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
-};
-
 // Simple components
 const StatCard = ({ stat, num }) => (
   <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="group">
