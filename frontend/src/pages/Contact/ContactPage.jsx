@@ -209,7 +209,7 @@ const ContactForm = () => {
           <select
             value={formData.budget}
             onChange={(e) => setFormData({...formData, budget: e.target.value})}
-            className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white focus:border-purple-500/50 focus:outline-none transition-colors appearance-none"
+            className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white focus:border-white/30 focus:outline-none transition-colors appearance-none"
           >
             <option value="" className="bg-black">Select budget</option>
             <option value="5k-10k" className="bg-black">$5,000 - $10,000</option>
