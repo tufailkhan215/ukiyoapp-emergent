@@ -292,13 +292,13 @@ const AboutPage = () => {
           <motion.div style={{ opacity: heroOpacity }} className="sticky top-0 min-h-screen flex flex-col justify-center items-center px-6">
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2 }} className="text-center max-w-6xl relative z-10">
               <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8">
-                <Sparkles className="w-4 h-4 text-purple-400" />
+                <Sparkles className="w-4 h-4 text-white/60" />
                 <span className="text-sm text-white/60 uppercase tracking-wider">About Ukiyo</span>
               </motion.div>
               
               <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black text-white leading-[0.85] tracking-tighter mb-8">
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-white">WE'RE A MARKETING</span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400">& BRANDING TECH</span>
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-white">WE'RE A MARKETING</span>
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-gray-300 via-white to-gray-300">& BRANDING TECH</span>
                 <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white/60 via-white/30 to-white/10">POWERHOUSE</span>
               </h1>
               
@@ -316,7 +316,7 @@ const AboutPage = () => {
 
         {/* IMPACT STATS */}
         <section className="relative py-24 lg:py-32 overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-500/30 to-transparent" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -324,16 +324,16 @@ const AboutPage = () => {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <span className="text-[10px] font-medium text-purple-400 tracking-[0.3em] uppercase block mb-4">(Our Impact)</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white">Numbers That <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Matter</span></h2>
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Our Impact)</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-white">Numbers That <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Matter</span></h2>
             </motion.div>
             
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-              <StatCard value={500} suffix="K+" label="Average yearly savings" icon={TrendingUp} color="from-purple-500 to-pink-500" delay={0} />
-              <StatCard value={340} suffix="%" label="Revenue growth" icon={Zap} color="from-blue-500 to-cyan-500" delay={0.1} />
-              <StatCard value={98} suffix="%" label="Client retention" icon={Users} color="from-emerald-500 to-teal-500" delay={0.2} />
-              <StatCard value={50} suffix="M+" label="Revenue generated" icon={Target} color="from-amber-500 to-orange-500" delay={0.3} />
-              <StatCard value={85} suffix="%" label="Productivity boost" icon={Award} color="from-pink-500 to-rose-500" delay={0.4} />
+              <StatCard value={500} suffix="K+" label="Average yearly savings" icon={TrendingUp} color="from-white to-gray-400" delay={0} />
+              <StatCard value={340} suffix="%" label="Revenue growth" icon={Zap} color="from-gray-300 to-gray-500" delay={0.1} />
+              <StatCard value={98} suffix="%" label="Client retention" icon={Users} color="from-gray-200 to-gray-400" delay={0.2} />
+              <StatCard value={50} suffix="M+" label="Revenue generated" icon={Target} color="from-white to-gray-300" delay={0.3} />
+              <StatCard value={85} suffix="%" label="Productivity boost" icon={Award} color="from-gray-100 to-gray-400" delay={0.4} />
             </div>
           </div>
         </section>
@@ -346,10 +346,10 @@ const AboutPage = () => {
                 initial={{ opacity: 0, y: 60 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="relative p-8 rounded-3xl bg-gradient-to-br from-purple-500/5 to-pink-500/5 border border-purple-500/20"
+                className="relative p-8 rounded-3xl bg-gradient-to-br from-white/5 to-gray-500/5 border border-white/10"
               >
-                <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" />
-                <span className="text-[10px] font-medium text-purple-400 tracking-[0.3em] uppercase block mb-4">(Brand Development)</span>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
+                <span className="text-[10px] font-medium text-white/60 tracking-[0.3em] uppercase block mb-4">(Brand Development)</span>
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">UKIYO PRODUCTIONS</h2>
                 <p className="text-white/50 leading-relaxed mb-6">
                   At Ukiyo Productions, we create impactful content that drives real results. We've partnered with leaders like <span className="text-white font-medium">Polaroid, SXSW, Coachella, Wandrd, and Adidas</span>.
@@ -357,7 +357,7 @@ const AboutPage = () => {
                 <p className="text-white/50 leading-relaxed">We blend storytelling with strategy to capture attention and drive growth.</p>
                 <div className="flex gap-2 mt-6">
                   {['Branding', 'Content', 'Strategy'].map(tag => (
-                    <span key={tag} className="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs">{tag}</span>
+                    <span key={tag} className="px-3 py-1 rounded-full bg-white/10 text-white/60 text-xs">{tag}</span>
                   ))}
                 </div>
               </motion.div>
