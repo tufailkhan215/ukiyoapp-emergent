@@ -19,17 +19,20 @@ const ServicesCategoryGrid = () => {
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
             Everything You Need to <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Grow</span>
           </h2>
-          <p className="text-lg text-white/50 max-w-2xl mx-auto">12 specialized services across 6 categories, each designed to accelerate your business growth.</p>
+          <p className="text-lg text-white/50 max-w-2xl mx-auto">15 specialized services across 6 categories, each designed to accelerate your business growth.</p>
         </motion.div>
         
         <div className="grid lg:grid-cols-2 gap-6">
           <CategoryCard icon={Sparkles} name="Brand Strategy" desc="Define your edge and steer your company into the future" num="01" services={[
             { name: 'Company Agent Builder', path: '/services/company-agent-builder', price: '$5,000' },
-            { name: 'Partnership & Collaboration Engine', path: '/services/partnership-collaboration', price: '$3,500' }
+            { name: 'Partnership & Collaboration Engine', path: '/services/partnership-collaboration', price: '$3,500' },
+            { name: 'Business Plan Creation', path: '/services/business-plan-creation', price: '$3,500' }
           ]} />
           
           <CategoryCard icon={Zap} name="AI Automations" desc="Streamline operations with intelligent solutions" num="02" services={[
-            { name: 'AI Revenue Concierge Chatbot', path: '/services/ai-revenue-concierge', price: '$2,500' }
+            { name: 'AI Revenue Concierge Chatbot', path: '/services/ai-revenue-concierge', price: '$2,500' },
+            { name: 'AI Content Generator', path: '/services/ai-content-generator', price: '$799/mo' },
+            { name: 'AI Analytics Dashboard', path: '/services/ai-analytics-dashboard', price: '$1,500' }
           ]} />
           
           <CategoryCard icon={Palette} name="Brand Identity" desc="Stand out visually with distinctive design systems" num="03" services={[
