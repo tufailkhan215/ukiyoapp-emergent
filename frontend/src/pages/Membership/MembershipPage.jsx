@@ -435,6 +435,215 @@ const MembershipPage = () => {
           </div>
         </section>
 
+        {/* DETAILED CATEGORY BREAKDOWN */}
+        <section className="relative py-24 lg:py-32">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Deep Dive)</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Everything in Detail</h2>
+              <p className="text-white/50 max-w-2xl mx-auto">Each category is packed with premium assets designed to help you ship faster.</p>
+            </motion.div>
+            
+            {/* Automation Templates Card */}
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mb-8 p-8 rounded-3xl bg-gradient-to-br from-blue-500/5 to-cyan-500/5 border border-blue-500/20"
+            >
+              <div className="grid lg:grid-cols-2 gap-8">
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                      <Workflow className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">Automation Templates</h3>
+                      <span className="text-blue-400 text-sm">8 templates • $99 each value</span>
+                    </div>
+                  </div>
+                  <p className="text-white/50 mb-6">Pre-built Make.com blueprints for common business workflows. Import, connect your apps, and start automating in minutes.</p>
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    {['Lead Generation', 'Social Media', 'Email Marketing', 'Content Pipeline'].map((use, i) => (
+                      <div key={i} className="flex items-center gap-2 text-white/60 text-sm">
+                        <Check className="w-4 h-4 text-blue-400" />
+                        <span>{use}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Link to="/shop/automation-templates" className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium">
+                    View All Templates <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-blue-400">50+</div>
+                    <div className="text-white/40 text-xs">Scenarios</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-white">100</div>
+                    <div className="text-white/40 text-xs">Hours Saved</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-white">5m</div>
+                    <div className="text-white/40 text-xs">Setup Time</div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Courses Card */}
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mb-8 p-8 rounded-3xl bg-gradient-to-br from-purple-500/5 to-pink-500/5 border border-purple-500/20"
+            >
+              <div className="grid lg:grid-cols-2 gap-8">
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                      <GraduationCap className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">Courses</h3>
+                      <span className="text-purple-400 text-sm">11 courses • Free & Premium</span>
+                    </div>
+                  </div>
+                  <p className="text-white/50 mb-6">Practical, project-based courses teaching AI tools, content creation, and brand building. Learn skills you can apply immediately.</p>
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    {['AI Image Generation', 'Prompt Engineering', 'Video Production', 'Brand Systems'].map((skill, i) => (
+                      <div key={i} className="flex items-center gap-2 text-white/60 text-sm">
+                        <Check className="w-4 h-4 text-purple-400" />
+                        <span>{skill}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Link to="/shop/courses" className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-medium">
+                    View All Courses <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-purple-400">50+</div>
+                    <div className="text-white/40 text-xs">Lessons</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-white">15</div>
+                    <div className="text-white/40 text-xs">Hours</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-emerald-400">FREE</div>
+                    <div className="text-white/40 text-xs">Courses Avail.</div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* AI Agents Card */}
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mb-8 p-8 rounded-3xl bg-gradient-to-br from-emerald-500/5 to-teal-500/5 border border-emerald-500/20"
+            >
+              <div className="grid lg:grid-cols-2 gap-8">
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                      <Bot className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">AI Agents</h3>
+                      <span className="text-emerald-400 text-sm">10 agents • GPT-4 powered</span>
+                    </div>
+                  </div>
+                  <p className="text-white/50 mb-6">Purpose-built AI assistants for specific tasks. Pre-trained with domain knowledge and optimized prompts for immediate deployment.</p>
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    {['Customer Support', 'Sales Outreach', 'SEO Strategy', 'Course Creation'].map((use, i) => (
+                      <div key={i} className="flex items-center gap-2 text-white/60 text-sm">
+                        <Check className="w-4 h-4 text-emerald-400" />
+                        <span>{use}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Link to="/shop/ai-agents" className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium">
+                    View All Agents <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-emerald-400">10</div>
+                    <div className="text-white/40 text-xs">Specialists</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-white">24/7</div>
+                    <div className="text-white/40 text-xs">Available</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-white">∞</div>
+                    <div className="text-white/40 text-xs">Conversations</div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Shopify Sections Card */}
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="p-8 rounded-3xl bg-gradient-to-br from-amber-500/5 to-orange-500/5 border border-amber-500/20"
+            >
+              <div className="grid lg:grid-cols-2 gap-8">
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
+                      <Layout className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">Shopify Sections</h3>
+                      <span className="text-amber-400 text-sm">86 sections • No code required</span>
+                    </div>
+                  </div>
+                  <p className="text-white/50 mb-6">Premium Shopify 2.0 sections for every store need. Drag, drop, and customize in the theme editor—zero coding required.</p>
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    {['Hero Sections (25)', 'CTA Sections (19)', 'Media Galleries (23)', 'Collections (9)'].map((type, i) => (
+                      <div key={i} className="flex items-center gap-2 text-white/60 text-sm">
+                        <Check className="w-4 h-4 text-amber-400" />
+                        <span>{type}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Link to="/shop/shopify-sections" className="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-medium">
+                    View All Sections <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-amber-400">86</div>
+                    <div className="text-white/40 text-xs">Sections</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-white">5</div>
+                    <div className="text-white/40 text-xs">Categories</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/5 text-center">
+                    <div className="text-3xl font-black text-white">100%</div>
+                    <div className="text-white/40 text-xs">Customizable</div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
         {/* FEATURED TEMPLATES */}
         <section className="relative py-16 lg:py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
