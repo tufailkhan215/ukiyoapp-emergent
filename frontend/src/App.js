@@ -23,6 +23,7 @@ import GalleryPage from './pages/Gallery/GalleryPage';
 import MembershipPage from './pages/Membership/MembershipPage';
 import MembershipSuccessPage from './pages/Membership/MembershipSuccessPage';
 import ShopCategoryPage from './pages/Shop/ShopCategoryPage';
+import ProductDetailPage from './pages/Shop/ProductDetailPage';
 import PrivacyPage from './pages/Legal/PrivacyPage';
 import TermsPage from './pages/Legal/TermsPage';
 
