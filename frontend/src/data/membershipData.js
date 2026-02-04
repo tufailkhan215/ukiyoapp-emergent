@@ -248,7 +248,7 @@ export const courses = [
     level: 'All Level',
     duration: '1+ hours',
     description: 'Master Runway Gen-3 video generation and create photorealistic AI video ads that look intentional—not random.',
-    image: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80',
     outcomes: [
       'Create professional AI video ads',
       'Master motion control techniques',
