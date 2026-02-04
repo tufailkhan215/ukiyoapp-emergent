@@ -121,16 +121,16 @@ const ProcessStep = ({ number, title, description, icon: Icon, isLast }) => (
     className="relative flex gap-6"
   >
     <div className="flex flex-col items-center">
-      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-xl">
+      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-white to-gray-400 flex items-center justify-center text-black font-bold text-xl">
         {number}
       </div>
       {!isLast && (
-        <div className="w-px h-full bg-gradient-to-b from-purple-500/50 to-transparent my-4" />
+        <div className="w-px h-full bg-gradient-to-b from-white/50 to-transparent my-4" />
       )}
     </div>
     <div className="pb-12">
       <div className="flex items-center gap-3 mb-2">
-        <Icon className="w-5 h-5 text-purple-400" />
+        <Icon className="w-5 h-5 text-white/60" />
         <h4 className="text-xl font-bold text-white">{title}</h4>
       </div>
       <p className="text-white/50 leading-relaxed">{description}</p>
