@@ -589,7 +589,7 @@ const ShopCategoryPage = () => {
       case 'automation-templates': return automationTemplates;
       case 'courses': return courses;
       case 'ai-agents': return aiAgents;
-      case 'shopify-sections': return shopifySections || [];
+      case 'shopify-sections': return getAllShopifySections();
       default: return [];
     }
   };
