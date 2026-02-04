@@ -408,10 +408,13 @@ export const ShopifySectionsInfo = () => (
         viewport={{ once: true }}
         className="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 rounded-2xl bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 mb-16"
       >
-        <StatBlock value="86+" label="Premium Sections" />
-        <StatBlock value="5" label="Section Types" />
-        <StatBlock value="0" label="Code Required" />
-        <StatBlock value="100%" label="Customizable" />
+        <StatBlock value="86" suffix="+" label="Premium Sections" />
+        <StatBlock value="5" suffix="" label="Section Types" />
+        <div className="text-center">
+          <div className="text-3xl md:text-4xl font-black text-white">0</div>
+          <div className="text-white/40 text-sm mt-1">Code Required</div>
+        </div>
+        <StatBlock value="100" suffix="%" label="Customizable" />
       </motion.div>
 
       {/* Section Types */}
