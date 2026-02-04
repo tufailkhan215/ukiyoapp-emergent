@@ -12,7 +12,18 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 
 ## Current State (Updated: Feb 4, 2026)
 
-### ✅ COMPLETED - This Session (Major UI Enhancements)
+### ✅ COMPLETED - This Session
+
+#### Footer & Navigation Fixes
+- [x] **Footer visible on ALL pages** - Fixed z-index issues
+  - Added `z-50` to Footer component
+  - Fixed MarbleCanvas `z-0` in Work and About pages (was overlaying footer)
+  - CTA section conditionally hidden on pages with their own CTAs
+- [x] **Mobile Navigation Dropdowns**
+  - Services dropdown with 6 subcategories
+  - Shop dropdown with Membership Overview + 4 categories
+  - Chevron indicators for expandable menus
+  - Smooth expand/collapse animations
 
 #### 1. Enhanced Tech Stack Section (NEW)
 - [x] Larger, more prominent tool badges
