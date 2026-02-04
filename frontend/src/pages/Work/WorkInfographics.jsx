@@ -49,7 +49,7 @@ const WorkInfographics = () => {
   ];
 
   return (
-    <section ref={ref} className="relative py-28 lg:py-36 bg-black overflow-hidden">
+    <section ref={ref} className="relative py-28 lg:py-36 bg-black overflow-hidden" data-testid="work-infographics">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       
       {/* Background effects */}

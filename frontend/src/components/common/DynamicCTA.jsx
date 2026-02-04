@@ -231,6 +231,7 @@ const DynamicCTA = ({
     <section 
       ref={ref}
       className="relative py-32 lg:py-48 bg-black overflow-hidden"
+      data-testid="dynamic-cta"
     >
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       
