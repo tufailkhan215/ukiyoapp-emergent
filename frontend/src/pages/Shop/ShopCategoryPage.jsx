@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Workflow, GraduationCap, Bot, Layout, Download, Star, Clock, Users, Check, Sparkles, Play, Zap, ShoppingCart } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
 import { shopCategories, automationTemplates, courses, aiAgents, getAllShopifySections } from '../../data/membershipData';
+import { AutomationTemplatesInfo, CoursesInfo, AIAgentsInfo, ShopifySectionsInfo } from '../../components/shop/CategoryInfoSections';
 
 const iconMap = { 
   'Workflow': Workflow, 
