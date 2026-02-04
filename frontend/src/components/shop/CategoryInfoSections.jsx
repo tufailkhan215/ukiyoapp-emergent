@@ -282,10 +282,19 @@ export const AIAgentsInfo = () => (
         viewport={{ once: true }}
         className="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/20 mb-16"
       >
-        <StatBlock value="10" label="Specialized Agents" />
-        <StatBlock value="24/7" label="Always Available" />
-        <StatBlock value="GPT-4" label="Powered By" />
-        <StatBlock value="∞" label="Conversations" />
+        <StatBlock value="10" suffix="" label="Specialized Agents" />
+        <div className="text-center">
+          <div className="text-3xl md:text-4xl font-black text-white">24/7</div>
+          <div className="text-white/40 text-sm mt-1">Always Available</div>
+        </div>
+        <div className="text-center">
+          <div className="text-3xl md:text-4xl font-black text-white">GPT-4</div>
+          <div className="text-white/40 text-sm mt-1">Powered By</div>
+        </div>
+        <div className="text-center">
+          <div className="text-3xl md:text-4xl font-black text-white">∞</div>
+          <div className="text-white/40 text-sm mt-1">Conversations</div>
+        </div>
       </motion.div>
 
       {/* Agent Types */}
