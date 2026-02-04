@@ -37,22 +37,22 @@ const AuroraCanvas = () => {
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      // Mouse glow
+      // Mouse glow - grayscale
       const mx = mouseX * canvas.width;
       const my = mouseY * canvas.height;
       const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 500);
-      mg.addColorStop(0, 'rgba(139,92,246,0.08)');
-      mg.addColorStop(0.3, 'rgba(59,130,246,0.04)');
-      mg.addColorStop(0.6, 'rgba(236,72,153,0.02)');
+      mg.addColorStop(0, 'rgba(255,255,255,0.04)');
+      mg.addColorStop(0.3, 'rgba(200,200,200,0.02)');
+      mg.addColorStop(0.6, 'rgba(150,150,150,0.01)');
       mg.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = mg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      // Aurora blobs
+      // Aurora blobs - grayscale
       const blobs = [
-        { x: 0.2, y: 0.3, r: 0.5, color: ['rgba(139,92,246,0.1)', 'rgba(59,130,246,0.05)', 'rgba(0,0,0,0)'] },
-        { x: 0.8, y: 0.6, r: 0.4, color: ['rgba(236,72,153,0.08)', 'rgba(139,92,246,0.04)', 'rgba(0,0,0,0)'] },
-        { x: 0.5, y: 0.8, r: 0.35, color: ['rgba(16,185,129,0.07)', 'rgba(6,182,212,0.03)', 'rgba(0,0,0,0)'] }
+        { x: 0.2, y: 0.3, r: 0.5, color: ['rgba(255,255,255,0.06)', 'rgba(200,200,200,0.03)', 'rgba(0,0,0,0)'] },
+        { x: 0.8, y: 0.6, r: 0.4, color: ['rgba(180,180,180,0.05)', 'rgba(150,150,150,0.02)', 'rgba(0,0,0,0)'] },
+        { x: 0.5, y: 0.8, r: 0.35, color: ['rgba(220,220,220,0.04)', 'rgba(180,180,180,0.02)', 'rgba(0,0,0,0)'] }
       ];
       
       blobs.forEach((blob, i) => {
