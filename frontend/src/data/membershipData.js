@@ -720,6 +720,32 @@ export const getShopifySectionsByCategory = (category) => shopifySections[catego
 export const getMembershipPlans = () => membershipPlans;
 export const getShopCategories = () => shopCategories;
 
+// Flatten shopifySections into array with proper structure for display
+export const getAllShopifySections = () => {
+  const allSections = [];
+  const categoryLabels = {
+    hero: 'Hero Section',
+    cta: 'CTA Section',
+    media: 'Media Section',
+    collection: 'Collection Section',
+    content: 'Content Section'
+  };
+  
+  Object.entries(shopifySections).forEach(([category, sections]) => {
+    sections.forEach((section, index) => {
+      allSections.push({
+        ...section,
+        type: categoryLabels[category] || category,
+        category: category,
+        price: 29,
+        image: `https://images.unsplash.com/photo-${1557821552 + index}-bf15e7800871?w=400&h=300&fit=crop`
+      });
+    });
+  });
+  
+  return allSections;
+};
+
 // Get total items count for membership value display
 export const getTotalLibraryItems = () => {
   const templates = automationTemplates.length;
