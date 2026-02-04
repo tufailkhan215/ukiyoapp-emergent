@@ -731,15 +731,31 @@ export const getAllShopifySections = () => {
     content: 'Content Section'
   };
   
+  // Different Unsplash images for variety
+  const images = [
+    'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1555421689-491a97ff2040?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1559028012-481c04fa702d?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&h=300&fit=crop'
+  ];
+  
+  let index = 0;
   Object.entries(shopifySections).forEach(([category, sections]) => {
-    sections.forEach((section, index) => {
+    sections.forEach((section) => {
       allSections.push({
         ...section,
         type: categoryLabels[category] || category,
         category: category,
         price: 29,
-        image: `https://images.unsplash.com/photo-${1557821552 + index}-bf15e7800871?w=400&h=300&fit=crop`
+        image: images[index % images.length]
       });
+      index++;
     });
   });
   
