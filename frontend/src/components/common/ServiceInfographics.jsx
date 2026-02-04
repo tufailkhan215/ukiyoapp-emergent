@@ -295,15 +295,14 @@ export const EnhancedToolsSection = ({ tools, variant = 'default' }) => {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
             Tech <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Stack</span>
           </h2>
-          <p className="text-white/40 max-w-md mx-auto">Industry-leading tools that power your success</p>
+          <p className="text-white/40 max-w-md mx-auto mb-12">Industry-leading tools that power your success. Click to learn more.</p>
         </motion.div>
         
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-          <AnimatedToolBadge name={tools[0]} index={0} />
-          {tools[1] && <AnimatedToolBadge name={tools[1]} index={1} />}
-          {tools[2] && <AnimatedToolBadge name={tools[2]} index={2} />}
-          {tools[3] && <AnimatedToolBadge name={tools[3]} index={3} />}
-          {tools[4] && <AnimatedToolBadge name={tools[4]} index={4} />}
+        {/* Interactive Tech Stack */}
+        <div className="flex justify-center">
+          <div className="max-w-3xl">
+            <InteractiveTechStack tools={tools} title="" />
+          </div>
         </div>
         
         {/* Connecting lines decoration */}
