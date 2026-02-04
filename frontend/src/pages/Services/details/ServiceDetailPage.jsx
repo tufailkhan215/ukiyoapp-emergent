@@ -1,21 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowLeft, Check, Sparkles, Quote, Plus, Minus, TrendingUp, TrendingDown, DollarSign, Target, CheckCircle } from 'lucide-react';
+import { ArrowUpRight, ArrowLeft, Check, Sparkles, Quote, Plus, Minus } from 'lucide-react';
 import PageTransition from '../../../components/layout/PageTransition';
 import { serviceDetails, serviceCategories } from '../../../data/serviceDetails';
-import { getServiceInfographics } from '../../../data/serviceInfographicsData';
 import UseCasesSection4D from './UseCasesSection4D';
 import { ServiceHeroCanvas, FloatingElements } from './ServiceHeroCanvas';
 import DynamicCTA from '../../../components/common/DynamicCTA';
-import { 
-  BeforeAfterSection, 
-  PainSolutionSection, 
-  ROIMetricsSection, 
-  MilestonesSection, 
-  ToolsSection,
-  TestimonialWithResultSection 
-} from './ServiceInfographicSections';
 
 // Simple components
 const StatCard = ({ stat, num }) => (
