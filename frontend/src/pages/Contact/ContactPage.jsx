@@ -70,20 +70,20 @@ const ParticleBackground = () => {
         if (p.y < 0) p.y = canvas.height;
         if (p.y > canvas.height) p.y = 0;
         
-        // Draw particle
+        // Draw particle - grayscale
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(139,92,246,${p.opacity})`;
+        ctx.fillStyle = `rgba(255,255,255,${p.opacity * 0.6})`;
         ctx.fill();
         
-        // Draw connections
+        // Draw connections - grayscale
         particles.slice(i + 1).forEach(p2 => {
           const d = Math.sqrt((p.x - p2.x) ** 2 + (p.y - p2.y) ** 2);
           if (d < 120) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(139,92,246,${0.08 * (1 - d / 120)})`;
+            ctx.strokeStyle = `rgba(255,255,255,${0.06 * (1 - d / 120)})`;
             ctx.stroke();
           }
         });
