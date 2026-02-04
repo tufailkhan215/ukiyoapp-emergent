@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ChevronDown, ChevronRight } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const [mobileDropdown, setMobileDropdown] = useState(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -18,7 +19,20 @@ const Navbar = () => {
   useEffect(() => {
     setIsOpen(false);
     setActiveDropdown(null);
+    setMobileDropdown(null);
   }, [location]);
+
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
 
   const menuVariants = {
     closed: { clipPath: 'circle(0% at calc(100% - 40px) 40px)', transition: { type: 'spring', stiffness: 400, damping: 40, delay: 0.2 } },
@@ -28,6 +42,26 @@ const Navbar = () => {
   const linkVariants = {
     closed: { opacity: 0, y: 50 },
     open: (i) => ({ opacity: 1, y: 0, transition: { delay: 0.3 + i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] } })
+  };
+
+  const shopSubcategories = [
+    { name: 'Automation Templates', path: '/shop/automation-templates' },
+    { name: 'Courses', path: '/shop/courses' },
+    { name: 'AI Agents', path: '/shop/ai-agents' },
+    { name: 'Shopify Sections', path: '/shop/shopify-sections' }
+  ];
+
+  const serviceSubcategories = [
+    { name: 'Company Agent Builder', path: '/services/company-agent-builder' },
+    { name: 'AI Revenue Concierge', path: '/services/ai-revenue-concierge' },
+    { name: 'Partnership & Collaboration', path: '/services/partnership-collaboration' },
+    { name: 'Graphic Design', path: '/services/graphic-design' },
+    { name: 'Web Development', path: '/services/web-development' },
+    { name: 'Mobile App Development', path: '/services/mobile-app-development' }
+  ];
+
+  const toggleMobileDropdown = (name) => {
+    setMobileDropdown(mobileDropdown === name ? null : name);
   };
 
   return (
@@ -47,9 +81,11 @@ const Navbar = () => {
               </motion.div>
             </Link>
 
+            {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-10">
               <NavLink name="Home" path="/" location={location} />
               
+              {/* Services Dropdown */}
               <div className="relative" onMouseEnter={() => setActiveDropdown('Services')} onMouseLeave={() => setActiveDropdown(null)}>
                 <Link to="/services" className="group relative flex items-center gap-1">
                   <span className={`text-sm font-medium tracking-wide transition-colors duration-300 ${location.pathname.startsWith('/services') ? 'text-white' : 'text-white/60 hover:text-white'}`}>Services</span>
@@ -59,7 +95,7 @@ const Navbar = () => {
                 <AnimatePresence>
                   {activeDropdown === 'Services' && (
                     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.2 }} className="absolute top-full left-0 pt-4">
-                      <div className="w-[600px] bg-black/95 backdrop-blur-xl border border-white/10 p-6 grid grid-cols-2 gap-6">
+                      <div className="w-[600px] bg-black/95 backdrop-blur-xl border border-white/10 rounded-xl p-6 grid grid-cols-2 gap-6">
                         <DropdownCategory title="Brand Strategy" services={[
                           { name: 'Company Agent Builder', path: '/services/company-agent-builder' },
                           { name: 'Partnership & Collaboration', path: '/services/partnership-collaboration' }
@@ -93,7 +129,34 @@ const Navbar = () => {
               <NavLink name="Work" path="/work" location={location} />
               <NavLink name="Gallery" path="/gallery" location={location} />
               <NavLink name="About" path="/about" location={location} />
-              <NavLink name="Shop" path="/membership" location={location} />
+              
+              {/* Shop Dropdown */}
+              <div className="relative" onMouseEnter={() => setActiveDropdown('Shop')} onMouseLeave={() => setActiveDropdown(null)}>
+                <Link to="/membership" className="group relative flex items-center gap-1">
+                  <span className={`text-sm font-medium tracking-wide transition-colors duration-300 ${location.pathname.startsWith('/shop') || location.pathname === '/membership' ? 'text-white' : 'text-white/60 hover:text-white'}`}>Shop</span>
+                  <ChevronDown className={`w-4 h-4 text-white/40 transition-transform duration-300 ${activeDropdown === 'Shop' ? 'rotate-180' : ''}`} />
+                </Link>
+                
+                <AnimatePresence>
+                  {activeDropdown === 'Shop' && (
+                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.2 }} className="absolute top-full left-0 pt-4">
+                      <div className="w-[280px] bg-black/95 backdrop-blur-xl border border-white/10 rounded-xl p-4">
+                        <Link to="/membership" className="block px-4 py-3 text-white font-medium hover:bg-white/5 rounded-lg transition-colors mb-2">
+                          Membership Overview
+                        </Link>
+                        <div className="h-px bg-white/10 my-2" />
+                        <span className="text-[10px] text-white/40 font-medium tracking-[0.2em] uppercase px-4 block mb-2">Categories</span>
+                        {shopSubcategories.map((item, i) => (
+                          <Link key={i} to={item.path} className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all">
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+              
               <NavLink name="Contact" path="/contact" location={location} />
             </div>
 
@@ -123,21 +186,136 @@ const Navbar = () => {
         </div>
       </motion.nav>
 
+      {/* Mobile Navigation Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div initial="closed" animate="open" exit="closed" variants={menuVariants} className="fixed inset-0 z-40 bg-black flex flex-col items-center justify-center lg:hidden overflow-y-auto py-24">
-            <div className="flex flex-col items-center gap-6">
-              <MobileNavLink name="Home" path="/" i={0} variants={linkVariants} />
-              <MobileNavLink name="Services" path="/services" i={1} variants={linkVariants} />
-              <MobileNavLink name="Work" path="/work" i={2} variants={linkVariants} />
-              <MobileNavLink name="Gallery" path="/gallery" i={3} variants={linkVariants} />
-              <MobileNavLink name="About" path="/about" i={4} variants={linkVariants} />
-              <MobileNavLink name="Shop" path="/membership" i={5} variants={linkVariants} />
-              <MobileNavLink name="Contact" path="/contact" i={6} variants={linkVariants} />
+          <motion.div 
+            initial="closed" 
+            animate="open" 
+            exit="closed" 
+            variants={menuVariants} 
+            className="fixed inset-0 z-40 bg-black lg:hidden overflow-y-auto"
+          >
+            <div className="flex flex-col pt-28 pb-12 px-6 min-h-screen">
+              {/* Home */}
+              <motion.div custom={0} variants={linkVariants} className="border-b border-white/10 py-4">
+                <Link to="/" className="text-2xl font-bold text-white">Home</Link>
+              </motion.div>
+
+              {/* Services with Dropdown */}
+              <motion.div custom={1} variants={linkVariants} className="border-b border-white/10">
+                <button 
+                  onClick={() => toggleMobileDropdown('services')}
+                  className="w-full flex items-center justify-between py-4"
+                >
+                  <span className="text-2xl font-bold text-white">Services</span>
+                  <motion.div animate={{ rotate: mobileDropdown === 'services' ? 90 : 0 }}>
+                    <ChevronRight className="w-6 h-6 text-white/60" />
+                  </motion.div>
+                </button>
+                
+                <AnimatePresence>
+                  {mobileDropdown === 'services' && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pb-4 pl-4 space-y-1">
+                        <Link to="/services" className="block py-2 text-white/60 hover:text-white transition-colors">
+                          All Services →
+                        </Link>
+                        {serviceSubcategories.map((item, i) => (
+                          <Link key={i} to={item.path} className="block py-2 text-white/50 hover:text-white transition-colors text-sm">
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+
+              {/* Work */}
+              <motion.div custom={2} variants={linkVariants} className="border-b border-white/10 py-4">
+                <Link to="/work" className="text-2xl font-bold text-white">Work</Link>
+              </motion.div>
+
+              {/* Gallery */}
+              <motion.div custom={3} variants={linkVariants} className="border-b border-white/10 py-4">
+                <Link to="/gallery" className="text-2xl font-bold text-white">Gallery</Link>
+              </motion.div>
+
+              {/* About */}
+              <motion.div custom={4} variants={linkVariants} className="border-b border-white/10 py-4">
+                <Link to="/about" className="text-2xl font-bold text-white">About</Link>
+              </motion.div>
+
+              {/* Shop with Dropdown */}
+              <motion.div custom={5} variants={linkVariants} className="border-b border-white/10">
+                <button 
+                  onClick={() => toggleMobileDropdown('shop')}
+                  className="w-full flex items-center justify-between py-4"
+                >
+                  <span className="text-2xl font-bold text-white">Shop</span>
+                  <motion.div animate={{ rotate: mobileDropdown === 'shop' ? 90 : 0 }}>
+                    <ChevronRight className="w-6 h-6 text-white/60" />
+                  </motion.div>
+                </button>
+                
+                <AnimatePresence>
+                  {mobileDropdown === 'shop' && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pb-4 pl-4 space-y-1">
+                        <Link to="/membership" className="block py-2 text-white/60 hover:text-white transition-colors">
+                          Membership Overview →
+                        </Link>
+                        <div className="pt-2 pb-1">
+                          <span className="text-[10px] text-white/30 font-medium tracking-[0.2em] uppercase">Categories</span>
+                        </div>
+                        {shopSubcategories.map((item, i) => (
+                          <Link key={i} to={item.path} className="block py-2 text-white/50 hover:text-white transition-colors text-sm">
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+
+              {/* Contact */}
+              <motion.div custom={6} variants={linkVariants} className="border-b border-white/10 py-4">
+                <Link to="/contact" className="text-2xl font-bold text-white">Contact</Link>
+              </motion.div>
+
+              {/* CTA Button */}
               <motion.div custom={7} variants={linkVariants} className="mt-8">
-                <Link to="/contact" className="flex items-center gap-2 px-8 py-4 bg-white text-black rounded-full text-lg font-semibold">
+                <Link 
+                  to="/contact" 
+                  className="flex items-center justify-center gap-2 w-full px-8 py-4 bg-white text-black rounded-full text-lg font-semibold"
+                >
                   Start Project <ArrowUpRight className="w-5 h-5" />
                 </Link>
+              </motion.div>
+
+              {/* Social Links */}
+              <motion.div custom={8} variants={linkVariants} className="mt-auto pt-8">
+                <div className="flex items-center justify-center gap-4 text-white/40 text-sm">
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a>
+                  <span>•</span>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
+                  <span>•</span>
+                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Twitter</a>
+                </div>
               </motion.div>
             </div>
           </motion.div>
@@ -163,12 +341,6 @@ const DropdownCategory = ({ title, services }) => (
       ))}
     </div>
   </div>
-);
-
-const MobileNavLink = ({ name, path, i, variants }) => (
-  <motion.div custom={i} variants={variants}>
-    <Link to={path} className="text-3xl sm:text-4xl font-bold text-white hover:text-gray-300 transition-colors">{name}</Link>
-  </motion.div>
 );
 
 export default Navbar;
