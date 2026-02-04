@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
 import { 
-  ArrowLeft, Check, Download, Star, Clock, Users, Zap, Shield, 
+  ArrowLeft, ArrowRight, Check, Download, Star, Clock, Users, Zap, Shield, 
   Play, Bot, Layout, Workflow, GraduationCap, ShoppingCart,
   ChevronDown, ChevronUp, Heart, Share2, Sparkles
 } from 'lucide-react';
