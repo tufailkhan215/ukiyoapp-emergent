@@ -621,6 +621,16 @@ const ShopCategoryPage = () => {
     }
   };
   
+  const getInfoSection = () => {
+    switch(categorySlug) {
+      case 'automation-templates': return <AutomationTemplatesInfo />;
+      case 'courses': return <CoursesInfo />;
+      case 'ai-agents': return <AIAgentsInfo />;
+      case 'shopify-sections': return <ShopifySectionsInfo />;
+      default: return null;
+    }
+  };
+  
   const getProductCard = (item, index) => {
     switch(categorySlug) {
       case 'automation-templates': return <ProductCardTemplate key={item.id} item={item} index={index} />;
