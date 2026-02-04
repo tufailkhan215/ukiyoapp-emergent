@@ -2,6 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight } from 'lucide-react';
 
+const FeatureItem = ({ feature }) => (
+  <li className="flex items-start gap-3 text-white/70">
+    <Check className="w-5 h-5 text-white/40 flex-shrink-0 mt-0.5" />
+    <span className="text-sm">{feature}</span>
+  </li>
+);
+
 const PricingCard = ({ plan }) => (
   <div 
     className={`relative p-8 rounded-2xl border transition-all duration-500 ${
@@ -37,10 +44,7 @@ const PricingCard = ({ plan }) => (
     
     <ul className="space-y-3 mb-8">
       {plan.features.map((feature, i) => (
-        <li key={i} className="flex items-start gap-3 text-white/70">
-          <Check className="w-5 h-5 text-white/40 flex-shrink-0 mt-0.5" />
-          <span className="text-sm">{feature}</span>
-        </li>
+        <FeatureItem key={i} feature={feature} />
       ))}
     </ul>
     
