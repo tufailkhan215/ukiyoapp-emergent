@@ -441,7 +441,7 @@ const AboutPage = () => {
               className="text-center mb-16"
             >
               <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(What We Accomplish)</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white">For Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Clients</span></h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-white">For Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Clients</span></h2>
             </motion.div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {accomplishments.map((item, index) => (
@@ -456,8 +456,8 @@ const AboutPage = () => {
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="max-w-[1200px] mx-auto px-6 lg:px-12 relative z-10">
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16">
-              <span className="text-[10px] font-medium text-purple-400 tracking-[0.3em] uppercase block mb-4">(Culture Code)</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white">What We <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Stand For</span></h2>
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Culture Code)</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-white">What We <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Stand For</span></h2>
             </motion.div>
             {cultureCode.map((item, index) => (
               <CultureItem key={item.title} number={index + 1} {...item} />
@@ -471,7 +471,7 @@ const AboutPage = () => {
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(The Team)</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Meet the <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Visionaries</span></h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Meet the <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Visionaries</span></h2>
             </motion.div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
               {teamMembers.map((member, index) => (
