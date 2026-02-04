@@ -374,21 +374,13 @@ const ServiceDetailPage = () => {
         )}
 
         {/* CTA */}
-        <section className="relative py-28 lg:py-40 bg-black overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03),transparent_70%)]" />
-          <div className="relative z-10 max-w-[1000px] mx-auto px-6 lg:px-12 text-center">
-            <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">{service.cta?.headline || 'Ready to Get Started?'}</motion.h2>
-            <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-lg text-white/40 mb-10 max-w-xl mx-auto">{service.cta?.subheadline || `Let's discuss how ${service.title} can transform your business.`}</motion.p>
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              <a href={ctaLink} target="_blank" rel="noopener noreferrer">
-                <button className="group px-10 py-5 bg-white text-black rounded-full font-semibold text-lg hover:bg-gray-200 transition-colors">
-                  <span className="flex items-center gap-3">{service.cta?.buttonText || 'Book Free Consultation'} <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
-                </button>
-              </a>
-            </motion.div>
-          </div>
-        </section>
+        <DynamicCTA 
+          variant="services" 
+          title={service.cta?.headline || 'Ready to get started?'}
+          subtitle={service.cta?.subheadline || `Let's discuss how ${service.title} can transform your business.`}
+          buttonText={service.cta?.buttonText || 'Book Free Consultation'}
+          buttonLink={ctaLink}
+        />
       </main>
     </PageTransition>
   );
