@@ -297,23 +297,18 @@ const WorkPage = () => {
           </div>
         </section>
 
+        {/* INFOGRAPHICS */}
+        <WorkInfographics />
+
+        {/* TRUSTED BY */}
+        <TrustedBySection />
+
         {/* CTA */}
-        <section className="relative py-32 lg:py-48 overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03),transparent_70%)]" />
-          
-          <div className="relative max-w-[1000px] mx-auto px-6 lg:px-12 text-center z-10">
-            <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Let's Create Something Extraordinary</h2>
-              <p className="text-lg text-white/50 mb-10 max-w-xl mx-auto">Ready to transform your brand? Let's discuss how we can help you achieve results that matter.</p>
-              <a href="https://tidycal.com/salesautomateiq" target="_blank" rel="noopener noreferrer">
-                <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="group px-10 py-5 bg-white text-black rounded-full font-semibold text-lg">
-                  <span className="flex items-center gap-3">Start Your Project <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
-                </motion.button>
-              </a>
-            </motion.div>
-          </div>
-        </section>
+        <DynamicCTA 
+          variant="work" 
+          title="Let's build something extraordinary"
+          subtitle="Ready to join our roster of successful brands?"
+        />
       </main>
     </PageTransition>
   );
