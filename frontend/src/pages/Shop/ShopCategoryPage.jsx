@@ -502,7 +502,10 @@ const HeroAgents = ({ category }) => (
   </section>
 );
 
-const HeroSections = ({ category }) => (
+const HeroSections = ({ category }) => {
+  const sectionsCount = getAllShopifySections().length;
+  
+  return (
   <section className="relative min-h-[70vh] flex items-center overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-br from-amber-900/10 via-black to-orange-900/5" />
     
@@ -523,7 +526,7 @@ const HeroSections = ({ category }) => (
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
           <Layout className="w-6 h-6 text-white" />
         </div>
-        <span className="text-amber-400 font-medium">{shopifySections?.length || 86}+ Sections</span>
+        <span className="text-amber-400 font-medium">{sectionsCount}+ Sections</span>
       </motion.div>
       
       <motion.h1 
