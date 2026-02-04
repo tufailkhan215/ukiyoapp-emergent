@@ -164,10 +164,10 @@ export const CoursesInfo = () => (
         viewport={{ once: true }}
         className="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 rounded-2xl bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 mb-16"
       >
-        <StatBlock value="50+" label="Video Lessons" />
-        <StatBlock value="15hrs" label="Total Content" />
-        <StatBlock value="5K+" label="Students Enrolled" />
-        <StatBlock value="4.9" label="Avg Rating" />
+        <StatBlock value="50" suffix="+" label="Video Lessons" />
+        <StatBlock value="15" suffix="hrs" label="Total Content" />
+        <StatBlock value="5" suffix="K+" label="Students Enrolled" />
+        <StatBlock value="4.9" suffix="" label="Avg Rating" decimals={1} />
       </motion.div>
 
       {/* Learning Paths */}
