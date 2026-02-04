@@ -290,7 +290,7 @@ const GalleryPage = () => {
               <FadeInStagger className="max-w-2xl mx-auto">
                 <p className="text-lg md:text-xl text-white/50">
                   A curated collection of brand partnerships, collaborations, and activations 
-                  we've had the privilege to work on. Each project tells a unique story.
+                  we&apos;ve had the privilege to work on. Each project tells a unique story.
                 </p>
               </FadeInStagger>
             </div>
@@ -361,8 +361,8 @@ const GalleryPage = () => {
             
             <FadeInStagger className="mb-8">
               <p className="text-white/50 text-lg">
-                We're always looking for exciting brands and projects to collaborate with. 
-                Let's create something remarkable together.
+                We&apos;re always looking for exciting brands and projects to collaborate with. 
+                Let&apos;s create something remarkable together.
               </p>
             </FadeInStagger>
             
