@@ -2,14 +2,15 @@
 // Small, isolated components to display educational infographics
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Clock, Users, TrendingDown, TrendingUp, Zap, MessageSquare, 
   MessageCircle, ShoppingCart, UserX, Target, DollarSign, Search, 
   Handshake, BarChart, FileText, Gauge, Smartphone, Laptop, 
   Bug, CheckCircle, Palette, RefreshCw, Book, Calendar, Eye, 
-  Mail, Brain, ArrowRight, ExternalLink
+  Mail, Brain, ArrowRight, ExternalLink, X, Check, Code, Database, Cloud, Cpu, Bot
 } from 'lucide-react';
+import InteractiveTechStack from './InteractiveTechStack';
 
 // Icon mapping helper
 const iconMap = {
