@@ -17,11 +17,14 @@ import CaseStudyDetailPage from './pages/Work/CaseStudyDetailPage';
 import AboutPage from './pages/About/AboutPage';
 import BlogPage from './pages/Blog/BlogPage';
 import BlogCategoryPage from './pages/Blog/BlogCategoryPage';
+import BlogArticlePage from './pages/Blog/BlogArticlePage';
 import ContactPage from './pages/Contact/ContactPage';
 import GalleryPage from './pages/Gallery/GalleryPage';
 import MembershipPage from './pages/Membership/MembershipPage';
 import MembershipSuccessPage from './pages/Membership/MembershipSuccessPage';
 import ShopCategoryPage from './pages/Shop/ShopCategoryPage';
+import PrivacyPage from './pages/Legal/PrivacyPage';
+import TermsPage from './pages/Legal/TermsPage';
 
 function App() {
   return (
