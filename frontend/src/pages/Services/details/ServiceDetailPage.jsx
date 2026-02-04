@@ -8,6 +8,14 @@ import { getServiceInfographics } from '../../../data/serviceInfographicsData';
 import UseCasesSection4D from './UseCasesSection4D';
 import { ServiceHeroCanvas, FloatingElements } from './ServiceHeroCanvas';
 import DynamicCTA from '../../../components/common/DynamicCTA';
+import { 
+  BeforeAfterSection, 
+  PainSolutionSection, 
+  ROIMetricsSection, 
+  MilestonesSection, 
+  ToolsSection,
+  TestimonialWithResultSection 
+} from './ServiceInfographicSections';
 
 // Simple components
 const StatCard = ({ stat, num }) => (
