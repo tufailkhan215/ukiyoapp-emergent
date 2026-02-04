@@ -261,9 +261,9 @@ const ContactInfo = () => (
     className="space-y-8"
   >
     {/* Quick Response */}
-    <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-purple-500/20">
+    <div className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-gray-500/5 border border-white/10">
       <div className="flex items-center gap-3 mb-4">
-        <Zap className="w-6 h-6 text-purple-400" />
+        <Zap className="w-6 h-6 text-white/60" />
         <span className="text-white font-semibold">Quick Response Guaranteed</span>
       </div>
       <p className="text-white/50 text-sm">We respond to all inquiries within 24 hours. Most requests are answered same-day.</p>
@@ -272,18 +272,18 @@ const ContactInfo = () => (
     {/* Contact Details */}
     <div className="space-y-4">
       <a href="mailto:sales.automateiq@gmail.com" className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-colors group">
-        <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
-          <Mail className="w-5 h-5 text-purple-400" />
+        <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
+          <Mail className="w-5 h-5 text-white/60" />
         </div>
         <div>
           <div className="text-white/40 text-xs uppercase tracking-wider">Email</div>
-          <div className="text-white group-hover:text-purple-400 transition-colors">sales.automateiq@gmail.com</div>
+          <div className="text-white group-hover:text-gray-300 transition-colors">sales.automateiq@gmail.com</div>
         </div>
       </a>
       
       <div className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/10">
-        <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
-          <MapPin className="w-5 h-5 text-purple-400" />
+        <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
+          <MapPin className="w-5 h-5 text-white/60" />
         </div>
         <div>
           <div className="text-white/40 text-xs uppercase tracking-wider">Location</div>
@@ -292,8 +292,8 @@ const ContactInfo = () => (
       </div>
       
       <div className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/10">
-        <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
-          <Clock className="w-5 h-5 text-purple-400" />
+        <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
+          <Clock className="w-5 h-5 text-white/60" />
         </div>
         <div>
           <div className="text-white/40 text-xs uppercase tracking-wider">Hours</div>
@@ -306,7 +306,7 @@ const ContactInfo = () => (
     <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10">
       <div className="flex items-center gap-2 mb-4">
         {[...Array(5)].map((_, i) => (
-          <svg key={i} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
+          <svg key={i} className="w-5 h-5 text-white fill-current" viewBox="0 0 20 20">
             <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
           </svg>
         ))}
