@@ -1,13 +1,101 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef, useEffect } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
 import { 
   ArrowLeft, Check, Download, Star, Clock, Users, Zap, Shield, 
   Play, Bot, Layout, Workflow, GraduationCap, ShoppingCart,
-  ChevronDown, ChevronUp, ArrowRight, Heart, Share2
+  ChevronDown, ChevronUp, ArrowRight, Heart, Share2, Sparkles
 } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
 import { automationTemplates, courses, aiAgents, getAllShopifySections } from '../../data/membershipData';
+import { AnimatedCounter } from '../../components/common/CinematicEffects';
+
+// Dynamic Background
+const ProductBackground = ({ category }) => {
+  const canvasRef = useRef(null);
+  
+  const colorSchemes = {
+    'automation-templates': ['rgba(59,130,246,0.1)', 'rgba(6,182,212,0.08)'],
+    'courses': ['rgba(139,92,246,0.1)', 'rgba(236,72,153,0.08)'],
+    'ai-agents': ['rgba(16,185,129,0.1)', 'rgba(20,184,166,0.08)'],
+    'shopify-sections': ['rgba(245,158,11,0.1)', 'rgba(249,115,22,0.08)']
+  };
+  
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let animationId;
+    let time = 0;
+    
+    const colors = colorSchemes[category] || colorSchemes['automation-templates'];
+    
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    
+    const animate = () => {
+      time += 0.002;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      const x1 = canvas.width * (0.3 + Math.sin(time) * 0.1);
+      const y1 = canvas.height * (0.4 + Math.cos(time * 0.8) * 0.1);
+      const g1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, canvas.width * 0.5);
+      g1.addColorStop(0, colors[0]);
+      g1.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g1;
+      ctx.beginPath();
+      ctx.arc(x1, y1, canvas.width * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      
+      const x2 = canvas.width * (0.7 + Math.cos(time * 0.7) * 0.1);
+      const y2 = canvas.height * (0.6 + Math.sin(time * 0.9) * 0.1);
+      const g2 = ctx.createRadialGradient(x2, y2, 0, x2, y2, canvas.width * 0.4);
+      g2.addColorStop(0, colors[1]);
+      g2.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g2;
+      ctx.beginPath();
+      ctx.arc(x2, y2, canvas.width * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      
+      animationId = requestAnimationFrame(animate);
+    };
+    animate();
+    
+    return () => {
+      cancelAnimationFrame(animationId);
+      window.removeEventListener('resize', resize);
+    };
+  }, [category]);
+  
+  return <canvas ref={canvasRef} className="fixed inset-0 w-full h-full pointer-events-none z-0" />;
+};
+
+// Stat Card with Animation
+const StatCardAnimated = ({ value, label, icon: Icon, delay = 0 }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+  
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay }}
+      className="text-center p-4 rounded-xl bg-white/[0.02] border border-white/10"
+    >
+      <Icon className="w-6 h-6 text-white/40 mx-auto mb-2" />
+      <div className="text-2xl font-bold text-white">
+        <AnimatedCounter end={parseFloat(value) || 0} suffix={value.replace(/[0-9.]/g, '')} duration={2} />
+      </div>
+      <div className="text-white/40 text-xs">{label}</div>
+    </motion.div>
+  );
+};
 
 // Helper to get product by slug
 const getProductBySlug = (slug) => {
@@ -41,13 +129,16 @@ const FaqItem = ({ question, answer, isOpen, onClick }) => (
 
 // Feature Card
 const FeatureCard = ({ icon: Icon, title, description }) => (
-  <div className="p-5 rounded-xl bg-white/[0.02] border border-white/10">
+  <motion.div 
+    whileHover={{ y: -5, scale: 1.02 }}
+    className="p-5 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all"
+  >
     <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center mb-3">
       <Icon className="w-5 h-5 text-white/60" />
     </div>
     <h4 className="text-white font-medium mb-1">{title}</h4>
     <p className="text-white/40 text-sm">{description}</p>
-  </div>
+  </motion.div>
 );
 
 const ProductDetailPage = () => {
