@@ -13,10 +13,15 @@ import HomePage from './pages/Home/HomePage';
 import ServicesPage from './pages/Services/ServicesPage';
 import ServiceDetailPage from './pages/Services/details/ServiceDetailPage';
 import WorkPage from './pages/Work/WorkPage';
+import CaseStudyDetailPage from './pages/Work/CaseStudyDetailPage';
 import AboutPage from './pages/About/AboutPage';
 import BlogPage from './pages/Blog/BlogPage';
 import BlogCategoryPage from './pages/Blog/BlogCategoryPage';
 import ContactPage from './pages/Contact/ContactPage';
+import GalleryPage from './pages/Gallery/GalleryPage';
+import MembershipPage from './pages/Membership/MembershipPage';
+import MembershipSuccessPage from './pages/Membership/MembershipSuccessPage';
+import ShopCategoryPage from './pages/Shop/ShopCategoryPage';
 
 function App() {
   return (
@@ -28,15 +33,18 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/services" element={<ServicesPage />} />
-              {/* Service Detail Pages */}
               <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
               <Route path="/work" element={<WorkPage />} />
-              <Route path="/work/:id" element={<WorkPage />} />
+              <Route path="/work/:caseStudyId" element={<CaseStudyDetailPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/category/:categoryId" element={<BlogCategoryPage />} />
               <Route path="/blog/:id" element={<BlogPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/membership" element={<MembershipPage />} />
+              <Route path="/membership/success" element={<MembershipSuccessPage />} />
+              <Route path="/shop/:categorySlug" element={<ShopCategoryPage />} />
             </Routes>
           </AnimatePresence>
           <Footer />
