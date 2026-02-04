@@ -192,24 +192,6 @@ const ServiceDetailPage = () => {
         {/* INFOGRAPHIC SECTIONS - Pain Points & Solutions */}
         {infographics && (
           <PainSolutionSection 
-            painPoints={infographics.painPoints} 
-            solutions={infographics.solutions} 
-          />
-        )}
-
-        {/* INFOGRAPHIC SECTIONS - Before/After */}
-        {infographics && infographics.beforeAfter && (
-          <BeforeAfterSection beforeAfter={infographics.beforeAfter} />
-        )}
-
-        {/* INFOGRAPHIC SECTIONS - ROI Metrics */}
-        {infographics && (
-          <ROIMetricsSection 
-            roiMetrics={infographics.roiMetrics} 
-            industryStats={infographics.industryStats} 
-          />
-        )}
-
         {/* IMPACT STATEMENT */}
         {service.impactStatement && (
           <section className="relative py-20 lg:py-28 bg-black">
