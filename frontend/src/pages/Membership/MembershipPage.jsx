@@ -370,7 +370,7 @@ const MembershipPage = () => {
               </RevealText>
               <RevealText delay={0.1}>
                 <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                  What's{' '}
+                  What&apos;s{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">
                     Included
                   </span>

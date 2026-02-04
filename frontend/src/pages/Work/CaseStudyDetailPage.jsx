@@ -188,7 +188,7 @@ const CaseStudyDetailPage = () => {
         <main className="bg-black min-h-screen relative flex items-center justify-center">
           <div className="text-center px-6">
             <h1 className="text-4xl font-bold text-white mb-4">Case Study Not Found</h1>
-            <p className="text-white/50 mb-8">The case study you're looking for doesn't exist.</p>
+            <p className="text-white/50 mb-8">The case study you&apos;re looking for doesn&apos;t exist.</p>
             <Link 
               to="/work"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition-colors"
@@ -427,7 +427,7 @@ const CaseStudyDetailPage = () => {
               
               <FadeInStagger index={1}>
                 <blockquote className="text-2xl md:text-3xl lg:text-4xl text-white font-light leading-relaxed mb-8">
-                  "{caseStudy.testimonial.quote}"
+                  &ldquo;{caseStudy.testimonial.quote}&rdquo;
                 </blockquote>
               </FadeInStagger>
               
@@ -509,7 +509,7 @@ const CaseStudyDetailPage = () => {
             
             <FadeInStagger className="mb-8">
               <p className="text-white/50 text-lg">
-                Let's discuss how we can help transform your brand and drive results like these.
+                Let&apos;s discuss how we can help transform your brand and drive results like these.
               </p>
             </FadeInStagger>
             
