@@ -320,6 +320,21 @@ const ServiceDetailPage = () => {
           </div>
         </section>
 
+        {/* INFOGRAPHIC - Milestones Timeline */}
+        {infographics && infographics.milestones && (
+          <MilestonesSection milestones={infographics.milestones} />
+        )}
+
+        {/* INFOGRAPHIC - Tools */}
+        {infographics && infographics.tools && (
+          <ToolsSection tools={infographics.tools} />
+        )}
+
+        {/* INFOGRAPHIC - Testimonial with Result */}
+        {infographics && infographics.testimonial && (
+          <TestimonialWithResultSection testimonial={infographics.testimonial} />
+        )}
+
         {/* 3-TIER PRICING */}
         {service.pricing?.tiers && (
           <section className="relative py-20 lg:py-28 bg-black" id="pricing">
