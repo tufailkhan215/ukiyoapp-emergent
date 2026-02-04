@@ -65,12 +65,14 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 ├── components/
 │   ├── common/
 │   │   ├── DynamicCTA.jsx
-│   │   └── ServiceInfographics.jsx
+│   │   ├── ServiceInfographics.jsx
+│   │   ├── CinematicEffects.jsx      # NEW: AnimatedCounter, FloatingOrbs
+│   │   └── InteractiveTechStack.jsx  # NEW: Clickable tech badges with modal
 │   ├── layout/
 │   │   ├── Navbar.jsx            # Mobile dropdowns
 │   │   └── Footer.jsx            # z-50, conditional CTA
 │   ├── shop/
-│   │   └── CategoryInfoSections.jsx  # NEW: Infographics for all categories
+│   │   └── CategoryInfoSections.jsx  # Infographics for all categories
 │   └── ui/
 ├── data/
 │   ├── mock.js
@@ -80,26 +82,26 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 │   └── membershipData.js         # getAllShopifySections(), product slugs
 ├── pages/
 │   ├── Home/
-│   ├── About/
+│   ├── About/AboutPage.jsx       # ENHANCED: Aurora bg, stats, process, team
 │   ├── Blog/
 │   │   ├── BlogPage.jsx
 │   │   ├── BlogCategoryPage.jsx
 │   │   └── BlogArticlePage.jsx
-│   ├── Contact/
-│   ├── Gallery/
+│   ├── Contact/ContactPage.jsx   # ENHANCED: Particle bg, form, services
+│   ├── Gallery/GalleryPage.jsx   # ENHANCED: Orb bg, value props, lightbox
 │   ├── Legal/
 │   │   ├── PrivacyPage.jsx
 │   │   └── TermsPage.jsx
 │   ├── Membership/
-│   │   ├── MembershipPage.jsx    # UPDATED: Deep Dive section
+│   │   ├── MembershipPage.jsx    # Deep Dive section
 │   │   └── MembershipSuccessPage.jsx
 │   ├── Services/
 │   │   ├── ServicesPage.jsx
 │   │   └── details/
-│   │       └── ServiceDetailPage.jsx
+│   │       └── ServiceDetailPage.jsx  # Interactive Tech Stack
 │   ├── Shop/
-│   │   ├── ShopCategoryPage.jsx  # UPDATED: Info sections per category
-│   │   └── ProductDetailPage.jsx # Individual product pages
+│   │   ├── ShopCategoryPage.jsx  # Info sections per category
+│   │   └── ProductDetailPage.jsx # Floating orb backgrounds
 │   └── Work/
 │       ├── WorkPage.jsx
 │       └── CaseStudyDetailPage.jsx
