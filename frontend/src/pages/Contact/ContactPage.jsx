@@ -200,7 +200,7 @@ const ContactForm = () => {
             type="text"
             value={formData.company}
             onChange={(e) => setFormData({...formData, company: e.target.value})}
-            className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-purple-500/50 focus:outline-none transition-colors"
+            className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-white/30 focus:outline-none transition-colors"
             placeholder="Your Company"
           />
         </div>
