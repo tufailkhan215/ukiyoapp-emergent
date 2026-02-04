@@ -829,6 +829,306 @@ export const serviceInfographicsData = {
 
   // Add more services...
   // (Continuing with SEO Blog, Klaviyo, Paid Ads, Virtual Assistance)
+
+  // ============================================
+  // SEO BLOG SERVICES
+  // ============================================
+  'seo-blog': {
+    painPoints: {
+      title: 'SEO Blog Challenges',
+      items: [
+        'No organic traffic from search engines',
+        'Blog posts not ranking on Google',
+        'Inconsistent publishing schedule',
+        'No keyword strategy or research',
+        'Content not converting readers',
+        'High cost of quality content creation'
+      ]
+    },
+    solutions: {
+      title: 'SEO-Driven Blog Strategy',
+      items: [
+        'Keyword-targeted content that ranks',
+        'Page 1 Google positions for target terms',
+        'Consistent weekly publishing',
+        'Data-driven keyword strategy',
+        'Conversion-optimized CTAs',
+        'Scalable content production'
+      ]
+    },
+    beforeAfter: {
+      before: [
+        '500 monthly organic visitors',
+        'Page 5+ Google rankings',
+        '1 post per month',
+        'Random topic selection',
+        '0.5% blog conversion rate'
+      ],
+      after: [
+        '50K+ monthly organic visitors',
+        'Page 1 rankings for 20+ keywords',
+        '8 posts per month',
+        'Keyword-driven strategy',
+        '3% blog conversion rate'
+      ]
+    },
+    roiMetrics: [
+      { value: 100, suffix: 'x', label: 'Traffic Growth' },
+      { value: 20, suffix: '+', label: 'Page 1 Rankings' },
+      { value: 8, suffix: '/mo', label: 'Posts Published' },
+      { value: 6, suffix: 'x', label: 'Conversion Rate' }
+    ],
+    industryStats: [
+      { value: 53, suffix: '%', label: 'traffic from organic search' },
+      { value: 70, suffix: '%', label: 'marketers invest in SEO' },
+      { value: 14, suffix: 'x', label: 'ROI of SEO vs paid ads' },
+      { value: 0.78, suffix: '%', label: 'avg. Page 2 CTR' }
+    ],
+    milestones: [
+      { week: 'W1', title: 'Keyword Research', description: 'Identify high-value target keywords', deliverables: ['Keyword map', 'Content gaps', 'Priority list'] },
+      { week: 'W2-4', title: 'Content Creation', description: 'Write optimized blog posts', deliverables: ['Blog posts', 'Internal linking', 'Images'] },
+      { week: 'Ongoing', title: 'Publication & Promotion', description: 'Publish and build backlinks', deliverables: ['Publishing', 'Outreach', 'Link building'] },
+      { week: 'Monthly', title: 'Reporting', description: 'Track rankings and traffic', deliverables: ['Rank tracking', 'Traffic reports', 'Optimization'] }
+    ],
+    tools: [
+      { icon: '🔍', name: 'Ahrefs/SEMrush', description: 'Keyword research' },
+      { icon: '✍️', name: 'AI Writers', description: 'Content assistance' },
+      { icon: '📈', name: 'Search Console', description: 'Performance tracking' },
+      { icon: '🔗', name: 'Link Building', description: 'Authority building' }
+    ],
+    testimonial: {
+      quote: 'We went from 500 to 75,000 monthly organic visitors in 12 months. Our blog now generates 40% of our leads.',
+      author: 'Mark Stevens',
+      role: 'Head of Marketing',
+      company: 'CloudTech Solutions',
+      result: { value: '150x', label: 'Traffic growth' }
+    }
+  },
+
+  // ============================================
+  // KLAVIYO FLOWS
+  // ============================================
+  'klaviyo-flows': {
+    painPoints: {
+      title: 'Email Marketing Problems',
+      items: [
+        'Basic email blasts with low engagement',
+        'No automated sequences or flows',
+        'Missing abandoned cart recovery',
+        'Generic messaging to all subscribers',
+        'No post-purchase nurturing',
+        'Unable to track email revenue'
+      ]
+    },
+    solutions: {
+      title: 'Automated Email Revenue Engine',
+      items: [
+        'Personalized automated flows',
+        'Multi-step conversion sequences',
+        'Smart abandoned cart recovery',
+        'Segmented, targeted messaging',
+        'Post-purchase loyalty flows',
+        'Full revenue attribution'
+      ]
+    },
+    beforeAfter: {
+      before: [
+        '15% open rate',
+        '1% click rate',
+        '5% email revenue share',
+        'No automated flows',
+        '$0 recovered carts'
+      ],
+      after: [
+        '45% open rate',
+        '8% click rate',
+        '30% email revenue share',
+        '7+ automated flows',
+        '$20K+/mo recovered carts'
+      ]
+    },
+    roiMetrics: [
+      { value: 30, suffix: '%', label: 'Revenue from Email' },
+      { value: 45, suffix: '%', label: 'Open Rate' },
+      { value: 20, suffix: 'K', prefix: '$', label: 'Monthly Cart Recovery' },
+      { value: 42, suffix: 'x', label: 'Email ROI' }
+    ],
+    industryStats: [
+      { value: 42, suffix: 'x', label: 'avg email ROI' },
+      { value: 70, suffix: '%', label: 'carts abandoned' },
+      { value: 320, suffix: '%', label: 'more revenue from segments' },
+      { value: 6, suffix: 'x', label: 'higher transaction rate' }
+    ],
+    milestones: [
+      { week: 'W1', title: 'Audit & Strategy', description: 'Review current email performance', deliverables: ['Email audit', 'Segment strategy', 'Flow roadmap'] },
+      { week: 'W2', title: 'Flow Setup', description: 'Build core automated flows', deliverables: ['Welcome series', 'Abandoned cart', 'Post-purchase'] },
+      { week: 'W3', title: 'Advanced Flows', description: 'Add secondary flows', deliverables: ['Browse abandon', 'Winback', 'VIP flows'] },
+      { week: 'W4+', title: 'Optimization', description: 'Test and optimize', deliverables: ['A/B testing', 'Segmentation', 'Reporting'] }
+    ],
+    tools: [
+      { icon: '📧', name: 'Klaviyo', description: 'Email platform' },
+      { icon: '🔄', name: 'Flow Builder', description: 'Automation design' },
+      { icon: '📊', name: 'Analytics', description: 'Revenue tracking' },
+      { icon: '🎯', name: 'Segments', description: 'Advanced targeting' }
+    ],
+    testimonial: {
+      quote: 'Email went from 5% to 32% of our total revenue after implementing Klaviyo flows. The abandoned cart flow alone recovers $25K monthly.',
+      author: 'Ashley Kim',
+      role: 'E-commerce Manager',
+      company: 'Urban Threads',
+      result: { value: '6x', label: 'Email revenue increase' }
+    }
+  },
+
+  // ============================================
+  // PAID ADS CREATIVE SYSTEM
+  // ============================================
+  'paid-ads-creative': {
+    painPoints: {
+      title: 'Paid Ads Struggles',
+      items: [
+        'High CPAs eating into margins',
+        'Ad fatigue killing performance',
+        'No creative testing system',
+        'Generic ads that blend in',
+        'Inconsistent brand presence',
+        'Slow creative production'
+      ]
+    },
+    solutions: {
+      title: 'High-Performance Ad System',
+      items: [
+        'Systematic creative testing framework',
+        'Fresh ad rotation preventing fatigue',
+        'Data-driven creative iteration',
+        'Scroll-stopping unique ads',
+        'On-brand performance creative',
+        'Rapid creative production at scale'
+      ]
+    },
+    beforeAfter: {
+      before: [
+        '$50+ CPA',
+        '0.5% CTR',
+        '1.5x ROAS',
+        'Same ads for months',
+        '1-2 new creatives/month'
+      ],
+      after: [
+        '$18 CPA',
+        '2.5% CTR',
+        '4.5x ROAS',
+        'Weekly fresh creative',
+        '20+ new creatives/month'
+      ]
+    },
+    roiMetrics: [
+      { value: 64, suffix: '%', label: 'CPA Reduction' },
+      { value: 5, suffix: 'x', label: 'CTR Improvement' },
+      { value: 3, suffix: 'x', label: 'ROAS Increase' },
+      { value: 20, suffix: '+', label: 'Creatives/Month' }
+    ],
+    industryStats: [
+      { value: 80, suffix: '%', label: 'ad spend on creative' },
+      { value: 47, suffix: '%', label: 'performance from creative' },
+      { value: 2, suffix: 'wk', label: 'avg. creative lifespan' },
+      { value: 11, suffix: 'x', label: 'more impact than targeting' }
+    ],
+    milestones: [
+      { week: 'W1', title: 'Creative Audit', description: 'Analyze current ad performance', deliverables: ['Performance review', 'Competitor analysis', 'Creative gaps'] },
+      { week: 'W2', title: 'System Setup', description: 'Build creative testing framework', deliverables: ['Testing matrix', 'Templates', 'SOP'] },
+      { week: 'W3-4', title: 'Creative Production', description: 'Produce first batch of creatives', deliverables: ['20+ creatives', 'Ad copy', 'Landing pages'] },
+      { week: 'Ongoing', title: 'Test & Scale', description: 'Continuous testing and iteration', deliverables: ['Weekly creatives', 'Testing', 'Reporting'] }
+    ],
+    tools: [
+      { icon: '🎬', name: 'Video Production', description: 'UGC and polished' },
+      { icon: '📸', name: 'Static Creative', description: 'High-converting images' },
+      { icon: '🧪', name: 'Testing Framework', description: 'Systematic iteration' },
+      { icon: '📊', name: 'Analytics', description: 'Performance tracking' }
+    ],
+    testimonial: {
+      quote: 'Our CPA dropped from $52 to $17 after implementing the creative system. We now test 30+ creatives monthly and scale winners fast.',
+      author: 'Ryan Mitchell',
+      role: 'Performance Marketing Lead',
+      company: 'DTC Brands Co.',
+      result: { value: '-67%', label: 'CPA reduction' }
+    }
+  },
+
+  // ============================================
+  // VIRTUAL ASSISTANCE
+  // ============================================
+  'virtual-assistance': {
+    painPoints: {
+      title: 'Admin Overload Problems',
+      items: [
+        'Founder spending 40% time on admin',
+        'Inbox chaos with missed emails',
+        'Calendar conflicts and double-bookings',
+        'Projects falling through cracks',
+        'No systems or documentation',
+        'High-cost full-time hire not justified'
+      ]
+    },
+    solutions: {
+      title: 'Dedicated Virtual Support',
+      items: [
+        'Free up founder time for strategy',
+        'Zero-inbox email management',
+        'Proactive calendar management',
+        'Project tracking and follow-up',
+        'SOPs and documentation',
+        'Flexible hours at fraction of cost'
+      ]
+    },
+    beforeAfter: {
+      before: [
+        '20+ hrs/week on admin',
+        '100+ unread emails',
+        '3 missed meetings/month',
+        'No project tracking',
+        '40% time on low-value tasks'
+      ],
+      after: [
+        '2 hrs/week on admin',
+        'Zero-inbox maintained',
+        '0 missed meetings',
+        'Full project visibility',
+        '90% time on high-value work'
+      ]
+    },
+    roiMetrics: [
+      { value: 20, suffix: 'hrs', label: 'Saved Weekly' },
+      { value: 90, suffix: '%', label: 'Admin Reduction' },
+      { value: 0, suffix: '', label: 'Missed Meetings' },
+      { value: 3, suffix: 'x', label: 'Productivity Increase' }
+    ],
+    industryStats: [
+      { value: 78, suffix: '%', label: 'executives overwhelmed' },
+      { value: 40, suffix: '%', label: 'time on admin tasks' },
+      { value: 2, suffix: 'hrs/day', label: 'email time average' },
+      { value: 77, suffix: '%', label: 'productivity increase with VA' }
+    ],
+    milestones: [
+      { week: 'W1', title: 'Onboarding', description: 'Learn your systems and preferences', deliverables: ['Access setup', 'Preference doc', 'Priority list'] },
+      { week: 'W2', title: 'System Takeover', description: 'Begin managing core tasks', deliverables: ['Email management', 'Calendar', 'Task tracking'] },
+      { week: 'W3-4', title: 'Process Building', description: 'Create SOPs and systems', deliverables: ['SOPs', 'Templates', 'Documentation'] },
+      { week: 'Ongoing', title: 'Continuous Support', description: 'Daily operational support', deliverables: ['Daily check-ins', 'Weekly reports', 'Proactive support'] }
+    ],
+    tools: [
+      { icon: '📧', name: 'Email Management', description: 'Zero-inbox system' },
+      { icon: '📅', name: 'Calendar', description: 'Meeting coordination' },
+      { icon: '✅', name: 'Task Management', description: 'Project tracking' },
+      { icon: '📝', name: 'Documentation', description: 'SOPs and guides' }
+    ],
+    testimonial: {
+      quote: 'I got 20 hours back every week. My VA handles everything from email to travel to research. Best investment I\'ve made for productivity.',
+      author: 'Tom Anderson',
+      role: 'Founder & CEO',
+      company: 'Venture Studios',
+      result: { value: '+20 hrs', label: 'Reclaimed weekly' }
+    }
+  }
 };
 
 // Helper function to get infographics for a service
