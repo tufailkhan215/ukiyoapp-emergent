@@ -49,7 +49,7 @@ function App() {
               <Route path="/membership" element={<MembershipPage />} />
               <Route path="/membership/success" element={<MembershipSuccessPage />} />
               <Route path="/shop/:categorySlug" element={<ShopCategoryPage />} />
-              <Route path="/products/:productSlug" element={<ProductDetailPage />} />
+              <Route path="/shop/:categorySlug/:productSlug" element={<ProductDetailPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
             </Routes>
