@@ -7,13 +7,14 @@ import {
   Layout, Palette, Code, Monitor, ShoppingBag, BarChart3,
   ArrowRight, Check, Star
 } from 'lucide-react';
+import { AnimatedCounter } from '../common/CinematicEffects';
 
 // ================== INFOGRAPHIC COMPONENTS ==================
 
-const StatBlock = ({ value, label, color = 'white' }) => (
+const StatBlock = ({ value, suffix = '', label, color = 'white' }) => (
   <div className="text-center">
     <div className={`text-3xl md:text-4xl font-black ${color === 'gradient' ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400' : 'text-white'}`}>
-      {value}
+      <AnimatedCounter end={parseFloat(value) || 0} suffix={suffix} duration={2} />
     </div>
     <div className="text-white/40 text-sm mt-1">{label}</div>
   </div>
