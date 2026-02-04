@@ -1,10 +1,10 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { Sparkles, Instagram, Mail, Users, Target, Zap, Award, TrendingUp, CheckCircle, ArrowRight, Play, Globe, Layers, Bot, Workflow, Brain } from 'lucide-react';
+import { Sparkles, Instagram, Mail, Users, Target, Zap, Award, TrendingUp, Globe, Layers, Bot, Workflow, Brain } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
 import TrustedBySection from '../Home/TrustedBySection';
 import DynamicCTA from '../../components/common/DynamicCTA';
-import { AnimatedCounter, FloatingOrbs, ScrollRevealText, InteractiveTechCard, TechStackModal } from '../../components/common/CinematicEffects';
+import { AnimatedCounter } from '../../components/common/CinematicEffects';
 
 // ================== AURORA CANVAS BACKGROUND ==================
 const AuroraCanvas = () => {
