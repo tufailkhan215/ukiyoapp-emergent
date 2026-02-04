@@ -320,10 +320,10 @@ const ContactInfo = () => (
 // ================== MAIN COMPONENT ==================
 const ContactPage = () => {
   const services = [
-    { icon: Globe, title: 'Brand Strategy', description: 'Comprehensive brand development from positioning to visual identity.', color: 'from-purple-500 to-pink-500' },
-    { icon: Zap, title: 'AI Automation', description: 'Custom workflows and AI solutions to scale your operations.', color: 'from-blue-500 to-cyan-500' },
-    { icon: FileText, title: 'Content Production', description: 'High-impact content from photography to full video production.', color: 'from-emerald-500 to-teal-500' },
-    { icon: Users, title: 'Growth Marketing', description: 'Data-driven campaigns that drive real business results.', color: 'from-amber-500 to-orange-500' }
+    { icon: Globe, title: 'Brand Strategy', description: 'Comprehensive brand development from positioning to visual identity.', color: 'from-white to-gray-400' },
+    { icon: Zap, title: 'AI Automation', description: 'Custom workflows and AI solutions to scale your operations.', color: 'from-gray-300 to-gray-500' },
+    { icon: FileText, title: 'Content Production', description: 'High-impact content from photography to full video production.', color: 'from-gray-200 to-gray-400' },
+    { icon: Users, title: 'Growth Marketing', description: 'Data-driven campaigns that drive real business results.', color: 'from-white to-gray-300' }
   ];
   
   return (
@@ -343,15 +343,15 @@ const ContactPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 mb-6"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/5 mb-6"
               >
-                <MessageSquare className="w-4 h-4 text-purple-400" />
-                <span className="text-sm text-purple-300">Let's Talk</span>
+                <MessageSquare className="w-4 h-4 text-white/60" />
+                <span className="text-sm text-white/60">Let's Talk</span>
               </motion.div>
               
               <h1 className="text-5xl sm:text-6xl md:text-7xl font-black text-white leading-[0.9] tracking-tight mb-6">
                 <span className="block">START YOUR</span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400">TRANSFORMATION</span>
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-white">TRANSFORMATION</span>
               </h1>
               
               <p className="text-lg md:text-xl text-white/50">
@@ -379,7 +379,7 @@ const ContactPage = () => {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <span className="text-[10px] font-medium text-purple-400 tracking-[0.3em] uppercase block mb-4">(How We Can Help)</span>
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(How We Can Help)</span>
               <h2 className="text-3xl md:text-4xl font-bold text-white">Our Services</h2>
             </motion.div>
             
