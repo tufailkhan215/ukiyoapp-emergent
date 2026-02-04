@@ -193,7 +193,7 @@ const ServiceDetailPage = () => {
         </section>
 
         {/* SERVICE INFOGRAPHICS - Pain Points, Solutions, Tools, Timeline */}
-        <ServiceInfographics infographics={infographics} />
+        <ServiceInfographics infographics={infographics} serviceId={serviceId} />
 
         {/* IMPACT STATEMENT */}
         {service.impactStatement && (
