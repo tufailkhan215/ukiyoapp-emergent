@@ -2232,6 +2232,532 @@ export const serviceDetails = {
       buttonText: 'Get VA Support',
       buttonLink: 'https://tidycal.com/salesautomateiq'
     }
+  },
+
+  // ============================================
+  // NEW: AI CONTENT GENERATOR
+  // ============================================
+  
+  'ai-content-generator': {
+    id: 'ai-content-generator',
+    category: 'ai-automations',
+    title: 'AI Content Generator',
+    subtitle: 'Scale Content Production 10x Without Hiring',
+    heroTagline: 'Generate brand-consistent content at scale with AI that learns your voice',
+    description: 'An AI-powered content engine that creates social posts, blog articles, email copy, and ad creative that sounds exactly like your brand—at a fraction of the cost and time.',
+    longDescription: 'Content is king, but creating quality content consistently is exhausting and expensive. Our AI Content Generator is trained on your brand voice, messaging framework, and content guidelines to produce on-brand content across all channels. From Instagram captions to long-form blog posts, generate months of content in hours.',
+    
+    impactStatement: 'Stop the content hamster wheel. Our AI creates consistent, high-quality content that maintains your brand voice across every platform—so you can focus on strategy, not production.',
+    
+    heroAnimation: 'pulse',
+    
+    stats: [
+      { value: '100+', label: 'Posts/Month', desc: 'Content pieces generated' },
+      { value: '90%', label: 'Time Saved', desc: 'On content creation' },
+      { value: '85%', label: 'Engagement Match', desc: 'Compared to human content' },
+      { value: '$50K+', label: 'Annual Savings', desc: 'In content production costs' }
+    ],
+    
+    features: [
+      { title: 'Brand Voice Training', desc: 'AI learns your unique tone, vocabulary, and messaging framework from existing content' },
+      { title: 'Multi-Format Output', desc: 'Generate social posts, blogs, emails, ads, product descriptions, and more' },
+      { title: 'Platform Optimization', desc: 'Content automatically optimized for each platform\'s best practices and character limits' },
+      { title: 'Bulk Generation', desc: 'Create weeks or months of content in a single session' },
+      { title: 'Content Calendar Integration', desc: 'Export directly to your scheduling tools with one click' },
+      { title: 'Human Review Workflow', desc: 'Built-in approval process before anything goes live' }
+    ],
+    
+    whatsIncluded: {
+      title: 'Your Complete AI Content System',
+      items: [
+        'Brand voice training and calibration',
+        'Custom content templates',
+        'Multi-platform content generation',
+        'Bulk export capabilities',
+        'Content calendar integration',
+        'Revision and editing tools',
+        'Performance analytics',
+        'Monthly strategy calls',
+        'Unlimited generations (Pro+)',
+        'Priority support'
+      ]
+    },
+    
+    process: [
+      { step: '01', title: 'Voice Capture', desc: 'Analyze your existing content and brand guidelines to train the AI' },
+      { step: '02', title: 'Template Creation', desc: 'Build custom templates for each content type you need' },
+      { step: '03', title: 'System Setup', desc: 'Configure generation settings, approval workflows, and integrations' },
+      { step: '04', title: 'Training & Calibration', desc: 'Fine-tune outputs with your feedback until quality matches expectations' },
+      { step: '05', title: 'Launch & Generate', desc: 'Start producing content at scale with human-in-the-loop quality control' },
+      { step: '06', title: 'Optimize & Scale', desc: 'Continuously improve based on performance data and evolving needs' }
+    ],
+    
+    useCases: [
+      'Social Media Content',
+      'Blog Articles',
+      'Email Campaigns',
+      'Ad Creative',
+      'Product Descriptions',
+      'Website Copy',
+      'Newsletter Content',
+      'Video Scripts'
+    ],
+    
+    pricing: {
+      tiers: [
+        {
+          name: 'Starter',
+          price: '$799',
+          period: 'per month',
+          description: 'For brands starting with AI content',
+          features: [
+            'Up to 50 content pieces/month',
+            'Social media content',
+            '1 brand voice profile',
+            'Basic templates',
+            'Email support',
+            'Monthly strategy call'
+          ],
+          highlighted: false
+        },
+        {
+          name: 'Pro',
+          price: '$1,499',
+          period: 'per month',
+          description: 'For brands scaling content production',
+          features: [
+            'Up to 200 content pieces/month',
+            'All content types (social, blog, email, ads)',
+            '3 brand voice profiles',
+            'Custom templates',
+            'Content calendar integration',
+            'Analytics dashboard',
+            'Bi-weekly strategy calls',
+            'Priority support'
+          ],
+          highlighted: true,
+          badge: 'Most Popular'
+        },
+        {
+          name: 'Enterprise',
+          price: '$2,999',
+          period: 'per month',
+          description: 'For agencies and high-volume brands',
+          features: [
+            'Unlimited content generation',
+            'All content types + custom formats',
+            'Unlimited voice profiles',
+            'White-label option',
+            'API access',
+            'Dedicated account manager',
+            'Weekly strategy sessions',
+            'Custom integrations',
+            'Team training included'
+          ],
+          highlighted: false
+        }
+      ],
+      monthlyAddon: {
+        available: false
+      }
+    },
+    
+    faqs: [
+      {
+        question: 'Will the AI content sound robotic?',
+        answer: 'No! We spend significant time training the AI on your unique brand voice. The content is indistinguishable from human-written content—many clients say it captures their voice better than previous writers.'
+      },
+      {
+        question: 'What types of content can it generate?',
+        answer: 'Social media posts, blog articles, email campaigns, ad copy, product descriptions, website copy, newsletter content, video scripts, and more. If it\'s text-based, we can train for it.'
+      },
+      {
+        question: 'How long does setup take?',
+        answer: 'Initial setup takes 1-2 weeks including voice training. You\'ll be generating content within the first week, with quality improving through the calibration period.'
+      },
+      {
+        question: 'Do I still need human review?',
+        answer: 'We recommend human review before publishing, especially initially. Our system includes approval workflows to make this efficient. Most clients review ~20% of content once the system is calibrated.'
+      },
+      {
+        question: 'Can it handle multiple brands or products?',
+        answer: 'Yes! Pro tier includes 3 voice profiles, and Enterprise offers unlimited. Perfect for agencies or multi-brand companies.'
+      },
+      {
+        question: 'What if the content isn\'t good enough?',
+        answer: 'We offer a 30-day satisfaction guarantee. If the AI can\'t match your quality standards after calibration, we\'ll refund your first month.'
+      }
+    ],
+    
+    testimonial: {
+      quote: 'We went from struggling to post 3x a week to having 2 months of content ready. The AI captured our quirky brand voice perfectly. Our engagement actually increased.',
+      author: 'Alex Thompson',
+      role: 'Marketing Director',
+      company: 'Lifestyle Brand',
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80'
+    },
+    
+    relatedServices: ['ai-revenue-concierge', 'monthly-content-calendar', 'paid-ads-creative'],
+    
+    cta: {
+      headline: 'Ready to Scale Your Content?',
+      subheadline: 'See how AI can 10x your content output while maintaining your unique brand voice.',
+      buttonText: 'Get Started',
+      buttonLink: 'https://tidycal.com/salesautomateiq'
+    }
+  },
+
+  // ============================================
+  // NEW: AI ANALYTICS DASHBOARD
+  // ============================================
+  
+  'ai-analytics-dashboard': {
+    id: 'ai-analytics-dashboard',
+    category: 'ai-automations',
+    title: 'AI Analytics Dashboard',
+    subtitle: 'Turn Data Chaos Into Clear Decisions',
+    heroTagline: 'AI-powered insights that tell you exactly what to do next',
+    description: 'A custom analytics dashboard that consolidates all your data sources, identifies trends, and provides actionable recommendations—not just charts and numbers.',
+    longDescription: 'Most businesses are drowning in data but starving for insights. Our AI Analytics Dashboard connects to all your platforms (ads, social, email, sales, website), analyzes patterns humans would miss, and delivers plain-English recommendations on what to do next. Stop guessing, start knowing.',
+    
+    impactStatement: 'Data is worthless without action. Our AI doesn\'t just show you numbers—it tells you what they mean and exactly what to do about them.',
+    
+    heroAnimation: 'grid',
+    
+    stats: [
+      { value: '50+', label: 'Data Sources', desc: 'Integrations supported' },
+      { value: '3x', label: 'Faster Decisions', desc: 'From data to action' },
+      { value: '85%', label: 'Accuracy', desc: 'On trend predictions' },
+      { value: '$200K+', label: 'Avg Savings', desc: 'From optimized spending' }
+    ],
+    
+    features: [
+      { title: 'Universal Data Connection', desc: 'Connect all your platforms—ads, social, email, sales, website—in one unified view' },
+      { title: 'AI-Powered Insights', desc: 'Machine learning identifies trends, anomalies, and opportunities humans would miss' },
+      { title: 'Plain-English Recommendations', desc: 'Not just "conversions dropped 15%"—but "here\'s why and what to do"' },
+      { title: 'Predictive Analytics', desc: 'Forecast trends before they happen so you can act proactively' },
+      { title: 'Custom Alerts', desc: 'Get notified when metrics hit thresholds or anomalies are detected' },
+      { title: 'Automated Reporting', desc: 'Beautiful reports generated and delivered automatically to stakeholders' }
+    ],
+    
+    whatsIncluded: {
+      title: 'Your AI-Powered Analytics System',
+      items: [
+        'Custom dashboard design',
+        'Unlimited data source connections',
+        'AI insight engine',
+        'Predictive trend analysis',
+        'Automated weekly reports',
+        'Custom alert configuration',
+        'Monthly strategy reviews',
+        'Slack/email notifications',
+        'Executive summary emails',
+        'Team training included'
+      ]
+    },
+    
+    process: [
+      { step: '01', title: 'Data Audit', desc: 'Map all your data sources and identify key metrics that matter' },
+      { step: '02', title: 'Dashboard Design', desc: 'Create custom visualizations tailored to your decision-making needs' },
+      { step: '03', title: 'Integration Setup', desc: 'Connect all platforms and configure data pipelines' },
+      { step: '04', title: 'AI Training', desc: 'Train the AI on your specific business context and goals' },
+      { step: '05', title: 'Alert Configuration', desc: 'Set up smart alerts for metrics that need immediate attention' },
+      { step: '06', title: 'Launch & Optimize', desc: 'Go live with ongoing refinement based on your feedback' }
+    ],
+    
+    useCases: [
+      'Marketing Performance',
+      'Sales Analytics',
+      'Customer Behavior',
+      'Revenue Forecasting',
+      'Ad Spend Optimization',
+      'Content Performance',
+      'Email Analytics',
+      'Conversion Tracking'
+    ],
+    
+    pricing: {
+      tiers: [
+        {
+          name: 'Essential',
+          price: '$1,500',
+          period: 'one-time + $299/mo',
+          description: 'For small businesses needing clarity',
+          features: [
+            'Up to 5 data sources',
+            'Standard dashboard',
+            'Basic AI insights',
+            'Weekly automated reports',
+            'Email alerts',
+            'Monthly check-in call'
+          ],
+          highlighted: false
+        },
+        {
+          name: 'Growth',
+          price: '$4,000',
+          period: 'one-time + $599/mo',
+          description: 'For scaling businesses',
+          features: [
+            'Up to 15 data sources',
+            'Custom dashboard design',
+            'Advanced AI insights',
+            'Predictive analytics',
+            'Daily automated reports',
+            'Slack integration',
+            'Custom alerts',
+            'Bi-weekly strategy calls',
+            'Team access (5 users)'
+          ],
+          highlighted: true,
+          badge: 'Most Popular'
+        },
+        {
+          name: 'Enterprise',
+          price: '$10,000',
+          period: 'one-time + $1,499/mo',
+          description: 'For data-driven organizations',
+          features: [
+            'Unlimited data sources',
+            'Fully custom solution',
+            'Enterprise AI engine',
+            'Real-time insights',
+            'Custom integrations',
+            'White-label option',
+            'Dedicated analyst',
+            'Weekly strategy sessions',
+            'Unlimited users',
+            'SLA guarantee'
+          ],
+          highlighted: false
+        }
+      ],
+      monthlyAddon: {
+        available: false
+      }
+    },
+    
+    faqs: [
+      {
+        question: 'What platforms can you connect to?',
+        answer: 'We support 50+ platforms including Google Analytics, Meta Ads, Google Ads, Shopify, HubSpot, Klaviyo, Stripe, and many more. If it has an API, we can likely connect it.'
+      },
+      {
+        question: 'How is this different from just using Google Analytics?',
+        answer: 'Google Analytics shows you what happened. Our AI tells you why it happened, what it means, and what to do about it—in plain English, not data-speak.'
+      },
+      {
+        question: 'How accurate are the AI predictions?',
+        answer: 'Our trend predictions average 85% accuracy based on historical performance. The AI continuously learns and improves from your specific data patterns.'
+      },
+      {
+        question: 'Will my team need training to use it?',
+        answer: 'We design for simplicity—if you can read an email, you can use the dashboard. But yes, we include team training to ensure everyone gets maximum value.'
+      },
+      {
+        question: 'How quickly can I see insights?',
+        answer: 'Basic dashboards can be live within 1-2 weeks. Full AI insight capabilities typically take 4-6 weeks as the system learns your patterns.'
+      },
+      {
+        question: 'Is my data secure?',
+        answer: 'Absolutely. We use enterprise-grade encryption, don\'t store raw data, and comply with GDPR/CCPA. Your data is yours—we just help you understand it.'
+      }
+    ],
+    
+    testimonial: {
+      quote: 'We used to spend 10 hours a week building reports. Now the dashboard tells us exactly what\'s working and what to fix. It paid for itself in the first month.',
+      author: 'Jennifer Lee',
+      role: 'VP of Marketing',
+      company: 'E-commerce Brand',
+      image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=80'
+    },
+    
+    relatedServices: ['ai-revenue-concierge', 'ai-content-generator', 'klaviyo-flows'],
+    
+    cta: {
+      headline: 'Ready to Make Data-Driven Decisions?',
+      subheadline: 'See how AI analytics can turn your data chaos into competitive advantage.',
+      buttonText: 'Get Your Dashboard',
+      buttonLink: 'https://tidycal.com/salesautomateiq'
+    }
+  },
+
+  // ============================================
+  // NEW: BUSINESS PLAN CREATION
+  // ============================================
+  
+  'business-plan-creation': {
+    id: 'business-plan-creation',
+    category: 'brand-strategy',
+    title: 'Business Plan Creation',
+    subtitle: 'Investor-Ready Plans That Get Funded',
+    heroTagline: 'Strategic business plans that turn vision into fundable reality',
+    description: 'Comprehensive business plan development that combines market research, financial modeling, and strategic positioning to create plans that win investors, secure loans, and guide growth.',
+    longDescription: 'Whether you\'re seeking VC funding, bank loans, or just need a roadmap for growth, a compelling business plan is essential. Our team combines deep strategic thinking with financial expertise to create plans that don\'t just look professional—they\'re built to withstand scrutiny and win support.',
+    
+    impactStatement: 'Your vision deserves more than a template. We craft business plans that are strategic documents first, pitch tools second—because the best plans work whether anyone else reads them or not.',
+    
+    heroAnimation: 'lines',
+    
+    stats: [
+      { value: '85%', label: 'Funding Success', desc: 'Of plans that go to investors' },
+      { value: '150+', label: 'Plans Created', desc: 'Across industries' },
+      { value: '$50M+', label: 'Capital Raised', desc: 'By our clients' },
+      { value: '2-4wks', label: 'Delivery Time', desc: 'For complete plans' }
+    ],
+    
+    features: [
+      { title: 'Market Research', desc: 'Deep industry analysis, competitor mapping, and market sizing with real data' },
+      { title: 'Financial Modeling', desc: 'Professional 3-5 year projections with realistic assumptions' },
+      { title: 'Strategic Narrative', desc: 'Compelling storytelling that connects your vision to market opportunity' },
+      { title: 'Competitive Analysis', desc: 'Clear positioning against alternatives and competitive advantages' },
+      { title: 'Go-To-Market Strategy', desc: 'Actionable plans for customer acquisition and growth' },
+      { title: 'Risk Assessment', desc: 'Honest evaluation of challenges with mitigation strategies' }
+    ],
+    
+    whatsIncluded: {
+      title: 'Complete Business Plan Package',
+      items: [
+        'Executive summary',
+        'Company overview',
+        'Market analysis & research',
+        'Competitive landscape',
+        'Products/services description',
+        'Marketing & sales strategy',
+        'Operations plan',
+        '3-5 year financial projections',
+        'Funding requirements & use of funds',
+        'Appendix with supporting data'
+      ]
+    },
+    
+    process: [
+      { step: '01', title: 'Discovery Session', desc: 'Deep dive into your business, vision, goals, and what you need the plan for' },
+      { step: '02', title: 'Market Research', desc: 'Comprehensive industry analysis, market sizing, and competitive mapping' },
+      { step: '03', title: 'Strategy Development', desc: 'Define positioning, go-to-market, and growth strategy' },
+      { step: '04', title: 'Financial Modeling', desc: 'Build detailed projections with realistic, defensible assumptions' },
+      { step: '05', title: 'Plan Writing', desc: 'Craft compelling narrative that tells your story and supports your ask' },
+      { step: '06', title: 'Review & Refinement', desc: 'Multiple rounds of feedback to ensure the plan is pitch-perfect' }
+    ],
+    
+    useCases: [
+      'Startup Fundraising',
+      'Bank Loan Applications',
+      'SBA Loan Applications',
+      'Internal Strategic Planning',
+      'Investor Pitch Decks',
+      'Franchise Applications',
+      'Business Expansion',
+      'Partnership Proposals'
+    ],
+    
+    pricing: {
+      tiers: [
+        {
+          name: 'Foundation',
+          price: '$3,500',
+          period: 'one-time',
+          description: 'For early-stage startups and small businesses',
+          features: [
+            'Full business plan (15-25 pages)',
+            'Basic market research',
+            '3-year financial projections',
+            'Executive summary',
+            '2 revision rounds',
+            'PDF + Word delivery',
+            'Investor-ready formatting'
+          ],
+          highlighted: false
+        },
+        {
+          name: 'Growth',
+          price: '$7,500',
+          period: 'one-time',
+          description: 'For businesses seeking significant funding',
+          features: [
+            'Comprehensive plan (30-45 pages)',
+            'Deep market research',
+            '5-year financial projections',
+            'Competitive analysis deep-dive',
+            'Customer persona development',
+            'Go-to-market strategy',
+            '3 revision rounds',
+            'Pitch deck outline',
+            'Strategy call support'
+          ],
+          highlighted: true,
+          badge: 'Most Popular'
+        },
+        {
+          name: 'Enterprise',
+          price: '$15,000',
+          period: 'one-time',
+          description: 'For major funding rounds or complex businesses',
+          features: [
+            'Full plan + pitch deck (50+ pages)',
+            'Primary market research',
+            'Custom financial model',
+            'Investor meeting prep',
+            'Multiple scenario modeling',
+            'Due diligence support',
+            'Unlimited revisions',
+            'Pitch coaching session',
+            'Ongoing advisory (30 days)',
+            'Data room setup assistance'
+          ],
+          highlighted: false
+        }
+      ],
+      monthlyAddon: {
+        available: true,
+        price: '$1,500/mo',
+        description: 'Ongoing updates and investor meeting support'
+      }
+    },
+    
+    faqs: [
+      {
+        question: 'How long does it take to complete a business plan?',
+        answer: 'Foundation plans take 2-3 weeks, Growth plans 3-4 weeks, and Enterprise plans 4-6 weeks. Timelines can be expedited for additional rush fees.'
+      },
+      {
+        question: 'Will the plan help me get funded?',
+        answer: 'Our plans have an 85% success rate when presented to investors. But we\'re honest: funding depends on many factors beyond the plan. We optimize for what we can control.'
+      },
+      {
+        question: 'Do you help with the actual pitch?',
+        answer: 'Enterprise tier includes pitch coaching. For other tiers, we offer pitch prep as an add-on service.'
+      },
+      {
+        question: 'What industries do you work with?',
+        answer: 'We\'ve created plans across tech, e-commerce, food & beverage, professional services, healthcare, and more. Industry expertise is matched to each project.'
+      },
+      {
+        question: 'How are the financial projections created?',
+        answer: 'We use your business model, market data, and industry benchmarks to build bottom-up projections with clearly documented assumptions that hold up to investor scrutiny.'
+      },
+      {
+        question: 'Can you update an existing plan?',
+        answer: 'Yes! We offer plan refresh services starting at $1,500 depending on scope of updates needed.'
+      }
+    ],
+    
+    testimonial: {
+      quote: 'The plan was so thorough that investors commented on it specifically. We closed our $1.2M seed round in 6 weeks—much faster than expected.',
+      author: 'Michael Chen',
+      role: 'Founder',
+      company: 'Tech Startup',
+      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80'
+    },
+    
+    relatedServices: ['company-agent-builder', 'partnership-collaboration', 'web-development'],
+    
+    cta: {
+      headline: 'Ready to Build Your Roadmap?',
+      subheadline: 'Let\'s create a business plan that opens doors and drives growth.',
+      buttonText: 'Start Your Plan',
+      buttonLink: 'https://tidycal.com/salesautomateiq'
+    }
   }
 };
 
