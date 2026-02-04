@@ -51,14 +51,28 @@ const Card = ({ text, index, onClick, isInView }) => {
 // Modal Component
 const Modal = ({ useCase, onClose }) => {
   const info = getInfo(useCase);
+  
+  // Handle close on escape key
+  React.useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [onClose]);
+  
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/90 backdrop-blur-xl" />
       <motion.div initial={{ opacity: 0, scale: 0.9, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} onClick={(e) => e.stopPropagation()} className="relative w-full max-w-3xl">
         <div className="absolute -inset-1 bg-gradient-to-r from-white/10 to-white/5 rounded-2xl blur-xl" />
         <div className="relative bg-black/95 border border-white/15 rounded-2xl overflow-hidden">
-          <button onClick={onClose} className="absolute top-5 right-5 z-10 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10">
-            <X className="w-5 h-5 text-white/60" />
+          <button 
+            onClick={(e) => { e.stopPropagation(); onClose(); }} 
+            className="absolute top-5 right-5 z-20 w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/20 hover:border-white/40 transition-all cursor-pointer"
+            data-testid="modal-close-btn"
+          >
+            <X className="w-5 h-5 text-white" />
           </button>
           
           <div className="grid md:grid-cols-2">
