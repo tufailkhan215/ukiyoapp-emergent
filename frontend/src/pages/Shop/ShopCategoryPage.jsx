@@ -649,11 +649,18 @@ const ShopCategoryPage = () => {
       <main className="bg-black min-h-screen" data-testid={`shop-${categorySlug}`}>
         {getHero()}
         
+        {/* Category Info Section with Infographics */}
+        {getInfoSection()}
+        
         {/* Products Grid */}
         <section className="relative py-16 lg:py-24">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="flex items-center justify-between mb-12">
-              <h2 className="text-2xl font-bold text-white">{products.length} Products</h2>
+              <div>
+                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-2">(Browse)</span>
+                <h2 className="text-2xl font-bold text-white">{products.length} Products Available</h2>
+              </div>
               <div className="flex items-center gap-2">
                 <span className="text-white/40 text-sm">Sort by:</span>
                 <select className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-white/30">
