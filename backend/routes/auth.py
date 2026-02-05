@@ -1,4 +1,5 @@
 # Authentication routes
+import os
 from fastapi import APIRouter, HTTPException, status, Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from datetime import datetime, timezone
