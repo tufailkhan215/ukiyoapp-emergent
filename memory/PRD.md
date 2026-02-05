@@ -250,8 +250,10 @@ Brand Strategy (3), AI Automations (3), Brand Identity (1), Digital Experience (
 - travel-experiences
 
 ## P0: Next Priority Tasks
-1. **Case Study Layout Fix** - Service sections need side-by-side image/text layout per user feedback
-2. **Connect Public Blog to Backend** - `/blog` and `/blog/:slug` pages need to fetch from backend API instead of mock data
+1. **Phase 3: Inline Visual Editing** - Click directly on preview to edit content
+2. **Connect Frontend to Page Content API** - Make pages dynamic using CMS data
+3. **Case Study Layout Fix** - Service sections need side-by-side image/text layout
+4. **Connect Public Blog to Backend** - `/blog` pages need to fetch from backend API
 
 ## P1: Future Tasks
 1. **Stripe Payment Integration** - Connect to digital products for automated fulfillment
