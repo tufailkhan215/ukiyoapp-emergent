@@ -329,10 +329,25 @@ const ProductDetailPage = () => {
                     <span>Lifetime Access</span>
                   </div>
                 </div>
+
+                {/* Social Proof */}
+                <div className="mt-6">
+                  <LiveDownloadCounter 
+                    productName={product.name} 
+                    baseCount={Math.floor(Math.random() * 500) + 800}
+                  />
+                </div>
               </motion.div>
             </div>
           </div>
         </section>
+
+        {/* Social Proof Banner */}
+        <div className="py-4 border-y border-white/5 bg-white/[0.01]">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <SocialProofBanner />
+          </div>
+        </div>
 
         {/* Tabs Navigation */}
         <section className="border-t border-white/10">
