@@ -730,6 +730,24 @@ const MembershipPage = () => {
           </div>
         </section>
 
+        {/* TESTIMONIALS */}
+        <section className="relative py-24 lg:py-32">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Social Proof)</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">What Our Members Say</h2>
+              <TrustIndicators className="mb-12" />
+            </motion.div>
+            <TestimonialCarousel />
+          </div>
+        </section>
+
         {/* CTA */}
         <section className="relative py-24 lg:py-32">
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
