@@ -153,12 +153,52 @@ const ContactForm = () => {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => setIsSubmitting(false), 2000);
+    
+    // Create mailto link with form data
+    const subject = encodeURIComponent(`New Inquiry from ${formData.name} - ${formData.company || 'Website'}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\n` +
+      `Email: ${formData.email}\n` +
+      `Company: ${formData.company || 'N/A'}\n` +
+      `Budget: ${formData.budget || 'Not specified'}\n\n` +
+      `Message:\n${formData.message}`
+    );
+    
+    // Open mailto link
+    window.location.href = `mailto:sales.automateiq@gmail.com?subject=${subject}&body=${body}`;
+    
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+    }, 1000);
   };
+  
+  if (isSubmitted) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="text-center p-12 rounded-2xl bg-white/[0.02] border border-white/10"
+      >
+        <div className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-6">
+          <Send className="w-8 h-8 text-emerald-400" />
+        </div>
+        <h3 className="text-2xl font-bold text-white mb-2">Email Client Opened!</h3>
+        <p className="text-white/50 mb-6">Please send the email from your email client to complete your inquiry.</p>
+        <button
+          onClick={() => setIsSubmitted(false)}
+          className="text-white/50 hover:text-white underline text-sm"
+        >
+          Submit another inquiry
+        </button>
+      </motion.div>
+    );
+  }
   
   return (
     <motion.form
