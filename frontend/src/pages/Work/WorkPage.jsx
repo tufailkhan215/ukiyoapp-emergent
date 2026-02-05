@@ -170,20 +170,22 @@ const StatItem = ({ stat, index }) => (
 
 const WorkPage = () => {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [projectFilter, setProjectFilter] = useState('All');
   const [caseStudies, setCaseStudies] = useState([]);
+  const [brandActivations, setBrandActivations] = useState([]);
   const [loading, setLoading] = useState(true);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   
-  // Fetch case studies from backend
+  // Fetch case studies and brand activations from backend
   useEffect(() => {
-    const fetchCaseStudies = async () => {
+    const fetchData = async () => {
       try {
-        const data = await caseStudiesAPI.getPublicCaseStudies();
-        if (data && data.length > 0) {
-          // Transform backend data to match frontend format
-          const transformed = data.map((cs, index) => ({
+        // Fetch case studies
+        const csData = await caseStudiesAPI.getPublicCaseStudies();
+        if (csData && csData.length > 0) {
+          const transformed = csData.map((cs, index) => ({
             slug: cs.slug,
             client: cs.client,
             category: cs.category || 'Case Studies',
@@ -195,20 +197,51 @@ const WorkPage = () => {
           }));
           setCaseStudies(transformed);
         } else {
-          // Fallback to mock data
           setCaseStudies(fallbackCaseStudies);
+        }
+        
+        // Fetch brand activations
+        const baData = await caseStudiesAPI.getBrandActivations();
+        if (baData && (baData.brandShowcase?.length > 0 || baData.travelExperience?.length > 0)) {
+          const allActivations = [
+            ...(baData.brandShowcase || []),
+            ...(baData.travelExperience || [])
+          ];
+          setBrandActivations(allActivations);
+        } else {
+          setBrandActivations(fallbackBrandActivations);
         }
       } catch (err) {
         console.log('Backend unavailable, using fallback data');
         setCaseStudies(fallbackCaseStudies);
+        setBrandActivations(fallbackBrandActivations);
       }
       setLoading(false);
     };
     
-    fetchCaseStudies();
+    fetchData();
   }, []);
   
   const categories = ['All', 'Branding', 'E-commerce', 'Hospitality', 'AI & Automation', 'Web Development', 'Content Production', 'Case Studies'];
+  
+  // Project filter categories for brand activations
+  const projectCategories = ['All', 'Brand Partnership', 'Adventure Travel', 'Energy & Lifestyle', 'Fashion & Lifestyle', 'E-commerce', 'Technology', 'Streetwear', 'Travel & Experience', 'Media & Culture', 'Culinary', 'Hospitality', 'Entertainment'];
+  
+  // Fallback brand activations
+  const fallbackBrandActivations = [
+    { name: 'POLAROID', category: 'Brand Partnership', image: 'https://ukiyoprod.com/cdn/shop/files/DSCF7109_3532ce56-01d4-42c1-ba19-6401dd0bff36.jpg?v=1742368474&width=800', description: 'Nostalgic brand activation campaign bridging classic aesthetics with contemporary audiences.' },
+    { name: 'WANDRD', category: 'Adventure Travel', image: 'https://ukiyoprod.com/cdn/shop/files/25930044-A454-4EE9-BF1C-43FA0D5EA00E.jpg?v=1742390575&width=800', description: 'Multi-platform content strategy capturing the spirit of adventure travel.' },
+    { name: 'MONSTER', category: 'Energy & Lifestyle', image: 'https://ukiyoprod.com/cdn/shop/files/IMG_3161.jpg?v=1742391102&width=800', description: 'High-energy brand content and experiential marketing campaigns.' },
+    { name: 'POPPY.CALIFORNIA', category: 'Fashion & Lifestyle', image: 'https://ukiyoprod.com/cdn/shop/files/881aa52d7f9f162bb4287643d39aa4e9-xxlarge.jpg?v=1742393594&width=800', description: 'California-inspired brand storytelling and visual identity development.' },
+    { name: 'FURTRADERS', category: 'E-commerce', image: 'https://ukiyoprod.com/cdn/shop/files/7ee553585c4b70132ae17d870bb3c04d-xxlarge.jpg?v=1742393765&width=800', description: 'Complete brand refresh with content strategy and e-commerce optimization.' },
+    { name: 'SUPRAMOOD', category: 'Lifestyle & Wellness', image: 'https://ukiyoprod.com/cdn/shop/files/5fec0ac657f0b96ee14ef5886cb9b06e-xxlarge.jpg?v=1742393985&width=800', description: 'Comprehensive brand strategy with podcast series and affiliate program.' },
+    { name: 'DJI', category: 'Technology', image: 'https://ukiyoprod.com/cdn/shop/files/elmurorosa_drone_shot_of_tropical_island_--ar_916_--style_raw_a4bea9bc-922d-4f57-b454-57f5fe4564c6.png?v=1742395237&width=800', description: 'Aerial photography and drone content creation partnership.' },
+    { name: 'CLSC', category: 'Streetwear', image: 'https://ukiyoprod.com/cdn/shop/files/DSC_29323129.jpg?v=1742396120&width=800', description: 'Urban streetwear brand activation and cultural marketing.' },
+    { name: 'MAVERICK HELICOPTERS', category: 'Travel & Experience', image: 'https://ukiyoprod.com/cdn/shop/files/IMG_6776.jpg?v=1742395931&width=800', description: 'Luxury travel experience content and brand storytelling.' },
+    { name: 'HIGHSNOBIETY', category: 'Media & Culture', image: 'https://ukiyoprod.com/cdn/shop/files/IMG_9657_1.jpg?v=1742396474&width=800', description: 'Editorial content partnership and cultural brand activation.' },
+    { name: 'JI RESTAURANT | BALI INDONESIA', category: 'Culinary', image: 'https://ukiyoprod.com/cdn/shop/files/29.jpg?v=1742391620&width=800', description: 'Balinese fine dining experience captured through visual storytelling.' },
+    { name: 'SATORI | MAUI', category: 'Hospitality', image: 'https://ukiyoprod.com/cdn/shop/files/DSCF9519_1.jpg?v=1742391260&width=800', description: 'Hawaiian wellness retreat brand development and content creation.' }
+  ];
   
   // Fallback case studies if backend unavailable
   const fallbackCaseStudies = [
@@ -219,23 +252,10 @@ const WorkPage = () => {
     { slug: 'supramood', client: 'Supramood', category: 'Branding', title: 'SEO Optimization & Digital Content Creation', description: 'Comprehensive brand strategy with podcast series and affiliate program.', image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80', results: ['10K+ Podcast Downloads', '350% Email Growth', '$200K+ Affiliate Revenue'], size: 'large' }
   ];
   
-  const brandingGallery = [
-    { image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&q=80', title: 'Brand Identity' },
-    { image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&q=80', title: 'Logo Design' },
-    { image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=400&q=80', title: 'Packaging' },
-    { image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80', title: 'Print Materials' },
-    { image: 'https://images.unsplash.com/photo-1542744094-24638eff58bb?w=400&q=80', title: 'Social Media' },
-    { image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=400&q=80', title: 'Brand Strategy' },
-    { image: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=400&q=80', title: 'Creative Direction' },
-    { image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&q=80', title: 'Digital Assets' }
-  ];
-  
-  const stats = [
-    { value: '150+', label: 'Projects Delivered' },
-    { value: '$50M+', label: 'Revenue Generated' },
-    { value: '98%', label: 'Client Satisfaction' },
-    { value: '40+', label: 'Brand Partners' }
-  ];
+  // Filter brand activations
+  const filteredBrandActivations = projectFilter === 'All' 
+    ? brandActivations 
+    : brandActivations.filter(p => p.category.toLowerCase().includes(projectFilter.toLowerCase()));
   
   const filteredProjects = activeFilter === 'All' ? caseStudies : caseStudies.filter(p => p.category === activeFilter);
 
