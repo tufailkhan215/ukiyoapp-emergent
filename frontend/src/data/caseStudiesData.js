@@ -508,67 +508,70 @@ export const caseStudiesData = {
   }
 };
 
-// Brand Activations / Gallery Data
+// Brand Activations / Gallery Data - Updated with real images from ukiyoprod.com
 export const brandActivationsData = {
+  heroImage: 'https://ukiyoprod.com/cdn/shop/files/IMG_965dsad8.jpg?v=1742395008&width=1200',
+  heroDescription: 'Branding is crucial for establishing a unique identity and ensuring a company\'s success. We offer branding services that include social media content, partnerships, and written articles. With our experience in the U.S. and Asia, we help increase brand awareness, attract customers, and market your business to new opportunities.',
+  
   brandShowcase: [
     {
       name: 'POLAROID',
       category: 'Brand Partnership',
-      image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/DSCF7109_3532ce56-01d4-42c1-ba19-6401dd0bff36.jpg?v=1742368474&width=800',
       description: 'Nostalgic brand activation campaign bridging classic aesthetics with contemporary audiences.'
     },
     {
       name: 'WANDRD',
       category: 'Adventure Travel',
-      image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/25930044-A454-4EE9-BF1C-43FA0D5EA00E.jpg?v=1742390575&width=800',
       description: 'Multi-platform content strategy capturing the spirit of adventure travel.'
     },
     {
       name: 'MONSTER',
       category: 'Energy & Lifestyle',
-      image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/IMG_3161.jpg?v=1742391102&width=800',
       description: 'High-energy brand content and experiential marketing campaigns.'
     },
     {
       name: 'POPPY.CALIFORNIA',
       category: 'Fashion & Lifestyle',
-      image: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/881aa52d7f9f162bb4287643d39aa4e9-xxlarge.jpg?v=1742393594&width=800',
       description: 'California-inspired brand storytelling and visual identity development.'
     },
     {
       name: 'FURTRADERS',
       category: 'E-commerce',
-      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/7ee553585c4b70132ae17d870bb3c04d-xxlarge.jpg?v=1742393765&width=800',
       description: 'Complete brand refresh with content strategy and e-commerce optimization.'
     },
     {
       name: 'SUPRAMOOD',
       category: 'Lifestyle & Wellness',
-      image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/5fec0ac657f0b96ee14ef5886cb9b06e-xxlarge.jpg?v=1742393985&width=800',
       description: 'Comprehensive brand strategy with podcast series and affiliate program.'
     },
     {
       name: 'DJI',
       category: 'Technology',
-      image: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/elmurorosa_drone_shot_of_tropical_island_--ar_916_--style_raw_a4bea9bc-922d-4f57-b454-57f5fe4564c6.png?v=1742395237&width=800',
       description: 'Aerial photography and drone content creation partnership.'
     },
     {
       name: 'CLSC',
       category: 'Streetwear',
-      image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/DSC_29323129.jpg?v=1742396120&width=800',
       description: 'Urban streetwear brand activation and cultural marketing.'
     },
     {
       name: 'MAVERICK HELICOPTERS',
       category: 'Travel & Experience',
-      image: 'https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/IMG_6776.jpg?v=1742395931&width=800',
       description: 'Luxury travel experience content and brand storytelling.'
     },
     {
       name: 'HIGHSNOBIETY',
       category: 'Media & Culture',
-      image: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/IMG_9657_1.jpg?v=1742396474&width=800',
       description: 'Editorial content partnership and cultural brand activation.'
     }
   ],
@@ -577,37 +580,37 @@ export const brandActivationsData = {
     {
       name: 'JI RESTAURANT | BALI INDONESIA',
       category: 'Culinary',
-      image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/29.jpg?v=1742391620&width=800',
       description: 'Balinese fine dining experience captured through visual storytelling.'
     },
     {
       name: 'SATORI | MAUI',
       category: 'Hospitality',
-      image: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/DSCF9519_1.jpg?v=1742391260&width=800',
       description: 'Hawaiian wellness retreat brand development and content creation.'
     },
     {
       name: "CHAI'BA | BALI INDONESIA",
       category: 'Culinary',
-      image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/indian1_1.jpg?v=1742391337&width=800',
       description: 'Indian-inspired cuisine brand story and visual identity.'
     },
     {
       name: 'TWO HANDS | AUSTIN TEXAS',
       category: 'Hospitality',
-      image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/DSCF9760.jpg?v=1742391826&width=800',
       description: 'Austin café brand activation and social media content strategy.'
     },
     {
       name: 'DAKAN | CALIFORNIA',
       category: 'Culinary',
-      image: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/Screenshot_2025-03-19_at_7.05.32_AM.png?v=1742393150&width=800',
       description: 'California fusion restaurant brand development and photography.'
     },
     {
       name: 'HARDROCK | CALIFORNIA',
       category: 'Entertainment',
-      image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80',
+      image: 'https://ukiyoprod.com/cdn/shop/files/d45bbecb5e9a8d33d14f0dee170e73a2-xxlarge.jpg?v=1742393456&width=800',
       description: 'Iconic entertainment venue content creation and brand activation.'
     }
   ]
