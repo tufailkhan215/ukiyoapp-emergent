@@ -232,9 +232,28 @@ const Lightbox = ({ item, onClose, onNext, onPrev }) => {
 
 // ================== MAIN COMPONENT ==================
 const GalleryPage = () => {
+  const [brandActivationsData, setBrandActivationsData] = useState(mockBrandActivationsData);
+  const [loading, setLoading] = useState(true);
+  
+  useEffect(() => {
+    const fetchBrandActivations = async () => {
+      try {
+        const backendData = await caseStudiesAPI.getBrandActivations();
+        if (backendData && (backendData.brandShowcase?.length > 0 || backendData.travelExperience?.length > 0)) {
+          setBrandActivationsData(caseStudiesAPI.transformBrandActivations(backendData));
+        }
+      } catch (err) {
+        console.log('Backend unavailable, using mock data');
+      }
+      setLoading(false);
+    };
+    
+    fetchBrandActivations();
+  }, []);
+  
   const allItems = [
-    ...brandActivationsData.brandShowcase,
-    ...brandActivationsData.travelExperience
+    ...(brandActivationsData.brandShowcase || []),
+    ...(brandActivationsData.travelExperience || [])
   ];
   
   const [selectedItem, setSelectedItem] = useState(null);
