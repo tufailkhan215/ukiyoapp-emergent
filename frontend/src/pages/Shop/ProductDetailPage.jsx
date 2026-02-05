@@ -136,9 +136,47 @@ const FeatureCard = ({ icon: Icon, title, description }) => (
 
 const ProductDetailPage = () => {
   const { categorySlug, productSlug } = useParams();
-  const product = getProductBySlug(productSlug);
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [openFaq, setOpenFaq] = useState(null);
   const [selectedTab, setSelectedTab] = useState('overview');
+
+  // Fetch product from backend or fallback to mock
+  useEffect(() => {
+    const fetchProduct = async () => {
+      setLoading(true);
+      
+      // Try backend first
+      const backendProduct = await shopAPI.fetchProductBySlug(categorySlug, productSlug);
+      
+      if (backendProduct) {
+        // Add category name for display
+        setProduct({
+          ...backendProduct,
+          category: categorySlug || backendProduct.category,
+          categoryName: getCategoryName(categorySlug || backendProduct.category)
+        });
+      } else {
+        // Fallback to mock data
+        const mockProduct = getProductBySlug(productSlug);
+        setProduct(mockProduct);
+      }
+      
+      setLoading(false);
+    };
+    
+    fetchProduct();
+  }, [categorySlug, productSlug]);
+
+  if (loading) {
+    return (
+      <PageTransition>
+        <div className="min-h-screen bg-black flex items-center justify-center">
+          <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+        </div>
+      </PageTransition>
+    );
+  }
 
   if (!product) {
     return (
