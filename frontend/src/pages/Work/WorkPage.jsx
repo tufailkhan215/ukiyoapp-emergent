@@ -410,6 +410,18 @@ const WorkPage = () => {
       <main className="bg-black min-h-screen relative" data-testid="work-page">
         <MarbleCanvas />
         
+        {/* Brand Lightbox Modal */}
+        <AnimatePresence>
+          {selectedBrand && (
+            <BrandLightbox 
+              brand={selectedBrand} 
+              onClose={() => setSelectedBrand(null)}
+              currentIndex={currentImageIndex}
+              setCurrentIndex={setCurrentImageIndex}
+            />
+          )}
+        </AnimatePresence>
+        
         {/* HERO */}
         <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden">
           <motion.div style={{ opacity: heroOpacity }} className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-32 pb-20">
