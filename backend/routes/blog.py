@@ -18,6 +18,56 @@ def init_db(database: AsyncIOMotorDatabase):
     global db
     db = database
 
+# ================== PUBLIC ENDPOINTS (No Auth Required) ==================
+
+@router.get("/public/posts", response_model=List[BlogPost])
+async def get_public_posts(
+    category: Optional[str] = None,
+    limit: int = Query(20, le=100),
+    skip: int = 0
+):
+    """Public endpoint to get published blog posts."""
+    query = {"status": "published"}
+    if category:
+        query["category"] = category
+    
+    posts = await db.blog_posts.find(query, {"_id": 0}).sort("published_at", -1).skip(skip).limit(limit).to_list(limit)
+    
+    for post in posts:
+        for field in ["created_at", "updated_at", "published_at", "scheduled_at"]:
+            if post.get(field) and isinstance(post[field], str):
+                post[field] = datetime.fromisoformat(post[field])
+    
+    return posts
+
+@router.get("/public/posts/{slug_or_id}")
+async def get_public_post(slug_or_id: str):
+    """Public endpoint to get a single published post by slug or ID."""
+    query = {
+        "status": "published",
+        "$or": [
+            {"slug": slug_or_id},
+            {"id": slug_or_id}
+        ]
+    }
+    
+    post = await db.blog_posts.find_one(query, {"_id": 0})
+    
+    if not post:
+        raise HTTPException(status_code=404, detail="Post not found")
+    
+    # Increment view count
+    await db.blog_posts.update_one(
+        {"id": post["id"]},
+        {"$inc": {"views": 1}}
+    )
+    
+    for field in ["created_at", "updated_at", "published_at", "scheduled_at"]:
+        if post.get(field) and isinstance(post[field], str):
+            post[field] = datetime.fromisoformat(post[field])
+    
+    return post
+
 # ================== BLOG POSTS ==================
 
 @router.get("/posts", response_model=List[BlogPost])
