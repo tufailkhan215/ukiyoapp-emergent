@@ -122,8 +122,8 @@ const TermsPage = () => {
                 <h2 className="text-2xl font-bold text-white mb-4">9. Contact Us</h2>
                 <p className="leading-relaxed">
                   If you have any questions about these Terms of Service, please contact us at{' '}
-                  <a href="mailto:sales.automateiq@gmail.com" className="text-white hover:underline">
-                    sales.automateiq@gmail.com
+                  <a href="mailto:hello.ukiyoprod@gmail.com" className="text-white hover:underline">
+                    hello.ukiyoprod@gmail.com
                   </a>
                 </p>
               </section>

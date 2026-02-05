@@ -170,7 +170,7 @@ const ContactForm = () => {
     );
     
     // Open mailto link
-    window.location.href = `mailto:sales.automateiq@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:hello.ukiyoprod@gmail.com?subject=${subject}&body=${body}`;
     
     setTimeout(() => {
       setIsSubmitting(false);
@@ -311,13 +311,13 @@ const ContactInfo = () => (
     
     {/* Contact Details */}
     <div className="space-y-4">
-      <a href="mailto:sales.automateiq@gmail.com" className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-colors group">
+      <a href="mailto:hello.ukiyoprod@gmail.com" className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-colors group">
         <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
           <Mail className="w-5 h-5 text-white/60" />
         </div>
         <div>
           <div className="text-white/40 text-xs uppercase tracking-wider">Email</div>
-          <div className="text-white group-hover:text-gray-300 transition-colors">sales.automateiq@gmail.com</div>
+          <div className="text-white group-hover:text-gray-300 transition-colors">hello.ukiyoprod@gmail.com</div>
         </div>
       </a>
       
