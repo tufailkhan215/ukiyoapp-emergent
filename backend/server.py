@@ -114,6 +114,14 @@ async def startup_event():
     await db.download_logs.create_index("requested_at")
     await db.jobs.create_index([("status", 1), ("priority", -1), ("created_at", 1)])
     
+    # Case studies indexes
+    await db.case_studies.create_index("slug", unique=True)
+    await db.case_studies.create_index("status")
+    await db.case_studies.create_index("category")
+    await db.case_studies.create_index("featured")
+    await db.brand_activations.create_index("section")
+    await db.brand_activations.create_index("order")
+    
     logger.info("Database indexes created")
     
     # Start job queue worker in background
