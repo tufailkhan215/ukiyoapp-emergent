@@ -6,6 +6,7 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import asyncio
 from pathlib import Path
 
 # Load environment
@@ -28,7 +29,7 @@ app = FastAPI(
 api_router = APIRouter(prefix="/api")
 
 # Import and initialize route modules
-from routes import auth, blog, seo, media, analytics
+from routes import auth, blog, seo, media, analytics, digital_products
 
 # Initialize database in route modules
 auth.init_db(db)
@@ -36,6 +37,7 @@ blog.init_db(db)
 seo.init_db(db)
 media.init_db(db)
 analytics.init_db(db)
+digital_products.init_db(db)
 
 # Include all routers
 api_router.include_router(auth.router)
@@ -43,6 +45,7 @@ api_router.include_router(blog.router)
 api_router.include_router(seo.router)
 api_router.include_router(media.router)
 api_router.include_router(analytics.router)
+api_router.include_router(digital_products.router)
 
 # Health check endpoint
 @api_router.get("/")
