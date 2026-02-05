@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { useSectionContent } from '../../context/PageContentContext';
 
-const testimonials = [
+const defaultTestimonials = [
   {
     name: "Sarah Chen",
     role: "CEO",
@@ -38,6 +39,12 @@ const TestimonialsSection = () => {
   const [direction, setDirection] = useState(0);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-20%' });
+  
+  // Get CMS content
+  const { fields, enabled } = useSectionContent('home', 'testimonials');
+  
+  const sectionTitle = fields.title || 'What Our Clients Say';
+  const testimonials = defaultTestimonials; // Could be extended to pull from CMS
 
   const variants = {
     enter: (dir) => ({ x: dir > 0 ? 400 : -400, opacity: 0 }),
@@ -54,6 +61,9 @@ const TestimonialsSection = () => {
     const timer = setInterval(() => paginate(1), 8000);
     return () => clearInterval(timer);
   }, []);
+  
+  // If section disabled, don't render
+  if (enabled === false) return null;
 
   const t = testimonials[current];
 
