@@ -372,6 +372,9 @@ const ContactInfo = () => (
 
 // ================== MAIN COMPONENT ==================
 const ContactPage = () => {
+  // Load TidyCal embed script
+  useTidyCal();
+  
   const services = [
     { icon: Globe, title: 'Brand Strategy', description: 'Comprehensive brand development from positioning to visual identity.', color: 'from-white to-gray-400' },
     { icon: Zap, title: 'AI Automation', description: 'Custom workflows and AI solutions to scale your operations.', color: 'from-gray-300 to-gray-500' },
