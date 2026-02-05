@@ -132,8 +132,9 @@ export const DigitalProductsList = () => {
               key={product.id}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-colors group"
+              className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-colors group cursor-pointer"
               data-testid={`product-card-${product.id}`}
+              onClick={() => navigate(`/admin/digital-products/${product.id}`)}
             >
               <div className="flex items-start justify-between mb-3">
                 <div className="flex-1 min-w-0">
@@ -142,13 +143,13 @@ export const DigitalProductsList = () => {
                 </div>
                 <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
-                    onClick={() => navigate(`/admin/digital-products/${product.id}`)}
+                    onClick={(e) => { e.stopPropagation(); navigate(`/admin/digital-products/${product.id}`); }}
                     className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                   >
                     <Edit2 className="w-4 h-4 text-white/60" />
                   </button>
                   <button
-                    onClick={() => handleDelete(product.id)}
+                    onClick={(e) => { e.stopPropagation(); handleDelete(product.id); }}
                     className="p-2 hover:bg-red-500/20 rounded-lg transition-colors"
                   >
                     <Trash2 className="w-4 h-4 text-red-400/60" />
