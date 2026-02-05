@@ -142,6 +142,7 @@ const Sidebar = ({ user, onLogout, isOpen, setIsOpen }) => {
   
   const navItems = [
     { path: '/admin', icon: LayoutDashboard, label: 'Dashboard', exact: true },
+    { path: '/admin/digital-products', icon: Package, label: 'Digital Products' },
     { path: '/admin/posts', icon: FileText, label: 'Blog Posts' },
     { path: '/admin/media', icon: Image, label: 'Media Library' },
     { path: '/admin/seo', icon: Search, label: 'SEO Settings' },
