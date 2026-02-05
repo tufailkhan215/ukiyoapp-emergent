@@ -9,6 +9,7 @@ import UseCasesSection4D from './UseCasesSection4D';
 import { ServiceHeroCanvas, FloatingElements } from './ServiceHeroCanvas';
 import DynamicCTA from '../../../components/common/DynamicCTA';
 import { ServiceInfographics } from '../../../components/common/ServiceInfographics';
+import InvestmentInfographic from '../../../components/common/InvestmentInfographic';
 
 // Simple components
 const StatCard = ({ stat, num }) => (
