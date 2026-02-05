@@ -78,9 +78,9 @@ const StatCardAnimated = ({ value, label, icon: Icon, delay = 0 }) => {
   );
 };
 
-// Helper to get product by slug
+// Helper to get product by slug - tries backend first, then mock data
 const getProductBySlug = (slug) => {
-  // Search in all product arrays
+  // Search in all mock product arrays as fallback
   const allProducts = [
     ...automationTemplates.map(p => ({ ...p, category: 'automation-templates', categoryName: 'Automation Template' })),
     ...courses.map(p => ({ ...p, category: 'courses', categoryName: 'Course' })),
@@ -89,6 +89,18 @@ const getProductBySlug = (slug) => {
   ];
   
   return allProducts.find(p => p.slug === slug || p.id === slug);
+};
+
+// Map category to display name
+const getCategoryName = (category) => {
+  const names = {
+    'automation-templates': 'Automation Template',
+    'templates': 'Automation Template',
+    'courses': 'Course',
+    'ai-agents': 'AI Agent',
+    'shopify-sections': 'Shopify Section'
+  };
+  return names[category] || 'Product';
 };
 
 // FAQ Accordion Item
