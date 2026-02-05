@@ -516,8 +516,8 @@ const HeroAgents = ({ category, productCount }) => (
   </section>
 );
 
-const HeroSections = ({ category }) => {
-  const sectionsCount = getAllShopifySections().length;
+const HeroSections = ({ category, productCount }) => {
+  const sectionsCount = productCount || getAllShopifySections().length;
   
   return (
   <section className="relative min-h-[70vh] flex items-center overflow-hidden">
