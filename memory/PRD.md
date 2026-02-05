@@ -23,6 +23,7 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 - [x] **Role-Based Access** - Admin, merchant_owner, staff roles
 - [x] **Job Queue** - Background processing for uploads (asset_processing, email_delivery, webhook_dispatch)
 - [x] **Entitlements System** - Order-based access control ready for Stripe integration
+- [x] **Public API Endpoints** - No-auth required for shop page fetching
 
 #### Admin CMS UI (P1 - Complete)
 - [x] **Admin Dashboard** (`/admin`) - Stats, recent posts, quick navigation
@@ -30,6 +31,12 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 - [x] **Product Detail** (`/admin/digital-products/:id`) - Assets, Details, Downloads tabs
 - [x] **File Upload** - Drag & drop with version labels and processing status
 - [x] **Asset Actions** - Download, set active, delete with signed URLs
+- [x] **Admin Footer Link** - Gear icon link in site footer for easy CMS access
+
+#### Live Shop Integration (P1 - Complete)
+- [x] **Shop pages fetch from backend** - Products added via admin appear live
+- [x] **"(Live)" indicator** - Shows when fetching from real backend
+- [x] **Fallback to mock data** - If backend unavailable, uses local data
 
 ### ✅ ALL PAGES COMPLETE
 
