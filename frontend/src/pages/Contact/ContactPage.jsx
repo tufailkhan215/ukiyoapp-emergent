@@ -4,6 +4,7 @@ import { Send, Mail, MapPin, Phone, Clock, MessageSquare, Zap, Users, Globe, Che
 import PageTransition from '../../components/layout/PageTransition';
 import TrustedBySection from '../Home/TrustedBySection';
 import { AnimatedCounter } from '../../components/common/CinematicEffects';
+import { useSectionContent } from '../../context/PageContentContext';
 
 // Load TidyCal script
 const useTidyCal = () => {
