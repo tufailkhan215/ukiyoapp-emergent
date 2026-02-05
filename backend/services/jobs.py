@@ -145,6 +145,14 @@ class JobQueue:
 
 # ================== JOB HANDLERS ==================
 
+# Database reference for job handlers
+_db = None
+
+def set_db_for_handlers(db):
+    """Set database reference for job handlers."""
+    global _db
+    _db = db
+
 @register_job_handler("asset_processing")
 async def handle_asset_processing(payload: dict, tenant_id: str) -> dict:
     """
@@ -156,6 +164,7 @@ async def handle_asset_processing(payload: dict, tenant_id: str) -> dict:
     """
     asset_id = payload.get("asset_id")
     storage_key = payload.get("storage_key")
+    product_id = payload.get("product_id")
     
     logger.info(f"Processing asset: {asset_id}")
     
@@ -166,6 +175,21 @@ async def handle_asset_processing(payload: dict, tenant_id: str) -> dict:
     
     # Simulate processing
     await asyncio.sleep(0.5)
+    
+    # Update asset status to active after processing
+    if _db is not None:
+        from datetime import datetime, timezone
+        await _db.digital_assets.update_one(
+            {"id": asset_id, "tenant_id": tenant_id},
+            {
+                "$set": {
+                    "status": "active",
+                    "processed": True,
+                    "processed_at": datetime.now(timezone.utc).isoformat()
+                }
+            }
+        )
+        logger.info(f"Asset {asset_id} marked as active")
     
     return {
         "asset_id": asset_id,
