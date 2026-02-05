@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { useSectionContent } from '../../context/PageContentContext';
 
 // Different animation variants for each page
 const animationVariants = {
