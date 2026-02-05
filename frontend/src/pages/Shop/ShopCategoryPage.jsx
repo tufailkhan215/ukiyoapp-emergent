@@ -440,7 +440,7 @@ const HeroCourses = ({ category, productCount }) => (
   </section>
 );
 
-const HeroAgents = ({ category }) => (
+const HeroAgents = ({ category, productCount }) => (
   <section className="relative min-h-[70vh] flex items-center overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-b from-emerald-900/10 via-black to-black" />
     
@@ -475,7 +475,7 @@ const HeroAgents = ({ category }) => (
         >
           <Bot className="w-6 h-6 text-white" />
         </motion.div>
-        <span className="text-emerald-400 font-medium">{aiAgents.length} AI Agents</span>
+        <span className="text-emerald-400 font-medium">{productCount || aiAgents.length} AI Agents</span>
       </motion.div>
       
       <motion.h1 
