@@ -437,6 +437,7 @@ export const PageEditor = ({ pageId, onBack }) => {
   const [viewMode, setViewMode] = useState('desktop');
   const [showPreview, setShowPreview] = useState(true);
   const [hasChanges, setHasChanges] = useState(false);
+  const [editMode, setEditMode] = useState(false);
   
   // Load page data
   useEffect(() => {
