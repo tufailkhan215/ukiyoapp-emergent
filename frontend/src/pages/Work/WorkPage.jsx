@@ -472,12 +472,15 @@ const WorkPage = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
-                    className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-colors"
+                    className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-colors cursor-pointer"
+                    onClick={() => { setSelectedBrand(project); setCurrentImageIndex(0); }}
                   >
-                    <img 
+                    <motion.img 
                       src={project.image} 
                       alt={project.name} 
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="absolute inset-0 w-full h-full object-cover"
+                      whileHover={{ scale: 1.08 }}
+                      transition={{ duration: 0.6, ease: [0.25, 0.1, 0, 1] }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
                     
@@ -487,6 +490,15 @@ const WorkPage = () => {
                         {project.category}
                       </span>
                     </div>
+                    
+                    {/* Image Count Badge */}
+                    {project.images && project.images.length > 1 && (
+                      <div className="absolute top-4 right-4">
+                        <span className="px-2 py-1 bg-black/50 backdrop-blur-sm rounded-full text-xs text-white/80">
+                          1/{project.images.length}
+                        </span>
+                      </div>
+                    )}
                     
                     {/* Content */}
                     <div className="absolute bottom-0 left-0 right-0 p-6">
