@@ -8,13 +8,13 @@ const ContactInfo = () => {
       <h3 className="text-2xl font-bold text-white mb-8">Contact Information</h3>
       
       <div className="space-y-6 mb-12">
-        <a href="mailto:hello@ukiyoprod.com" className="flex items-center gap-4 p-4 glass-card rounded-2xl hover:bg-white/[0.05] transition-colors group">
+        <a href="mailto:sales.automateiq@gmail.com" className="flex items-center gap-4 p-4 glass-card rounded-2xl hover:bg-white/[0.05] transition-colors group">
           <div className="w-12 h-12 rounded-full bg-white/[0.05] flex items-center justify-center">
             <Mail className="w-5 h-5 text-white/50" />
           </div>
           <div>
             <p className="text-white/50 text-sm">Email</p>
-            <p className="text-white font-medium group-hover:text-white/70 transition-colors">hello@ukiyoprod.com</p>
+            <p className="text-white font-medium group-hover:text-white/70 transition-colors">sales.automateiq@gmail.com</p>
           </div>
         </a>
         
