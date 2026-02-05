@@ -376,6 +376,30 @@ const ContactPage = () => {
   // Load TidyCal embed script
   useTidyCal();
   
+  // Get CMS content
+  const { fields: heroFields } = useSectionContent('contact', 'hero');
+  const { fields: contactFields } = useSectionContent('contact', 'contact_info');
+  const { fields: bookingFields } = useSectionContent('contact', 'booking');
+  
+  // Content from CMS or defaults
+  const heroContent = {
+    headline: heroFields.headline || 'START YOUR TRANSFORMATION',
+    subheadline: heroFields.subheadline || 'Ready to elevate your brand? Tell us about your project and let\'s create something extraordinary together.',
+  };
+  
+  const contactInfo = {
+    email: contactFields.email || 'hello.ukiyoprod@gmail.com',
+    location: contactFields.location || 'Nevada County, California',
+    hours: contactFields.hours || 'Mon - Fri: 9AM - 6PM PST',
+    responseTime: contactFields.response_time || 'We respond to all inquiries within 24 hours.',
+  };
+  
+  const bookingConfig = {
+    title: bookingFields.title || 'Prefer to Talk?',
+    description: bookingFields.description || 'Schedule a free 30-minute consultation to discuss your project goals.',
+    tidycalPath: bookingFields.tidycal_path || 'salesautomateiq/consultation',
+  };
+  
   const services = [
     { icon: Globe, title: 'Brand Strategy', description: 'Comprehensive brand development from positioning to visual identity.', color: 'from-white to-gray-400' },
     { icon: Zap, title: 'AI Automation', description: 'Custom workflows and AI solutions to scale your operations.', color: 'from-gray-300 to-gray-500' },
