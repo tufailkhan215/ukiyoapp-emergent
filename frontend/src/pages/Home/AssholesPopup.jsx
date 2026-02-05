@@ -33,8 +33,22 @@ const AssholesPopup = () => {
     e.preventDefault();
     if (!email) return;
     setIsSubmitting(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    // Send email notification via mailto
+    const subject = encodeURIComponent('New Community Signup - Ukiyo Productions');
+    const body = encodeURIComponent(
+      `New signup from the "Are You An Asshole?" popup:\n\n` +
+      `Email: ${email}\n\n` +
+      `This person confirmed they are a good human and wants to join the community!`
+    );
+    
+    // Open mailto in background
+    const mailtoLink = document.createElement('a');
+    mailtoLink.href = `mailto:hello.ukiyoprod@gmail.com?subject=${subject}&body=${body}`;
+    mailtoLink.target = '_blank';
+    mailtoLink.click();
+    
+    await new Promise(resolve => setTimeout(resolve, 1000));
     setIsSubmitting(false);
     setStep(3);
     // Auto close after success
