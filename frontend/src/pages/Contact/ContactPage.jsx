@@ -5,6 +5,19 @@ import PageTransition from '../../components/layout/PageTransition';
 import TrustedBySection from '../Home/TrustedBySection';
 import { AnimatedCounter } from '../../components/common/CinematicEffects';
 
+// Load TidyCal script
+const useTidyCal = () => {
+  useEffect(() => {
+    const existingScript = document.querySelector('script[src="https://asset-tidycal.b-cdn.net/js/embed.js"]');
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.src = 'https://asset-tidycal.b-cdn.net/js/embed.js';
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+};
+
 // ================== PARTICLE FIELD BACKGROUND ==================
 const ParticleBackground = () => {
   const canvasRef = useRef(null);
@@ -456,29 +469,36 @@ const ContactPage = () => {
           </div>
         </section>
 
-        {/* PROCESS CTA */}
-        <section className="relative py-16 lg:py-24">
+        {/* TIDYCAL BOOKING SECTION */}
+        <section className="relative py-16 lg:py-24" data-testid="booking-section">
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="max-w-[1000px] mx-auto px-6 lg:px-12 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center p-12 rounded-3xl bg-gradient-to-br from-white/5 to-gray-500/5 border border-white/20"
+              className="text-center mb-8"
             >
               <Calendar className="w-12 h-12 text-white/60 mx-auto mb-6" />
               <h3 className="text-3xl font-bold text-white mb-4">Prefer to Talk?</h3>
               <p className="text-white/50 mb-8 max-w-lg mx-auto">
                 Schedule a free 30-minute consultation to discuss your project goals and how we can help bring your vision to life.
               </p>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-gray-100 transition-colors"
-              >
-                <Calendar className="w-5 h-5" />
-                Schedule a Call
-              </motion.button>
+            </motion.div>
+            
+            {/* TidyCal Embed */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="rounded-2xl overflow-hidden bg-white/[0.02] border border-white/10 p-4"
+              data-testid="tidycal-container"
+            >
+              <div 
+                className="tidycal-embed" 
+                data-path="salesautomateiq/consultation"
+                style={{ minHeight: '600px' }}
+              />
             </motion.div>
           </div>
         </section>
