@@ -294,29 +294,85 @@ const WorkPage = () => {
           </motion.div>
         </section>
 
-        {/* BRANDING */}
+        {/* FEATURED PROJECTS - Brand Activations */}
         <section className="relative py-32 lg:py-40">
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
-              <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Branding)</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Brand <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Activations</span></h2>
-                <p className="text-white/50 leading-relaxed">Branding is key to a standout identity and success. We activate your brand with powerful social media content, strategic partnerships, and engaging articles.</p>
-              </motion.div>
+          <div className="max-w-[1600px] mx-auto px-6 lg:px-12 relative z-10">
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+              <div>
+                <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Our Work)</span>
+                <h2 className="text-4xl md:text-5xl font-bold text-white">Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Projects</span></h2>
+              </div>
               
-              <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="flex justify-end">
-                <Link to="/contact" className="group inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition-colors">
-                  <span>Start Your Project</span>
-                  <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </Link>
-              </motion.div>
-            </div>
+              <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                <Filter className="w-4 h-4 text-white/40 flex-shrink-0" />
+                {['All', 'Brand Partnership', 'Adventure Travel', 'Energy & Lifestyle', 'Fashion & Lifestyle', 'Culinary', 'Hospitality'].map((category) => (
+                  <motion.button 
+                    key={category} 
+                    onClick={() => setProjectFilter(category)} 
+                    whileHover={{ scale: 1.02 }} 
+                    whileTap={{ scale: 0.98 }} 
+                    className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 ${projectFilter === category ? 'bg-white text-black' : 'bg-white/5 text-white/60 border border-white/10 hover:bg-white/10'}`}
+                  >
+                    {category}
+                  </motion.button>
+                ))}
+                {projectFilter !== 'All' && (
+                  <button onClick={() => setProjectFilter('All')} className="p-2 rounded-full bg-white/5 text-white/60 hover:bg-white/10 transition-colors border border-white/10">
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </motion.div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {brandingGallery.map((item, index) => <BrandingItem key={item.title} item={item} index={index} />)}
-            </div>
+            <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <AnimatePresence mode="popLayout">
+                {filteredBrandActivations.map((project, index) => (
+                  <motion.div
+                    key={project.name}
+                    layout
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.4, delay: index * 0.05 }}
+                    className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-colors"
+                  >
+                    <img 
+                      src={project.image} 
+                      alt={project.name} 
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                    
+                    {/* Category Badge */}
+                    <div className="absolute top-4 left-4">
+                      <span className="px-3 py-1.5 bg-white/10 backdrop-blur-sm rounded-full text-xs text-white/80 border border-white/10">
+                        {project.category}
+                      </span>
+                    </div>
+                    
+                    {/* Content */}
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="text-xl font-bold text-white mb-2 leading-tight">{project.name}</h3>
+                      <motion.p 
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        className="text-white/50 text-sm line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      >
+                        {project.description}
+                      </motion.p>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+            
+            {filteredBrandActivations.length === 0 && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-20">
+                <p className="text-white/50 text-lg">No projects found in this category.</p>
+              </motion.div>
+            )}
           </div>
         </section>
 
