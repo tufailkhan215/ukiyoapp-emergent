@@ -159,3 +159,40 @@ async def update_alt_text(
         raise HTTPException(status_code=404, detail="Media not found")
     
     return {"message": "Alt text updated successfully"}
+
+# ================== FILE SERVING ==================
+
+@router.get("/files/{filename}")
+async def serve_media_file(filename: str):
+    """Serve uploaded media files."""
+    file_path = UPLOAD_DIR / filename
+    
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="File not found")
+    
+    return FileResponse(file_path)
+
+# ================== LIBRARY ENDPOINTS ==================
+
+@router.get("/library/stats")
+async def get_media_stats(current_user: dict = Depends(get_current_user)):
+    """Get media library statistics."""
+    total = await db.media.count_documents({})
+    images = await db.media.count_documents({"file_type": "image"})
+    documents = await db.media.count_documents({"file_type": "document"})
+    videos = await db.media.count_documents({"file_type": "video"})
+    
+    # Calculate total storage used
+    pipeline = [{"$group": {"_id": None, "total_size": {"$sum": "$size"}}}]
+    result = await db.media.aggregate(pipeline).to_list(1)
+    total_size = result[0]["total_size"] if result else 0
+    
+    return {
+        "total_files": total,
+        "images": images,
+        "documents": documents,
+        "videos": videos,
+        "total_size_bytes": total_size,
+        "total_size_mb": round(total_size / (1024 * 1024), 2)
+    }
+
