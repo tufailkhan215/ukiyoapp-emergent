@@ -23,6 +23,9 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 - [x] **Responsive Preview** - Desktop, Tablet, Mobile viewport modes
 - [x] **Version History** - Automatic versioning with restore capability
 - [x] **Publish/Draft System** - Control when changes go live
+- [x] **Phase 3: Inline Edit Mode** - Blue "Edit" button toggles inline editing mode
+- [x] **Frontend CMS Integration** - HeroSection, StatsSection now fetch from API
+- [x] **CMS Field Markers** - data-cms-field attributes for editable elements
 - **Pages Available**: Homepage, About, Contact, Services, Gallery
 
 ### ✅ TIDYCAL BOOKING INTEGRATION
