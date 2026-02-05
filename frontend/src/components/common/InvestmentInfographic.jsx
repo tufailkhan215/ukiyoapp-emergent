@@ -4,7 +4,7 @@ import { TrendingDown, TrendingUp, DollarSign, Clock, XCircle, CheckCircle, Skul
 
 const InvestmentInfographic = () => {
   return (
-    <section className="relative py-24 lg:py-32 bg-black overflow-hidden" data-testid="investment-infographic">
+    <section className="relative py-12 lg:py-16 bg-black overflow-hidden" data-testid="investment-infographic">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
@@ -13,79 +13,79 @@ const InvestmentInfographic = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-8"
         >
-          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">
+          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-2">
             (The Hard Truth)
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-2">
             F*CK AROUND
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">
               & FIND OUT
             </span>
           </h2>
-          <p className="text-lg text-white/50 max-w-2xl mx-auto">
+          <p className="text-base text-white/50 max-w-2xl mx-auto">
             The real cost of "saving money" on your brand. 
             <span className="text-white/70 font-medium"> Spoiler: it's expensive.</span>
           </p>
         </motion.div>
         
         {/* Two Columns */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-16">
+        <div className="grid lg:grid-cols-2 gap-4 mb-8">
           {/* Budget Route */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="relative p-8 rounded-3xl bg-gradient-to-br from-red-500/20 to-orange-500/20 border border-red-500/30"
+            className="relative p-5 rounded-2xl bg-gradient-to-br from-red-500/20 to-orange-500/20 border border-red-500/30"
           >
-            <div className="absolute -top-3 -right-3 w-16 h-16 rounded-2xl bg-black flex items-center justify-center text-3xl border border-red-500/30">
+            <div className="absolute -top-2 -right-2 w-12 h-12 rounded-xl bg-black flex items-center justify-center text-2xl border border-red-500/30">
               💀
             </div>
             
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-2 py-0.5 rounded-full bg-black/50 text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
               <TrendingDown className="w-3 h-3" />
               F*ck Around
             </div>
-            <h3 className="text-2xl font-bold text-white mb-2">The "Budget" Route</h3>
+            <h3 className="text-xl font-bold text-white mb-1">The "Budget" Route</h3>
             
-            <div className="flex items-center gap-6 text-sm mb-6">
-              <div className="flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-white/40" />
+            <div className="flex items-center gap-4 text-xs mb-4">
+              <div className="flex items-center gap-1">
+                <DollarSign className="w-3 h-3 text-white/40" />
                 <span className="text-white/70">$500 - $2K</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-white/40" />
+              <div className="flex items-center gap-1">
+                <Clock className="w-3 h-3 text-white/40" />
                 <span className="text-white/70">2 weeks</span>
               </div>
             </div>
             
-            <div className="space-y-3 mb-6">
-              <div className="flex items-start gap-3">
-                <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/50">Generic template that looks like everyone else</span>
+            <div className="space-y-2 mb-4">
+              <div className="flex items-start gap-2">
+                <XCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/50">Generic template that looks like everyone else</span>
               </div>
-              <div className="flex items-start gap-3">
-                <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/50">Developer ghosts you after 3 revisions</span>
+              <div className="flex items-start gap-2">
+                <XCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/50">Developer ghosts you after 3 revisions</span>
               </div>
-              <div className="flex items-start gap-3">
-                <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/50">Site breaks on mobile (discovered by your biggest client)</span>
+              <div className="flex items-start gap-2">
+                <XCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/50">Site breaks on mobile (discovered by your biggest client)</span>
               </div>
-              <div className="flex items-start gap-3">
-                <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/50">SEO? Never heard of her</span>
+              <div className="flex items-start gap-2">
+                <XCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/50">SEO? Never heard of her</span>
               </div>
-              <div className="flex items-start gap-3">
-                <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/50">You rebuild it in 6 months anyway</span>
+              <div className="flex items-start gap-2">
+                <XCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/50">You rebuild it in 6 months anyway</span>
               </div>
             </div>
             
-            <div className="p-4 rounded-xl bg-black/30 border border-red-500/30">
-              <div className="text-xs text-white/40 uppercase tracking-wider mb-1">True Cost</div>
-              <div className="text-lg font-bold text-red-400">$15K+ (time wasted, lost clients, rebuild)</div>
+            <div className="p-3 rounded-lg bg-black/30 border border-red-500/30">
+              <div className="text-[10px] text-white/40 uppercase tracking-wider mb-0.5">True Cost</div>
+              <div className="text-base font-bold text-red-400">$15K+ (time wasted, lost clients, rebuild)</div>
             </div>
           </motion.div>
           
@@ -95,55 +95,55 @@ const InvestmentInfographic = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="relative p-8 rounded-3xl bg-gradient-to-br from-emerald-500/20 to-green-500/20 border border-emerald-500/30"
+            className="relative p-5 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-green-500/20 border border-emerald-500/30"
           >
-            <div className="absolute -top-3 -right-3 w-16 h-16 rounded-2xl bg-black flex items-center justify-center text-3xl border border-emerald-500/30">
+            <div className="absolute -top-2 -right-2 w-12 h-12 rounded-xl bg-black flex items-center justify-center text-2xl border border-emerald-500/30">
               🏆
             </div>
             
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-2 py-0.5 rounded-full bg-black/50 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3">
               <TrendingUp className="w-3 h-3" />
               Do It Right
             </div>
-            <h3 className="text-2xl font-bold text-white mb-2">The "Investment" Route</h3>
+            <h3 className="text-xl font-bold text-white mb-1">The "Investment" Route</h3>
             
-            <div className="flex items-center gap-6 text-sm mb-6">
-              <div className="flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-white/40" />
+            <div className="flex items-center gap-4 text-xs mb-4">
+              <div className="flex items-center gap-1">
+                <DollarSign className="w-3 h-3 text-white/40" />
                 <span className="text-white/70">$5K - $25K+</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-white/40" />
+              <div className="flex items-center gap-1">
+                <Clock className="w-3 h-3 text-white/40" />
                 <span className="text-white/70">4-8 weeks</span>
               </div>
             </div>
             
-            <div className="space-y-3 mb-6">
-              <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/70">Custom design that makes competitors jealous</span>
+            <div className="space-y-2 mb-4">
+              <div className="flex items-start gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/70">Custom design that makes competitors jealous</span>
               </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/70">Actually converts visitors into customers</span>
+              <div className="flex items-start gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/70">Actually converts visitors into customers</span>
               </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/70">Works flawlessly on every device</span>
+              <div className="flex items-start gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/70">Works flawlessly on every device</span>
               </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/70">SEO optimized from day one</span>
+              <div className="flex items-start gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/70">SEO optimized from day one</span>
               </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-white/70">Scales with your business for years</span>
+              <div className="flex items-start gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-white/70">Scales with your business for years</span>
               </div>
             </div>
             
-            <div className="p-4 rounded-xl bg-black/30 border border-emerald-500/30">
-              <div className="text-xs text-white/40 uppercase tracking-wider mb-1">Return</div>
-              <div className="text-lg font-bold text-emerald-400">ROI: 300-1000% in first year</div>
+            <div className="p-3 rounded-lg bg-black/30 border border-emerald-500/30">
+              <div className="text-[10px] text-white/40 uppercase tracking-wider mb-0.5">Return</div>
+              <div className="text-base font-bold text-emerald-400">ROI: 300-1000% in first year</div>
             </div>
           </motion.div>
         </div>
