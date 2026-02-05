@@ -698,7 +698,25 @@ export const PageEditor = ({ pageId, onBack }) => {
             <LivePreview 
               pageId={pageId} 
               sections={page.sections} 
-              viewMode={viewMode} 
+              viewMode={viewMode}
+              editMode={editMode}
+              onFieldUpdate={(sectionId, fieldId, value) => {
+                // Update the section field when inline edit happens
+                setPage(prev => ({
+                  ...prev,
+                  sections: prev.sections.map(s => 
+                    s.id === sectionId 
+                      ? {
+                          ...s,
+                          fields: s.fields.map(f => 
+                            f.id === fieldId ? { ...f, value } : f
+                          )
+                        }
+                      : s
+                  ),
+                }));
+                setHasChanges(true);
+              }}
             />
           </div>
         )}
