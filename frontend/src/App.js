@@ -73,10 +73,10 @@ function App() {
               <Route path="/shop/:categorySlug/:productSlug" element={<ProductDetailPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
+              {/* Admin Dashboard */}
+              <Route path="/admin/*" element={<AdminDashboard />} />
             </Routes>
-          </AnimatePresence>
-          <Footer />
-        </SmoothScroll>
+        </Layout>
       </BrowserRouter>
     </div>
   );
