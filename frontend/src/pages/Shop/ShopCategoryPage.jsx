@@ -586,7 +586,46 @@ const HeroSections = ({ category }) => {
 
 const ShopCategoryPage = () => {
   const { categorySlug } = useParams();
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [usingBackend, setUsingBackend] = useState(false);
+  
   const category = shopCategories.find(c => c.slug === categorySlug);
+  
+  // Fetch products from backend or use mock data
+  useEffect(() => {
+    const fetchProducts = async () => {
+      setLoading(true);
+      
+      // Try to fetch from backend first
+      const backendProducts = await shopAPI.fetchProducts(categorySlug);
+      
+      if (backendProducts && backendProducts.length > 0) {
+        setProducts(backendProducts);
+        setUsingBackend(true);
+      } else {
+        // Fallback to mock data
+        const mockProducts = getMockProducts(categorySlug);
+        setProducts(mockProducts);
+        setUsingBackend(false);
+      }
+      
+      setLoading(false);
+    };
+    
+    fetchProducts();
+  }, [categorySlug]);
+  
+  // Get mock products based on category
+  const getMockProducts = (slug) => {
+    switch(slug) {
+      case 'automation-templates': return automationTemplates;
+      case 'courses': return courses;
+      case 'ai-agents': return aiAgents;
+      case 'shopify-sections': return getAllShopifySections();
+      default: return [];
+    }
+  };
   
   if (!category) {
     return (
@@ -601,23 +640,12 @@ const ShopCategoryPage = () => {
     );
   }
   
-  // Get products and hero based on category
-  const getProducts = () => {
-    switch(categorySlug) {
-      case 'automation-templates': return automationTemplates;
-      case 'courses': return courses;
-      case 'ai-agents': return aiAgents;
-      case 'shopify-sections': return getAllShopifySections();
-      default: return [];
-    }
-  };
-  
   const getHero = () => {
     switch(categorySlug) {
-      case 'automation-templates': return <HeroAutomation category={category} />;
-      case 'courses': return <HeroCourses category={category} />;
-      case 'ai-agents': return <HeroAgents category={category} />;
-      case 'shopify-sections': return <HeroSections category={category} />;
+      case 'automation-templates': return <HeroAutomation category={category} productCount={products.length} />;
+      case 'courses': return <HeroCourses category={category} productCount={products.length} />;
+      case 'ai-agents': return <HeroAgents category={category} productCount={products.length} />;
+      case 'shopify-sections': return <HeroSections category={category} productCount={products.length} />;
       default: return null;
     }
   };
@@ -642,7 +670,6 @@ const ShopCategoryPage = () => {
     }
   };
   
-  const products = getProducts();
   const gridClass = categorySlug === 'shopify-sections' ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4' : 'md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
   
   return (
@@ -660,7 +687,10 @@ const ShopCategoryPage = () => {
             <div className="flex items-center justify-between mb-12">
               <div>
                 <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-2">(Browse)</span>
-                <h2 className="text-2xl font-bold text-white">{products.length} Products Available</h2>
+                <h2 className="text-2xl font-bold text-white">
+                  {loading ? 'Loading...' : `${products.length} Products Available`}
+                  {usingBackend && <span className="ml-2 text-xs text-emerald-400 font-normal">(Live)</span>}
+                </h2>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-white/40 text-sm">Sort by:</span>
@@ -673,9 +703,15 @@ const ShopCategoryPage = () => {
               </div>
             </div>
             
-            <div className={`grid ${gridClass}`}>
-              {products.map((item, index) => getProductCard(item, index))}
-            </div>
+            {loading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+              </div>
+            ) : (
+              <div className={`grid ${gridClass}`}>
+                {products.map((item, index) => getProductCard(item, index))}
+              </div>
+            )}
           </div>
         </section>
         
