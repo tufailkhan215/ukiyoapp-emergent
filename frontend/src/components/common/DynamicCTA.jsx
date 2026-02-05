@@ -219,20 +219,33 @@ const Lines = () => (
 
 const DynamicCTA = ({ 
   variant = 'home',
-  title = "Let's create something great",
-  subtitle = "Ready to transform your brand?",
-  buttonText = "Book Free Consultation",
-  buttonLink = "https://tidycal.com/salesautomateiq"
+  title: propTitle,
+  subtitle: propSubtitle,
+  buttonText: propButtonText,
+  buttonLink: propButtonLink
 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
   const config = animationVariants[variant] || animationVariants.home;
+  
+  // Get CMS content
+  const { fields, enabled } = useSectionContent('home', 'cta');
+  
+  // Use CMS content or props or defaults
+  const title = propTitle || fields.title || "Let's create something great";
+  const subtitle = propSubtitle || fields.subtitle || "Ready to transform your brand?";
+  const buttonText = propButtonText || fields.button_text || "Book Free Consultation";
+  const buttonLink = propButtonLink || fields.button_link || "https://tidycal.com/salesautomateiq";
+  
+  // If section disabled, don't render
+  if (enabled === false) return null;
 
   return (
     <section 
       ref={ref}
       className="relative py-32 lg:py-48 bg-black overflow-hidden"
       data-testid="dynamic-cta"
+      data-cms-section="cta"
     >
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       
