@@ -7,6 +7,7 @@ import {
   BarChart3, LogOut, Menu, X, ChevronRight, User, Package
 } from 'lucide-react';
 import { DigitalProductsList, DigitalProductDetail } from './DigitalProductsPage';
+import { BlogPostsList, BlogPostEditor } from './BlogPostsPage';
 
 // Admin Context for auth state
 const AdminContext = React.createContext(null);
