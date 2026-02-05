@@ -70,8 +70,10 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 │   ├── common/
 │   │   ├── DynamicCTA.jsx
 │   │   ├── ServiceInfographics.jsx
-│   │   ├── CinematicEffects.jsx      # NEW: AnimatedCounter, FloatingOrbs
-│   │   └── InteractiveTechStack.jsx  # NEW: Clickable tech badges with modal
+│   │   ├── CinematicEffects.jsx      # AnimatedCounter, FloatingOrbs
+│   │   ├── InteractiveTechStack.jsx  # Clickable tech badges with modal
+│   │   ├── InvestmentInfographic.jsx # NEW: "F*ck Around & Find Out" cost comparison
+│   │   └── BeforeAfterSlider.jsx     # NEW: Interactive before/after image comparison
 │   ├── layout/
 │   │   ├── Navbar.jsx            # Mobile dropdowns
 │   │   └── Footer.jsx            # z-50, conditional CTA
