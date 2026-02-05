@@ -29,7 +29,7 @@ app = FastAPI(
 api_router = APIRouter(prefix="/api")
 
 # Import and initialize route modules
-from routes import auth, blog, seo, media, analytics, digital_products, case_studies
+from routes import auth, blog, seo, media, analytics, digital_products, case_studies, pages
 
 # Initialize database in route modules
 auth.init_db(db)
@@ -48,6 +48,7 @@ api_router.include_router(media.router)
 api_router.include_router(analytics.router)
 api_router.include_router(digital_products.router)
 api_router.include_router(case_studies.router)
+api_router.include_router(pages.router)
 
 # Health check endpoint
 @api_router.get("/")
