@@ -1,5 +1,6 @@
 # Media upload and management routes
-from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form
+from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form, Query
+from fastapi.responses import FileResponse
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from datetime import datetime, timezone
 from typing import List, Optional
@@ -7,9 +8,12 @@ import os
 import uuid
 import aiofiles
 from pathlib import Path
+import logging
 
 from models.schemas import Media, MediaCreate
 from utils.auth import get_current_user
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/media", tags=["Media"])
 
