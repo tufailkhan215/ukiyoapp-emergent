@@ -395,7 +395,7 @@ export const PainPointsSection = ({ painPoints, variant = 'gradient' }) => {
   const CardComponent = variant === 'glassmorphism' ? PainCardGlass : variant === 'minimal' ? PainCardMinimal : PainCardGradient;
   
   return (
-    <section className="relative py-24 lg:py-32 bg-black overflow-hidden">
+    <section className="relative py-12 lg:py-16 bg-black overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(239,68,68,0.05),transparent_50%)]" />
       
@@ -404,16 +404,16 @@ export const PainPointsSection = ({ painPoints, variant = 'gradient' }) => {
           initial={{ opacity: 0, y: 30 }} 
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-8"
         >
-          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(The Challenge)</span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-2">(The Challenge)</span>
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-2">
             Problems We <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">Solve</span>
           </h2>
-          <p className="text-white/40 max-w-lg mx-auto">These common pain points are holding businesses back. We fix them.</p>
+          <p className="text-white/40 max-w-lg mx-auto text-sm">These common pain points are holding businesses back. We fix them.</p>
         </motion.div>
         
-        <div className={`grid ${variant === 'minimal' ? 'md:grid-cols-3 gap-12' : 'md:grid-cols-3 gap-6'}`}>
+        <div className={`grid ${variant === 'minimal' ? 'md:grid-cols-3 gap-8' : 'md:grid-cols-3 gap-4'}`}>
           <CardComponent point={painPoints[0]} index={0} />
           {painPoints[1] && <CardComponent point={painPoints[1]} index={1} />}
           {painPoints[2] && <CardComponent point={painPoints[2]} index={2} />}
@@ -429,7 +429,7 @@ export const SolutionsSection = ({ solutions, variant = 'gradient' }) => {
   const CardComponent = variant === 'glassmorphism' ? SolutionCardGlass : variant === 'minimal' ? SolutionCardMinimal : SolutionCardGradient;
   
   return (
-    <section className="relative py-24 lg:py-32 bg-black overflow-hidden">
+    <section className="relative py-12 lg:py-16 bg-black overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(16,185,129,0.05),transparent_50%)]" />
       
@@ -438,16 +438,16 @@ export const SolutionsSection = ({ solutions, variant = 'gradient' }) => {
           initial={{ opacity: 0, y: 30 }} 
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-8"
         >
-          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(The Solution)</span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+          <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-2">(The Solution)</span>
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-2">
             How We <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">Deliver</span>
           </h2>
-          <p className="text-white/40 max-w-lg mx-auto">Proven strategies that get real results for your business.</p>
+          <p className="text-white/40 max-w-lg mx-auto text-sm">Proven strategies that get real results for your business.</p>
         </motion.div>
         
-        <div className={`grid ${variant === 'minimal' ? 'md:grid-cols-3 gap-12' : 'md:grid-cols-3 gap-6'}`}>
+        <div className={`grid ${variant === 'minimal' ? 'md:grid-cols-3 gap-8' : 'md:grid-cols-3 gap-4'}`}>
           <CardComponent solution={solutions[0]} index={0} />
           {solutions[1] && <CardComponent solution={solutions[1]} index={1} />}
           {solutions[2] && <CardComponent solution={solutions[2]} index={2} />}
