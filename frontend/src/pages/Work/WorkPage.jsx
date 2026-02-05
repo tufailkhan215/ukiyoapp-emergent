@@ -1,12 +1,139 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Filter, X } from 'lucide-react';
+import { ArrowUpRight, Filter, X, ChevronLeft, ChevronRight, Heart, Share2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageTransition from '../../components/layout/PageTransition';
 import TrustedBySection from '../Home/TrustedBySection';
 import WorkInfographics from './WorkInfographics';
 import DynamicCTA from '../../components/common/DynamicCTA';
 import { caseStudiesAPI } from '../../services/caseStudiesAPI';
+
+// ================== BRAND LIGHTBOX MODAL ==================
+const BrandLightbox = ({ brand, onClose, currentIndex, setCurrentIndex }) => {
+  const images = brand.images && brand.images.length > 0 ? brand.images : [brand.image];
+  
+  const next = () => setCurrentIndex((prev) => (prev + 1) % images.length);
+  const prev = () => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') next();
+      if (e.key === 'ArrowLeft') prev();
+    };
+    window.addEventListener('keydown', handleKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = 'auto';
+    };
+  }, []);
+  
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex"
+      onClick={onClose}
+    >
+      {/* Close Button */}
+      <motion.button
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        onClick={onClose}
+        className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10"
+      >
+        <X className="w-6 h-6 text-white" />
+      </motion.button>
+      
+      {/* Navigation Arrows */}
+      {images.length > 1 && (
+        <>
+          <motion.button
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
+            onClick={(e) => { e.stopPropagation(); prev(); }}
+            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 p-3 md:p-4 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10"
+          >
+            <ChevronLeft className="w-6 h-6 md:w-8 md:h-8 text-white" />
+          </motion.button>
+          
+          <motion.button
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
+            onClick={(e) => { e.stopPropagation(); next(); }}
+            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 p-3 md:p-4 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10"
+          >
+            <ChevronRight className="w-6 h-6 md:w-8 md:h-8 text-white" />
+          </motion.button>
+        </>
+      )}
+      
+      {/* Main Content */}
+      <div className="flex flex-col lg:flex-row w-full h-full items-center justify-center p-4 lg:p-12 gap-8" onClick={(e) => e.stopPropagation()}>
+        {/* Image */}
+        <div className="flex-1 flex items-center justify-center max-w-4xl">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={currentIndex}
+              src={images[currentIndex]}
+              alt={brand.name}
+              initial={{ opacity: 0, scale: 0.9, x: 100 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              exit={{ opacity: 0, scale: 0.9, x: -100 }}
+              transition={{ duration: 0.4, ease: [0.25, 0.1, 0, 1] }}
+              className="max-w-full max-h-[70vh] lg:max-h-[80vh] object-contain rounded-2xl"
+            />
+          </AnimatePresence>
+        </div>
+        
+        {/* Info Panel */}
+        <motion.div 
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.3 }}
+          className="lg:w-80 flex-shrink-0"
+        >
+          <span className="inline-block px-3 py-1 bg-white/10 rounded-full text-xs text-white/70 uppercase tracking-wider mb-4">
+            {brand.category}
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{brand.name}</h2>
+          <p className="text-white/50 leading-relaxed mb-6">{brand.description}</p>
+          
+          {/* Image Counter */}
+          {images.length > 1 && (
+            <div className="flex items-center gap-2 mb-6">
+              {images.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrentIndex(i)}
+                  className={`h-1 rounded-full transition-all duration-300 ${i === currentIndex ? 'bg-white w-8' : 'bg-white/30 w-4 hover:bg-white/50'}`}
+                />
+              ))}
+            </div>
+          )}
+          
+          {/* Actions */}
+          <div className="flex gap-3">
+            <button className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-white/70 hover:bg-white/20 transition-colors">
+              <Heart className="w-4 h-4" />
+              <span>Save</span>
+            </button>
+            <button className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-white/70 hover:bg-white/20 transition-colors">
+              <Share2 className="w-4 h-4" />
+              <span>Share</span>
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+};
 
 // Marble Canvas Background
 const MarbleCanvas = () => {
