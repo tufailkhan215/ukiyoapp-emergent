@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Quote, Star, CheckCircle, Award } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
 import { getCaseStudyBySlug } from '../../data/caseStudiesData';
+import { caseStudiesAPI } from '../../services/caseStudiesAPI';
 import BeforeAfterSlider from '../../components/common/BeforeAfterSlider';
 
 // Separate component to avoid nested map issue with babel plugin
@@ -30,7 +31,46 @@ const ServiceCard = ({ service }) => {
 
 const CaseStudyDetailPage = () => {
   const { caseStudyId } = useParams();
-  const caseStudy = getCaseStudyBySlug(caseStudyId);
+  const [caseStudy, setCaseStudy] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [isFromBackend, setIsFromBackend] = useState(false);
+  
+  useEffect(() => {
+    const fetchCaseStudy = async () => {
+      try {
+        // Try fetching from backend API first
+        const backendData = await caseStudiesAPI.getCaseStudy(caseStudyId);
+        if (backendData) {
+          setCaseStudy(caseStudiesAPI.transformCaseStudy(backendData));
+          setIsFromBackend(true);
+        } else {
+          // Fallback to mock data
+          const mockData = getCaseStudyBySlug(caseStudyId);
+          setCaseStudy(mockData);
+          setIsFromBackend(false);
+        }
+      } catch (err) {
+        console.log('Backend unavailable, using mock data');
+        // Fallback to mock data
+        const mockData = getCaseStudyBySlug(caseStudyId);
+        setCaseStudy(mockData);
+        setIsFromBackend(false);
+      }
+      setLoading(false);
+    };
+    
+    fetchCaseStudy();
+  }, [caseStudyId]);
+  
+  if (loading) {
+    return (
+      <PageTransition>
+        <main className="bg-black min-h-screen flex items-center justify-center">
+          <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+        </main>
+      </PageTransition>
+    );
+  }
   
   if (!caseStudy) {
     return (
