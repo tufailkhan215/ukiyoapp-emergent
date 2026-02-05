@@ -13,7 +13,18 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 
 ## Current State (Updated: Feb 2026)
 
-### ✅ CASE STUDIES CMS COMPLETE (NEW)
+### ✅ TIDYCAL BOOKING INTEGRATION (NEW)
+- [x] **Embedded TidyCal Calendar** - Booking calendar on Contact page
+- [x] **Script Loading** - Async script loader for TidyCal embed
+- [x] **Styled Container** - Dark themed container matching site aesthetic
+
+### ✅ COMPACT LAYOUT IMPROVEMENTS (NEW)
+- [x] **ServiceInfographics Compacted** - Reduced padding from py-24 to py-12
+- [x] **InvestmentInfographic Compacted** - Reduced all section padding and margins
+- [x] **Card Components Resized** - Smaller icons, text, and padding throughout
+- [x] **Improved Visual Density** - Sections no longer take up excessive vertical space
+
+### ✅ CASE STUDIES CMS COMPLETE
 
 #### Backend System
 - [x] **Case Studies API** - Full CRUD with public/private endpoints
@@ -227,7 +238,8 @@ Brand Strategy (3), AI Automations (3), Brand Identity (1), Digital Experience (
 - travel-experiences
 
 ## P0: Next Priority Tasks
-1. **Connect Public Blog to Backend** - `/blog` and `/blog/:slug` pages need to fetch from backend API instead of mock data
+1. **Case Study Layout Fix** - Service sections need side-by-side image/text layout per user feedback
+2. **Connect Public Blog to Backend** - `/blog` and `/blog/:slug` pages need to fetch from backend API instead of mock data
 
 ## P1: Future Tasks
 1. **Stripe Payment Integration** - Connect to digital products for automated fulfillment
