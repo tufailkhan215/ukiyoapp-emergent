@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useSectionContent } from '../../context/PageContentContext';
 
 const AnimatedCounter = ({ value, prefix, suffix, isInView }) => {
   const [count, setCount] = useState(0);
@@ -27,6 +28,16 @@ const AnimatedCounter = ({ value, prefix, suffix, isInView }) => {
   return <span className="tabular-nums">{prefix}{count}{suffix}</span>;
 };
 
+// Parse stat value like "$50M+" into { value: 50, prefix: "$", suffix: "M+" }
+const parseStatValue = (str) => {
+  if (!str) return { value: 0, prefix: '', suffix: '' };
+  const match = str.match(/^([^0-9]*)(\d+)(.*)$/);
+  if (match) {
+    return { prefix: match[1], value: parseInt(match[2], 10), suffix: match[3] };
+  }
+  return { value: 0, prefix: '', suffix: str };
+};
+
 const StatCard = ({ value, prefix, suffix, label, desc, num, isInView }) => (
   <motion.div
     initial={{ opacity: 0, y: 50 }}
@@ -38,10 +49,10 @@ const StatCard = ({ value, prefix, suffix, label, desc, num, isInView }) => (
       <span className="absolute top-4 right-4 text-5xl font-bold text-white/[0.02] group-hover:text-white/[0.05] transition-colors duration-700">{num}</span>
 
       <div className="relative z-10">
-        <div className="text-4xl lg:text-5xl font-bold text-white mb-3">
+        <div className="text-4xl lg:text-5xl font-bold text-white mb-3" data-cms-field={`stat${num}_value`}>
           <AnimatedCounter value={value} prefix={prefix} suffix={suffix} isInView={isInView} />
         </div>
-        <h3 className="text-base font-semibold text-white mb-1">{label}</h3>
+        <h3 className="text-base font-semibold text-white mb-1" data-cms-field={`stat${num}_label`}>{label}</h3>
         <p className="text-sm text-white/40">{desc}</p>
       </div>
     </div>
@@ -51,6 +62,18 @@ const StatCard = ({ value, prefix, suffix, label, desc, num, isInView }) => (
 const StatsSection = () => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-20%' });
+  
+  // Get CMS content
+  const { fields, enabled } = useSectionContent('home', 'stats');
+  
+  // Parse CMS values or use defaults
+  const stat1 = parseStatValue(fields.stat1_value || '$50M+');
+  const stat2 = parseStatValue(fields.stat2_value || '150+');
+  const stat3 = parseStatValue(fields.stat3_value || '98%');
+  const stat4 = parseStatValue(fields.stat4_value || '24hr');
+  
+  // If section is disabled, don't render
+  if (enabled === false) return null;
 
   return (
     <section ref={sectionRef} className="relative py-28 lg:py-40 bg-black overflow-hidden" data-testid="stats-section">
