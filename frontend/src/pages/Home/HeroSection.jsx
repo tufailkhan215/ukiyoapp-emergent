@@ -20,9 +20,6 @@ const HeroSection = () => {
     secondaryCtaText: fields.secondary_cta_text || 'View Our Work',
     secondaryCtaLink: fields.secondary_cta_link || '/work',
   };
-  
-  // If section is disabled in CMS, don't render
-  if (enabled === false) return null;
 
   useEffect(() => {
     const canvas = canvasRef.current;
