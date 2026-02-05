@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Check, Download, Zap, Users, ArrowRight, Workflow, GraduationCap, Bot, Layout, Star, Shield, Headphones, Sparkles, ChevronDown } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
 import { membershipPlans, shopCategories, getTotalLibraryItems, automationTemplates, courses, aiAgents } from '../../data/membershipData';
+import { TrustIndicators, TestimonialCarousel, SocialProofBanner } from '../../components/common/SocialProof';
 
 // Enhanced Product Card with micro-interactions
 const ProductCard = ({ item, showFree, index }) => {
