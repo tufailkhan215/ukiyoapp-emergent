@@ -6,6 +6,28 @@ import PageTransition from '../../components/layout/PageTransition';
 import { getCaseStudyBySlug } from '../../data/caseStudiesData';
 import BeforeAfterSlider from '../../components/common/BeforeAfterSlider';
 
+// Separate component to avoid nested map issue with babel plugin
+const ServiceCard = ({ service }) => {
+  const features = service.features || [];
+  return (
+    <div className="group">
+      <div className="aspect-video rounded-2xl overflow-hidden mb-6">
+        <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+      </div>
+      <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
+      <p className="text-white/50 text-sm mb-4">{service.description}</p>
+      <ul className="space-y-2">
+        {features.map((f, j) => (
+          <li key={j} className="flex items-start gap-2 text-sm">
+            <CheckCircle className="w-4 h-4 text-emerald-400 mt-0.5" />
+            <span className="text-white/60">{f}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
 const CaseStudyDetailPage = () => {
   const { caseStudyId } = useParams();
   const caseStudy = getCaseStudyBySlug(caseStudyId);
