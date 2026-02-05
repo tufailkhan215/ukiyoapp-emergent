@@ -176,12 +176,11 @@ const HeroSection = () => {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[9rem] font-bold leading-[0.9] tracking-tight"
+            data-cms-field="headline"
           >
-            <span className="text-white">We Create</span>
+            <span className="text-white">{content.headline}</span>
             <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-600">Exceptional</span>
-            <br />
-            <span className="text-white">Brand Experiences</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-600">{content.subheadline}</span>
           </motion.h1>
         </div>
 
@@ -190,9 +189,9 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.8 }}
           className="text-base md:text-lg lg:text-xl text-white/50 max-w-2xl mx-auto mb-12 leading-relaxed font-light"
+          data-cms-field="description"
         >
-          Through strategy, creativity, and cutting-edge automation—delivering
-          impactful results that transform businesses.
+          {content.description}
         </motion.p>
 
         <motion.div
@@ -201,28 +200,30 @@ const HeroSection = () => {
           transition={{ duration: 1, delay: 1 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <Link to="/contact">
+          <Link to={content.ctaLink}>
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="group relative px-8 py-4 bg-white text-black rounded-full font-semibold text-base overflow-hidden"
               data-testid="hero-cta-primary"
+              data-cms-field="cta_text"
             >
               <span className="relative z-10 flex items-center gap-2">
-                Book Discovery Call
+                {content.ctaText}
                 <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </span>
             </motion.button>
           </Link>
-          <Link to="/work">
+          <Link to={content.secondaryCtaLink}>
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="group px-8 py-4 border border-white/20 text-white rounded-full font-semibold text-base hover:bg-white/5 transition-all"
               data-testid="hero-cta-secondary"
+              data-cms-field="secondary_cta_text"
             >
               <span className="flex items-center gap-2">
-                View Case Studies
+                {content.secondaryCtaText}
                 <ArrowUpRight className="w-5 h-5" />
               </span>
             </motion.button>
