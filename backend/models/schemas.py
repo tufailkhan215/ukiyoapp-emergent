@@ -204,3 +204,103 @@ class SiteSettingsUpdate(BaseModel):
     address: Optional[str] = None
     social_links: Optional[dict] = None
     google_analytics_id: Optional[str] = None
+
+# ================== CASE STUDY MODELS ==================
+class CaseStudyServiceItem(BaseModel):
+    title: str
+    description: str = ""
+    features: List[str] = []
+    image: Optional[str] = None
+
+class CaseStudyStatItem(BaseModel):
+    value: str
+    label: str
+    desc: str = ""
+
+class CaseStudyTestimonial(BaseModel):
+    quote: str
+    author: str
+    role: str = ""
+    company: str = ""
+    image: Optional[str] = None
+
+class CaseStudyOverview(BaseModel):
+    challenge: str = ""
+    solution: str = ""
+    results: str = ""
+
+class CaseStudyBase(BaseModel):
+    client: str
+    title: str
+    slug: str
+    subtitle: str = ""
+    category: str = ""
+    industry: str = ""
+    hero_image: Optional[str] = None
+    thumbnail_image: Optional[str] = None
+    gallery_images: List[str] = []
+    featured: bool = False
+    overview: Optional[CaseStudyOverview] = None
+    expectations: List[str] = []
+    outcomes: List[str] = []
+    services: List[CaseStudyServiceItem] = []
+    stats: List[CaseStudyStatItem] = []
+    testimonial: Optional[CaseStudyTestimonial] = None
+    related_case_studies: List[str] = []
+    status: str = "draft"  # draft, published
+
+class CaseStudyCreate(CaseStudyBase):
+    pass
+
+class CaseStudyUpdate(BaseModel):
+    client: Optional[str] = None
+    title: Optional[str] = None
+    slug: Optional[str] = None
+    subtitle: Optional[str] = None
+    category: Optional[str] = None
+    industry: Optional[str] = None
+    hero_image: Optional[str] = None
+    thumbnail_image: Optional[str] = None
+    gallery_images: Optional[List[str]] = None
+    featured: Optional[bool] = None
+    overview: Optional[CaseStudyOverview] = None
+    expectations: Optional[List[str]] = None
+    outcomes: Optional[List[str]] = None
+    services: Optional[List[CaseStudyServiceItem]] = None
+    stats: Optional[List[CaseStudyStatItem]] = None
+    testimonial: Optional[CaseStudyTestimonial] = None
+    related_case_studies: Optional[List[str]] = None
+    status: Optional[str] = None
+
+class CaseStudy(CaseStudyBase):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=generate_uuid)
+    created_at: datetime = Field(default_factory=utc_now)
+    updated_at: datetime = Field(default_factory=utc_now)
+    published_at: Optional[datetime] = None
+    views: int = 0
+
+# ================== BRAND ACTIVATION MODELS ==================
+class BrandActivationBase(BaseModel):
+    name: str
+    category: str = ""
+    image: Optional[str] = None
+    description: str = ""
+    section: str = "brand_showcase"  # brand_showcase or travel_experience
+    order: int = 0
+
+class BrandActivationCreate(BrandActivationBase):
+    pass
+
+class BrandActivationUpdate(BaseModel):
+    name: Optional[str] = None
+    category: Optional[str] = None
+    image: Optional[str] = None
+    description: Optional[str] = None
+    section: Optional[str] = None
+    order: Optional[int] = None
+
+class BrandActivation(BrandActivationBase):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=generate_uuid)
+    created_at: datetime = Field(default_factory=utc_now)
