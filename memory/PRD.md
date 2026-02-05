@@ -213,7 +213,8 @@ Brand Strategy (3), AI Automations (3), Brand Identity (1), Digital Experience (
 5. Site-wide animation polish review
 
 ## Test Reports
-- `/app/test_reports/iteration_20.json` - Social Proof, Before/After sliders, Testimonials (100% - 8 tests) + Babel plugin fix ✨ NEW
+- `/app/test_reports/iteration_21.json` - Digital Products Backend & Admin UI (100% - 16 backend tests, all UI flows) ✨ NEW
+- `/app/test_reports/iteration_20.json` - Social Proof, Before/After sliders, Testimonials (100% - 8 tests) + Babel plugin fix
 - `/app/test_reports/iteration_19.json` - Product Infographics & Benefits Tab (100% - 16 tests)
 - `/app/test_reports/iteration_18.json` - Grayscale theming & Investment Infographic (100% - 13 tests)
 - `/app/test_reports/iteration_17.json` - Cinematic effects & interactive features (100% - 18 tests)
@@ -223,6 +224,8 @@ Brand Strategy (3), AI Automations (3), Brand Identity (1), Digital Experience (
 - `/app/test_reports/iteration_13.json` - Footer fixes (100% - 11 tests)
 
 ## Important Notes
-- **ALL DATA IS MOCKED** - No backend exists yet
+- **Backend Implemented** - FastAPI + MongoDB with Digital Products system
+- **Public Frontend Data Still MOCKED** - Blog, shop pages use local JS files
 - Preview URL: https://ukiyo-digistorage.preview.emergentagent.com
-- All content is hardcoded in local JS files in `/app/frontend/src/data/`
+- Admin CMS: https://ukiyo-digistorage.preview.emergentagent.com/admin
+- Admin Login: admin@ukiyoprod.com / ukiyo2024!
