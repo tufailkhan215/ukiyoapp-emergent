@@ -313,7 +313,7 @@ const GalleryPage = () => {
               </h1>
               
               <p className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto">
-                A curated collection of brand partnerships and collaborations we have had the privilege to bring to life.
+                {brandActivationsData.heroDescription || 'A curated collection of brand partnerships and collaborations we have had the privilege to bring to life.'}
               </p>
             </motion.div>
           </div>
