@@ -78,7 +78,8 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 │   │   ├── CinematicEffects.jsx      # AnimatedCounter, FloatingOrbs
 │   │   ├── InteractiveTechStack.jsx  # Clickable tech badges with modal
 │   │   ├── InvestmentInfographic.jsx # NEW: "F*ck Around & Find Out" cost comparison
-│   │   └── BeforeAfterSlider.jsx     # NEW: Interactive before/after image comparison
+│   │   ├── BeforeAfterSlider.jsx     # Interactive before/after image comparison
+│   │   └── SocialProof.jsx           # NEW: LiveDownloadCounter, TestimonialCarousel, TrustIndicators
 │   ├── layout/
 │   │   ├── Navbar.jsx            # Mobile dropdowns
 │   │   └── Footer.jsx            # z-50, conditional CTA
