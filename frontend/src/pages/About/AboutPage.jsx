@@ -142,6 +142,9 @@ const ProcessStep = ({ number, title, description, icon: Icon, isLast }) => (
 const TeamMember = ({ member, index }) => {
   const [isHovered, setIsHovered] = useState(false);
   
+  // Get initials from name
+  const initials = member.name.split(' ').map(n => n[0]).join('');
+  
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -157,28 +160,27 @@ const TeamMember = ({ member, index }) => {
         animate={{ opacity: isHovered ? 1 : 0 }}
         transition={{ duration: 0.3 }}
       />
-      <div className="relative">
-        <div className="relative aspect-[3/4] overflow-hidden mb-6 rounded-2xl border border-white/10">
-          <img src={member.image} alt={member.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+      <div className="relative p-8 rounded-2xl bg-white/[0.02] border border-white/10 group-hover:border-white/20 transition-all duration-300">
+        {/* Initials Avatar */}
+        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-white/20 to-gray-500/20 flex items-center justify-center mb-6 mx-auto">
+          <span className="text-2xl font-bold text-white">{initials}</span>
+        </div>
+        
+        <div className="text-center">
+          <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
+          <p className="text-white/60 text-sm mb-4">{member.role}</p>
+          <p className="text-white/50 text-sm leading-relaxed mb-6">{member.bio}</p>
           
-          {/* Social links overlay */}
-          <motion.div
-            className="absolute bottom-4 left-4 right-4 flex gap-3"
-            animate={{ y: isHovered ? 0 : 20, opacity: isHovered ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <a href={member.instagram} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+          {/* Social links */}
+          <div className="flex justify-center gap-3">
+            <a href={member.instagram} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors">
               <Instagram className="w-4 h-4" />
             </a>
-            <a href={`mailto:${member.email}`} className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+            <a href={`mailto:${member.email}`} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors">
               <Mail className="w-4 h-4" />
             </a>
-          </motion.div>
+          </div>
         </div>
-        <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
-        <p className="text-white/60 text-sm mb-2">{member.role}</p>
-        <p className="text-white/50 text-sm leading-relaxed">{member.bio}</p>
       </div>
     </motion.div>
   );
