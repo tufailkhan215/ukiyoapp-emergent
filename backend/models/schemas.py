@@ -285,6 +285,7 @@ class BrandActivationBase(BaseModel):
     name: str
     category: str = ""
     image: Optional[str] = None
+    images: List[str] = []  # Multiple images for gallery
     description: str = ""
     section: str = "brand_showcase"  # brand_showcase or travel_experience
     order: int = 0
@@ -296,6 +297,7 @@ class BrandActivationUpdate(BaseModel):
     name: Optional[str] = None
     category: Optional[str] = None
     image: Optional[str] = None
+    images: Optional[List[str]] = None
     description: Optional[str] = None
     section: Optional[str] = None
     order: Optional[int] = None
