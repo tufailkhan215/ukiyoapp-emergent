@@ -79,7 +79,8 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 │   │   ├── Navbar.jsx            # Mobile dropdowns
 │   │   └── Footer.jsx            # z-50, conditional CTA
 │   ├── shop/
-│   │   └── CategoryInfoSections.jsx  # Infographics for all categories
+│   │   ├── CategoryInfoSections.jsx  # Infographics for shop category pages
+│   │   └── ProductInfographics.jsx   # NEW: Benefits infographics for individual products
 │   └── ui/
 ├── data/
 │   ├── mock.js
