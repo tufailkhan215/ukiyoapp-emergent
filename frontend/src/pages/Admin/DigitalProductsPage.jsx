@@ -765,6 +765,150 @@ export const DigitalProductDetail = () => {
         </div>
       )}
 
+      {activeTab === 'edit' && editForm && (
+        <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-4">
+          {/* Featured Image */}
+          <div>
+            <label className="block text-white/70 text-sm mb-2">Featured Image</label>
+            {editForm.featured_image && (
+              <div className="relative w-full h-40 rounded-xl overflow-hidden bg-white/5 mb-2">
+                <img 
+                  src={editForm.featured_image} 
+                  alt="Preview" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <input
+              type="url"
+              value={editForm.featured_image}
+              onChange={(e) => setEditForm({ ...editForm, featured_image: e.target.value })}
+              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+              placeholder="https://images.unsplash.com/..."
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-white/70 text-sm mb-2">Product Name *</label>
+              <input
+                type="text"
+                value={editForm.name}
+                onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-white/70 text-sm mb-2">URL Slug *</label>
+              <input
+                type="text"
+                value={editForm.slug}
+                onChange={(e) => setEditForm({ ...editForm, slug: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-white/70 text-sm mb-2">Price ($)</label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                value={editForm.price}
+                onChange={(e) => setEditForm({ ...editForm, price: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-white/70 text-sm mb-2">Compare Price ($)</label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                value={editForm.compare_price}
+                onChange={(e) => setEditForm({ ...editForm, compare_price: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-white/70 text-sm mb-2">Category</label>
+              <select
+                value={editForm.category}
+                onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+              >
+                <option value="templates">Templates</option>
+                <option value="courses">Courses</option>
+                <option value="ai-agents">AI Agents</option>
+                <option value="shopify-sections">Shopify Sections</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-white/70 text-sm mb-2">Status</label>
+              <select
+                value={editForm.is_active ? 'active' : 'inactive'}
+                onChange={(e) => setEditForm({ ...editForm, is_active: e.target.value === 'active' })}
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+              >
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-white/70 text-sm mb-2">Short Description</label>
+            <input
+              type="text"
+              value={editForm.short_description}
+              onChange={(e) => setEditForm({ ...editForm, short_description: e.target.value })}
+              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-white/70 text-sm mb-2">Description</label>
+            <textarea
+              value={editForm.description}
+              onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
+              rows={4}
+              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none resize-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-white/70 text-sm mb-2">Tags (comma-separated)</label>
+            <input
+              type="text"
+              value={editForm.tags}
+              onChange={(e) => setEditForm({ ...editForm, tags: e.target.value })}
+              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+            />
+          </div>
+
+          <div className="flex gap-3 pt-4">
+            <button
+              onClick={() => fetchProduct()}
+              className="px-6 py-3 rounded-xl border border-white/10 text-white/70 hover:bg-white/5 transition-colors"
+            >
+              Reset
+            </button>
+            <button
+              onClick={handleSaveEdit}
+              disabled={saving}
+              className="flex-1 py-3 rounded-xl bg-white text-black font-semibold hover:bg-gray-200 transition-colors disabled:opacity-50"
+            >
+              {saving ? 'Saving...' : 'Save Changes'}
+            </button>
+          </div>
+        </div>
+      )}
+
       {activeTab === 'details' && (
         <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-4">
           <div className="grid grid-cols-2 gap-4">
