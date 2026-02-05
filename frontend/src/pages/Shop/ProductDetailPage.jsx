@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
 import { 
@@ -11,6 +11,7 @@ import { automationTemplates, courses, aiAgents, getAllShopifySections } from '.
 import { AnimatedCounter } from '../../components/common/CinematicEffects';
 import ProductInfographics from '../../components/shop/ProductInfographics';
 import { LiveDownloadCounter, RatingStars, SocialProofBanner } from '../../components/common/SocialProof';
+import { shopAPI } from '../../services/shopAPI';
 
 // Simple floating orbs background
 const ProductBackground = ({ category }) => {
