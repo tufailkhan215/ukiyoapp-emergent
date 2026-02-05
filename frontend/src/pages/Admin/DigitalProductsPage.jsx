@@ -635,7 +635,7 @@ export const DigitalProductDetail = () => {
 
       {/* Tabs */}
       <div className="flex gap-2 border-b border-white/10 pb-px">
-        {['assets', 'details', 'downloads'].map((tab) => (
+        {['assets', 'edit', 'details', 'downloads'].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
