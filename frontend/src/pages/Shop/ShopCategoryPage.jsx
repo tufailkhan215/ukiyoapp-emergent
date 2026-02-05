@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Workflow, GraduationCap, Bot, Layout, Download, Star, Clock, Users, Check, Sparkles, Play, Zap, ShoppingCart } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
 import { shopCategories, automationTemplates, courses, aiAgents, getAllShopifySections } from '../../data/membershipData';
 import { AutomationTemplatesInfo, CoursesInfo, AIAgentsInfo, ShopifySectionsInfo } from '../../components/shop/CategoryInfoSections';
+import { shopAPI } from '../../services/shopAPI';
 
 const iconMap = { 
   'Workflow': Workflow, 
