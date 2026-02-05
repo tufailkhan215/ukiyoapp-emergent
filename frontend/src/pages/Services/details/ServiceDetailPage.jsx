@@ -193,6 +193,9 @@ const ServiceDetailPage = () => {
           </div>
         </section>
 
+        {/* F*CK AROUND & FIND OUT - Investment Infographic */}
+        <InvestmentInfographic />
+
         {/* USE CASES - 4D Interactive - Moved to second position */}
         <UseCasesSection4D useCases={service.useCases} />
 
