@@ -426,7 +426,8 @@ const AdminDashboard = () => {
               <Route path="/" element={<DashboardHome />} />
               <Route path="/digital-products" element={<DigitalProductsList />} />
               <Route path="/digital-products/:productId" element={<DigitalProductDetail />} />
-              <Route path="/posts/*" element={<PostsPage />} />
+              <Route path="/posts" element={<BlogPostsList />} />
+              <Route path="/posts/:postId" element={<BlogPostEditor />} />
               <Route path="/media" element={<MediaPage />} />
               <Route path="/seo" element={<SEOPage />} />
               <Route path="/analytics" element={<AnalyticsPage />} />
