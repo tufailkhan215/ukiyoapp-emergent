@@ -155,7 +155,6 @@ const Footer = () => {
             <div className="flex items-center gap-8">
               <Link to="/privacy" className="text-white/30 hover:text-white text-sm transition-colors">Privacy Policy</Link>
               <Link to="/terms" className="text-white/30 hover:text-white text-sm transition-colors">Terms of Service</Link>
-              <Link to="/admin" className="text-white/20 hover:text-white/50 text-sm transition-colors">Admin</Link>
             </div>
           </div>
         </div>
