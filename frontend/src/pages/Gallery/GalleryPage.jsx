@@ -6,6 +6,7 @@ import PageTransition from '../../components/layout/PageTransition';
 import { brandActivationsData as mockBrandActivationsData } from '../../data/caseStudiesData';
 import { caseStudiesAPI } from '../../services/caseStudiesAPI';
 import { AnimatedCounter } from '../../components/common/CinematicEffects';
+import { useSectionContent } from '../../context/PageContentContext';
 
 // ================== AURORA BACKGROUND ==================
 const GalleryBackground = () => {
