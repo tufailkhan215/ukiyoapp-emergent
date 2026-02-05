@@ -370,7 +370,7 @@ const HeroAutomation = ({ category, productCount }) => (
   </section>
 );
 
-const HeroCourses = ({ category }) => (
+const HeroCourses = ({ category, productCount }) => (
   <section className="relative min-h-[70vh] flex items-center overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-black to-pink-900/10" />
     
@@ -395,7 +395,7 @@ const HeroCourses = ({ category }) => (
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
           <GraduationCap className="w-6 h-6 text-white" />
         </div>
-        <span className="text-purple-400 font-medium">{courses.length} Courses</span>
+        <span className="text-purple-400 font-medium">{productCount || courses.length} Courses</span>
       </motion.div>
       
       <motion.h1 
