@@ -423,6 +423,19 @@ const ProductDetailPage = () => {
               </motion.div>
             )}
 
+            {selectedTab === 'benefits' && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                <div className="mb-8">
+                  <h2 className="text-2xl font-bold text-white mb-2">Why This {product.categoryName}?</h2>
+                  <p className="text-white/50">Real data and metrics that show the value of investing in quality tools.</p>
+                </div>
+                <ProductInfographics category={product.category} />
+              </motion.div>
+            )}
+
             {selectedTab === 'features' && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
