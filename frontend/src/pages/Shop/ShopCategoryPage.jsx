@@ -298,7 +298,7 @@ const ProductCardSection = ({ item, index }) => {
 
 // ================== HERO VARIANTS ==================
 
-const HeroAutomation = ({ category }) => (
+const HeroAutomation = ({ category, productCount }) => (
   <section className="relative min-h-[70vh] flex items-center overflow-hidden">
     {/* Animated grid background */}
     <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
@@ -325,7 +325,7 @@ const HeroAutomation = ({ category }) => (
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
           <Workflow className="w-6 h-6 text-white" />
         </div>
-        <span className="text-blue-400 font-medium">{automationTemplates.length} Templates</span>
+        <span className="text-blue-400 font-medium">{productCount || automationTemplates.length} Templates</span>
       </motion.div>
       
       <motion.h1 
