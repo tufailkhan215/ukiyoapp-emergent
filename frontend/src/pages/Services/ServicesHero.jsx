@@ -1,9 +1,18 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import { useSectionContent } from '../../context/PageContentContext';
 
 const ServicesHero = () => {
   const canvasRef = useRef(null);
+  
+  // Get CMS content
+  const { fields, enabled } = useSectionContent('services', 'hero');
+  
+  const content = {
+    headline: fields.headline || 'OUR SERVICES',
+    subheadline: fields.subheadline || 'Full-service brand development for the digital age. Strategy, design, technology, and growth.',
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
