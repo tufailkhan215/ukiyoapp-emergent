@@ -93,73 +93,67 @@ const Lightbox = ({ images, initialIndex, onClose }) => {
   );
 };
 
-// ================== SERVICE SECTION - SIDE BY SIDE ==================
+// ================== SERVICE SECTION - COMPACT SIDE BY SIDE ==================
 const ServiceSection = ({ service, index, onImageClick }) => {
   const isEven = index % 2 === 0;
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
   
   return (
-    <motion.section 
+    <motion.div 
       ref={ref}
-      className="py-16 lg:py-24"
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : {}}
-      transition={{ duration: 0.6 }}
+      className="py-8 lg:py-12 border-b border-white/5 last:border-b-0"
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5 }}
     >
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
-        <div className={`grid lg:grid-cols-2 gap-12 lg:gap-16 items-center ${!isEven ? 'lg:grid-flow-col-dense' : ''}`}>
-          {/* Text Content */}
-          <div className={isEven ? 'lg:order-1' : 'lg:order-2'}>
-            <TextReveal>
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 uppercase tracking-wide">
-                {service.title}
-              </h2>
-            </TextReveal>
-            <TextReveal delay={0.1}>
-              <p className="text-white/50 leading-relaxed text-lg mb-6">
-                {service.description}
-              </p>
-            </TextReveal>
-            {service.features && service.features.length > 0 && (
-              <TextReveal delay={0.2}>
-                <div className="space-y-3">
-                  {service.features.map((feature, j) => (
-                    <p key={j} className="text-white/40">
-                      <span className="font-semibold text-white/60">{feature.split(':')[0]}:</span>
-                      {feature.includes(':') ? feature.split(':').slice(1).join(':') : ''}
-                    </p>
-                  ))}
-                </div>
-              </TextReveal>
-            )}
-          </div>
-          
-          {/* Image */}
+      <div className="max-w-[1100px] mx-auto px-6 lg:px-12">
+        <div className={`flex flex-col lg:flex-row gap-8 lg:gap-12 items-center ${!isEven ? 'lg:flex-row-reverse' : ''}`}>
+          {/* Image - Smaller */}
           <motion.div 
-            className={`${isEven ? 'lg:order-2' : 'lg:order-1'}`}
-            initial={{ opacity: 0, x: isEven ? 50 : -50 }}
+            className="w-full lg:w-2/5 flex-shrink-0"
+            initial={{ opacity: 0, x: isEven ? -30 : 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.1, 0, 1] }}
+            transition={{ duration: 0.6, delay: 0.1 }}
           >
             {service.image && (
               <div 
-                className="overflow-hidden rounded-2xl cursor-pointer group aspect-[4/3]"
+                className="overflow-hidden rounded-xl cursor-pointer group aspect-[4/3]"
                 onClick={() => onImageClick(service.image)}
               >
                 <motion.img 
                   src={service.image} 
                   alt={service.title}
                   className="w-full h-full object-cover"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.6, ease: [0.25, 0.1, 0, 1] }}
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.4 }}
                 />
               </div>
             )}
           </motion.div>
+          
+          {/* Text Content - Compact */}
+          <div className="flex-1">
+            <h3 className="text-xl md:text-2xl font-bold text-white mb-3 uppercase tracking-wide">
+              {service.title}
+            </h3>
+            <p className="text-white/50 leading-relaxed mb-4">
+              {service.description}
+            </p>
+            {service.features && service.features.length > 0 && (
+              <div className="space-y-2">
+                {service.features.map((feature, j) => (
+                  <p key={j} className="text-white/40 text-sm">
+                    <span className="font-medium text-white/60">{feature.split(':')[0]}:</span>
+                    {feature.includes(':') ? feature.split(':').slice(1).join(':') : ''}
+                  </p>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
-    </motion.section>
+    </motion.div>
   );
 };
 
