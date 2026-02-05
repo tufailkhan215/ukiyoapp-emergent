@@ -25,7 +25,9 @@ LOCAL_STORAGE_PATH = Path("/app/backend/storage/assets")
 LOCAL_STORAGE_PATH.mkdir(parents=True, exist_ok=True)
 
 # Signing secret for local signed URLs
-SIGNING_SECRET = os.environ.get("SIGNING_SECRET", "ukiyo-local-signing-secret-change-in-prod")
+SIGNING_SECRET = os.environ.get("SIGNING_SECRET")
+if not SIGNING_SECRET:
+    raise RuntimeError("SIGNING_SECRET environment variable is required")
 
 class StorageService:
     """

@@ -135,7 +135,10 @@ async def setup_admin():
     )
     
     admin_dict = admin.model_dump()
-    admin_dict["password_hash"] = hash_password("ukiyo2024!")  # Default password
+    default_password = os.environ.get("DEFAULT_ADMIN_PASSWORD")
+    if not default_password:
+        raise HTTPException(status_code=500, detail="DEFAULT_ADMIN_PASSWORD environment variable is required")
+    admin_dict["password_hash"] = hash_password(default_password)
     admin_dict["created_at"] = admin_dict["created_at"].isoformat()
     
     await db.users.insert_one(admin_dict)
