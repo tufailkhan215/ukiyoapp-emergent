@@ -101,7 +101,25 @@ async def startup_event():
     await db.page_views.create_index("page_path")
     await db.categories.create_index("slug", unique=True)
     
+    # Digital products indexes
+    await db.digital_products.create_index([("tenant_id", 1), ("slug", 1)], unique=True)
+    await db.digital_products.create_index([("tenant_id", 1), ("category", 1)])
+    await db.digital_assets.create_index([("tenant_id", 1), ("product_id", 1)])
+    await db.digital_assets.create_index([("storage_key", 1)])
+    await db.entitlements.create_index([("tenant_id", 1), ("order_id", 1)])
+    await db.entitlements.create_index([("tenant_id", 1), ("customer_email", 1)])
+    await db.download_logs.create_index([("tenant_id", 1), ("product_id", 1)])
+    await db.download_logs.create_index("requested_at")
+    await db.jobs.create_index([("status", 1), ("priority", -1), ("created_at", 1)])
+    
     logger.info("Database indexes created")
+    
+    # Start job queue worker in background
+    from services.jobs import get_job_queue
+    import asyncio
+    job_queue = get_job_queue(db)
+    asyncio.create_task(job_queue.start_worker(poll_interval=2.0))
+    logger.info("Job queue worker started")
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
