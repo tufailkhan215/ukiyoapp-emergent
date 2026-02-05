@@ -337,7 +337,7 @@ const ProductDetailPage = () => {
         <section className="border-t border-white/10">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
             <div className="flex gap-8 overflow-x-auto">
-              {['overview', 'features', 'faqs'].map(tab => (
+              {['overview', 'benefits', 'features', 'faqs'].map(tab => (
                 <button
                   key={tab}
                   onClick={() => setSelectedTab(tab)}
