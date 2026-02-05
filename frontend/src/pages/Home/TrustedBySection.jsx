@@ -87,11 +87,13 @@ const TrustedBySection = ({ variant = 'default' }) => {
             <span className="text-[11px] font-medium text-white/50 tracking-[0.3em] uppercase">Trusted By Industry Leaders</span>
           </motion.div>
           
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Brands That <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Trust Us</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4" data-cms-field="title">
+            {content.title.includes('Trust Us') ? (
+              <>Brands That <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">Trust Us</span></>
+            ) : content.title}
           </h2>
-          <p className="text-white/40 max-w-lg mx-auto">
-            We've partnered with some of the most recognizable brands in the world.
+          <p className="text-white/40 max-w-lg mx-auto" data-cms-field="subtitle">
+            {content.subtitle}
           </p>
         </motion.div>
 
