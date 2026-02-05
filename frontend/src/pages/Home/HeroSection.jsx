@@ -2,9 +2,27 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useSectionContent } from '../../context/PageContentContext';
 
 const HeroSection = () => {
   const canvasRef = useRef(null);
+  
+  // Get CMS content with fallbacks
+  const { fields, enabled } = useSectionContent('home', 'hero');
+  
+  // Default content (fallback if CMS data not loaded)
+  const content = {
+    headline: fields.headline || 'WE BUILD BRANDS',
+    subheadline: fields.subheadline || 'THAT PRINT MONEY',
+    description: fields.description || 'Premium brand development, AI automation, and content production for businesses ready to dominate their market.',
+    ctaText: fields.cta_text || 'Start Your Project',
+    ctaLink: fields.cta_link || '/contact',
+    secondaryCtaText: fields.secondary_cta_text || 'View Our Work',
+    secondaryCtaLink: fields.secondary_cta_link || '/work',
+  };
+  
+  // If section is disabled in CMS, don't render
+  if (enabled === false) return null;
 
   useEffect(() => {
     const canvas = canvasRef.current;
