@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ArrowRight, Camera, Video, Palette, Target, Users, TrendingUp, Award, Sparkles, X, ChevronLeft, ChevronRight, Play, Eye, Heart, Share2 } from 'lucide-react';
 import PageTransition from '../../components/layout/PageTransition';
-import { brandActivationsData } from '../../data/caseStudiesData';
+import { brandActivationsData as mockBrandActivationsData } from '../../data/caseStudiesData';
+import { caseStudiesAPI } from '../../services/caseStudiesAPI';
 import { AnimatedCounter } from '../../components/common/CinematicEffects';
 
 // ================== AURORA BACKGROUND ==================
