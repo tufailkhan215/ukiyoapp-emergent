@@ -176,7 +176,7 @@ const ContactForm = () => {
             required
             value={formData.name}
             onChange={(e) => setFormData({...formData, name: e.target.value})}
-            className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-purple-500/50 focus:outline-none transition-colors"
+            className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-white/30 focus:outline-none transition-colors"
             placeholder="John Doe"
           />
         </div>
@@ -187,7 +187,7 @@ const ContactForm = () => {
             required
             value={formData.email}
             onChange={(e) => setFormData({...formData, email: e.target.value})}
-            className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-purple-500/50 focus:outline-none transition-colors"
+            className="w-full px-4 py-4 rounded-xl bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-white/30 focus:outline-none transition-colors"
             placeholder="john@company.com"
           />
         </div>
@@ -403,7 +403,7 @@ const ContactPage = () => {
                   viewport={{ once: true }}
                   className="mb-8"
                 >
-                  <span className="text-[10px] font-medium text-purple-400 tracking-[0.3em] uppercase block mb-4">(Get In Touch)</span>
+                  <span className="text-[10px] font-medium text-white/40 tracking-[0.3em] uppercase block mb-4">(Get In Touch)</span>
                   <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Send Us a Message</h2>
                   <p className="text-white/50">Fill out the form below and we'll get back to you within 24 hours.</p>
                 </motion.div>
@@ -424,9 +424,9 @@ const ContactPage = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center p-12 rounded-3xl bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-purple-500/20"
+              className="text-center p-12 rounded-3xl bg-gradient-to-br from-white/5 to-gray-500/5 border border-white/20"
             >
-              <Calendar className="w-12 h-12 text-purple-400 mx-auto mb-6" />
+              <Calendar className="w-12 h-12 text-white/60 mx-auto mb-6" />
               <h3 className="text-3xl font-bold text-white mb-4">Prefer to Talk?</h3>
               <p className="text-white/50 mb-8 max-w-lg mx-auto">
                 Schedule a free 30-minute consultation to discuss your project goals and how we can help bring your vision to life.
