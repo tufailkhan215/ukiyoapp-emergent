@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useSectionContent } from '../../context/PageContentContext';
 
-const statements = [
+const defaultStatements = [
   {
     label: 'Our Philosophy',
     quote: 'Brand strategy, identity, and experience built for growth at scale.',
@@ -22,17 +23,31 @@ const statements = [
 const BigStatement = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   
+  // Get CMS content
+  const { fields, enabled } = useSectionContent('home', 'big_statement');
+  
+  // Use CMS statement or defaults
+  const statements = fields.statement ? [{
+    label: 'Our Philosophy',
+    quote: fields.statement,
+    subtext: fields.subtext || ''
+  }] : defaultStatements;
+  
   useEffect(() => {
+    if (statements.length <= 1) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % statements.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, []);
+  }, [statements.length]);
+
+  // If section disabled, don't render
+  if (enabled === false) return null;
 
   const current = statements[currentIndex];
 
   return (
-    <section className="relative py-40 lg:py-56 bg-black overflow-hidden" data-testid="big-statement">
+    <section className="relative py-40 lg:py-56 bg-black overflow-hidden" data-testid="big-statement" data-cms-section="big_statement">
       {/* Animated background orbs */}
       <motion.div
         animate={{
