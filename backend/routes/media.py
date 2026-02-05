@@ -104,13 +104,14 @@ async def upload_file(
         await f.write(content)
     
     # Create media record
+    backend_url = os.environ.get("BACKEND_URL", "")
     media = Media(
         filename=unique_filename,
         original_name=file.filename,
         file_type=get_file_type(file.content_type),
         mime_type=file.content_type,
         size=file_size,
-        url=f"/api/media/files/{unique_filename}",
+        url=f"{backend_url}/api/media/files/{unique_filename}",
         alt_text=alt_text,
         uploaded_by=current_user["id"]
     )
