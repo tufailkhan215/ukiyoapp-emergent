@@ -5,6 +5,7 @@ import PageTransition from '../../components/layout/PageTransition';
 import TrustedBySection from '../Home/TrustedBySection';
 import DynamicCTA from '../../components/common/DynamicCTA';
 import { AnimatedCounter } from '../../components/common/CinematicEffects';
+import { useSectionContent } from '../../context/PageContentContext';
 
 // ================== AURORA CANVAS BACKGROUND ==================
 const AuroraCanvas = () => {
