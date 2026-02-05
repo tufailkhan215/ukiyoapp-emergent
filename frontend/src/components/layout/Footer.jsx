@@ -132,8 +132,8 @@ const Footer = () => {
               <h4 className="text-[10px] text-white/40 font-medium tracking-[0.3em] uppercase mb-4 mt-8">Contact</h4>
               <ul className="space-y-3">
                 <li>
-                  <a href="mailto:sales.automateiq@gmail.com" className="text-white/50 hover:text-white text-sm transition-colors inline-flex items-center gap-2">
-                    <Mail className="w-4 h-4" /> sales.automateiq@gmail.com
+                  <a href="mailto:hello.ukiyoprod@gmail.com" className="text-white/50 hover:text-white text-sm transition-colors inline-flex items-center gap-2">
+                    <Mail className="w-4 h-4" /> hello.ukiyoprod@gmail.com
                   </a>
                 </li>
                 <li className="text-white/40 text-sm flex items-center gap-2">
