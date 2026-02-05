@@ -134,6 +134,9 @@ const HeroSection = () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
+  
+  // If section is disabled in CMS, don't render
+  if (enabled === false) return null;
 
   return (
     <section className="relative min-h-[110vh] flex items-center justify-center overflow-hidden bg-black" data-testid="hero-section">
