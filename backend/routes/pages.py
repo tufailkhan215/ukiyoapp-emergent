@@ -9,7 +9,7 @@ from models.schemas import (
 from utils.auth import get_current_user
 import os
 
-router = APIRouter(prefix="/api/pages", tags=["pages"])
+router = APIRouter(prefix="/pages", tags=["pages"])
 
 # MongoDB connection
 from motor.motor_asyncio import AsyncIOMotorClient
