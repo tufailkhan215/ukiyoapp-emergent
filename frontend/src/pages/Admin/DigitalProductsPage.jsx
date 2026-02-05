@@ -475,6 +475,8 @@ export const DigitalProductDetail = () => {
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [activeTab, setActiveTab] = useState('assets');
+  const [saving, setSaving] = useState(false);
+  const [editForm, setEditForm] = useState(null);
 
   const fetchProduct = useCallback(async () => {
     try {
@@ -484,6 +486,20 @@ export const DigitalProductDetail = () => {
       ]);
       setProduct(productData);
       setAssets(assetsData);
+      // Initialize edit form with product data
+      setEditForm({
+        name: productData.name || '',
+        slug: productData.slug || '',
+        description: productData.description || '',
+        short_description: productData.short_description || '',
+        price: productData.price || 0,
+        compare_price: productData.compare_price || '',
+        category: productData.category || 'templates',
+        fulfillment_type: productData.fulfillment_type || 'digital_download',
+        tags: (productData.tags || []).join(', '),
+        featured_image: productData.featured_image || '',
+        is_active: productData.is_active !== false
+      });
     } catch (err) {
       console.error('Failed to fetch product:', err);
     }
@@ -493,6 +509,25 @@ export const DigitalProductDetail = () => {
   useEffect(() => {
     fetchProduct();
   }, [fetchProduct]);
+
+  const handleSaveEdit = async () => {
+    if (!editForm) return;
+    setSaving(true);
+    try {
+      const data = {
+        ...editForm,
+        price: parseFloat(editForm.price) || 0,
+        compare_price: editForm.compare_price ? parseFloat(editForm.compare_price) : null,
+        tags: editForm.tags.split(',').map(t => t.trim()).filter(Boolean)
+      };
+      await api.put(`/api/digital-products/products/${productId}`, data);
+      await fetchProduct();
+      alert('Product saved successfully!');
+    } catch (err) {
+      alert('Failed to save: ' + (err.message || 'Unknown error'));
+    }
+    setSaving(false);
+  };
 
   const handleFileUpload = async (e) => {
     const files = e.target.files;
