@@ -239,6 +239,16 @@ const WorkPage = () => {
   
   const filteredProjects = activeFilter === 'All' ? caseStudies : caseStudies.filter(p => p.category === activeFilter);
 
+  if (loading) {
+    return (
+      <PageTransition>
+        <main className="bg-black min-h-screen flex items-center justify-center">
+          <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+        </main>
+      </PageTransition>
+    );
+  }
+
   return (
     <PageTransition>
       <main className="bg-black min-h-screen relative" data-testid="work-page">
