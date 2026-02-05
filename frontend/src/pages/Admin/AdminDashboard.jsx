@@ -147,6 +147,7 @@ const Sidebar = ({ user, onLogout, isOpen, setIsOpen }) => {
     { path: '/admin', icon: LayoutDashboard, label: 'Dashboard', exact: true },
     { path: '/admin/digital-products', icon: Package, label: 'Digital Products' },
     { path: '/admin/case-studies', icon: Briefcase, label: 'Case Studies' },
+    { path: '/admin/pages', icon: Layout, label: 'Page Editor' },
     { path: '/admin/brand-activations', icon: Palette, label: 'Brand Activations' },
     { path: '/admin/posts', icon: FileText, label: 'Blog Posts' },
     { path: '/admin/media', icon: Image, label: 'Media Library' },
