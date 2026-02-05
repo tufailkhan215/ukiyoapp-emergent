@@ -129,21 +129,7 @@ const CaseStudyDetailPage = () => {
               
               <div className="grid md:grid-cols-3 gap-10">
                 {caseStudy.services.map((service, i) => (
-                  <div key={i} className="group">
-                    <div className="aspect-video rounded-2xl overflow-hidden mb-6">
-                      <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
-                    </div>
-                    <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
-                    <p className="text-white/50 text-sm mb-4">{service.description}</p>
-                    <ul className="space-y-2">
-                      {service.features.map((f, j) => (
-                        <li key={j} className="flex items-start gap-2 text-sm">
-                          <CheckCircle className="w-4 h-4 text-emerald-400 mt-0.5" />
-                          <span className="text-white/60">{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <ServiceCard key={i} service={service} />
                 ))}
               </div>
             </div>
