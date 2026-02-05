@@ -380,8 +380,9 @@ const AddSectionModal = ({ isOpen, onClose, onAdd }) => {
 };
 
 // ================== LIVE PREVIEW ==================
-const LivePreview = ({ pageId, sections, viewMode }) => {
-  const previewUrl = `${window.location.origin}${pageId === 'home' ? '/' : `/${pageId}`}`;
+const LivePreview = ({ pageId, sections, viewMode, editMode, onFieldUpdate }) => {
+  const iframeRef = useRef(null);
+  const previewUrl = `${window.location.origin}${pageId === 'home' ? '/' : `/${pageId}`}${editMode ? '?editMode=true' : ''}`;
   
   const viewportStyles = {
     desktop: 'w-full',
@@ -389,9 +390,35 @@ const LivePreview = ({ pageId, sections, viewMode }) => {
     mobile: 'w-[375px] mx-auto',
   };
   
+  // Listen for messages from iframe for inline editing
+  useEffect(() => {
+    const handleMessage = (event) => {
+      if (event.data?.type === 'CMS_FIELD_UPDATE') {
+        const { sectionId, fieldId, value } = event.data;
+        onFieldUpdate?.(sectionId, fieldId, value);
+      }
+    };
+    
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [onFieldUpdate]);
+  
+  // Refresh iframe when sections change
+  const refreshPreview = () => {
+    if (iframeRef.current) {
+      iframeRef.current.src = iframeRef.current.src;
+    }
+  };
+  
   return (
-    <div className={`h-full bg-white/5 rounded-xl overflow-hidden ${viewportStyles[viewMode]}`}>
+    <div className={`h-full bg-white/5 rounded-xl overflow-hidden relative ${viewportStyles[viewMode]}`}>
+      {editMode && (
+        <div className="absolute top-2 left-2 z-10 px-2 py-1 bg-blue-500 text-white text-xs rounded-full font-medium">
+          Edit Mode
+        </div>
+      )}
       <iframe
+        ref={iframeRef}
         src={previewUrl}
         className="w-full h-full border-0"
         title="Page Preview"
