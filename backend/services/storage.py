@@ -184,7 +184,7 @@ class StorageService:
         ).hexdigest()[:32]
         
         # Build URL (will be handled by a download endpoint)
-        base_url = os.environ.get("REACT_APP_BACKEND_URL", "")
+        base_url = os.environ.get("BACKEND_URL", "")
         url = f"{base_url}/api/digital-products/download/{storage_key}?expires={expires_timestamp}&sig={signature}&tenant={self.tenant_id}"
         
         return {
