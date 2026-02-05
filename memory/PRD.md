@@ -235,6 +235,6 @@ Brand Strategy (3), AI Automations (3), Brand Identity (1), Digital Experience (
 - **Backend Implemented** - FastAPI + MongoDB with Digital Products system
 - **Shop Pages Connected to Backend** - Products added via admin appear live on /shop/* pages
 - **Blog/Other Content Still MOCKED** - Blog, case studies use local JS files
-- Preview URL: https://ukiyo-digistorage.preview.emergentagent.com
-- Admin CMS: https://ukiyo-digistorage.preview.emergentagent.com/admin
+- Preview URL: https://ukiyo-cms.preview.emergentagent.com
+- Admin CMS: https://ukiyo-cms.preview.emergentagent.com/admin
 - Admin Login: admin@ukiyoprod.com / ukiyo2024!
