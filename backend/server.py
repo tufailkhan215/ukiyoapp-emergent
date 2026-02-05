@@ -1,16 +1,14 @@
 from fastapi import FastAPI, APIRouter
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
-import uuid
-from datetime import datetime, timezone
 
-
+# Load environment
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
@@ -19,56 +17,57 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
-app = FastAPI()
+# Create the main app
+app = FastAPI(
+    title="Ukiyo Productions CMS API",
+    description="Content Management System for Ukiyo Productions website",
+    version="1.0.0"
+)
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Import and initialize route modules
+from routes import auth, blog, seo, media, analytics
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+# Initialize database in route modules
+auth.init_db(db)
+blog.init_db(db)
+seo.init_db(db)
+media.init_db(db)
+analytics.init_db(db)
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+# Include all routers
+api_router.include_router(auth.router)
+api_router.include_router(blog.router)
+api_router.include_router(seo.router)
+api_router.include_router(media.router)
+api_router.include_router(analytics.router)
 
-# Add your routes to the router instead of directly to app
+# Health check endpoint
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Ukiyo CMS API", "status": "healthy"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
-
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks(limit: int = 100, skip: int = 0):
-    # Exclude MongoDB's _id field from the query results with pagination
-    status_checks = await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).skip(skip).limit(limit).to_list(limit)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.get("/health")
+async def health_check():
+    return {"status": "healthy", "database": "connected"}
 
 # Include the router in the main app
 app.include_router(api_router)
 
+# Serve uploaded files
+UPLOAD_DIR = ROOT_DIR / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+@app.get("/api/media/files/{filename}")
+async def serve_media_file(filename: str):
+    file_path = UPLOAD_DIR / filename
+    if not file_path.exists():
+        return {"error": "File not found"}
+    return FileResponse(file_path)
+
+# CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -84,6 +83,24 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def startup_event():
+    logger.info("Starting Ukiyo CMS API...")
+    
+    # Create indexes for better query performance
+    await db.blog_posts.create_index("slug", unique=True)
+    await db.blog_posts.create_index("status")
+    await db.blog_posts.create_index("category")
+    await db.blog_posts.create_index("created_at")
+    await db.users.create_index("email", unique=True)
+    await db.page_seo.create_index("page_slug", unique=True)
+    await db.page_views.create_index("timestamp")
+    await db.page_views.create_index("page_path")
+    await db.categories.create_index("slug", unique=True)
+    
+    logger.info("Database indexes created")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
+    logger.info("Database connection closed")
