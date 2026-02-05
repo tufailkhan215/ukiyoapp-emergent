@@ -13,6 +13,26 @@ The user wants to redesign their brand website, `ukiyoprod.com`, to achieve a pr
 
 ## Current State (Updated: Feb 2026)
 
+### ✅ CASE STUDIES CMS COMPLETE (NEW)
+
+#### Backend System
+- [x] **Case Studies API** - Full CRUD with public/private endpoints
+- [x] **Brand Activations API** - Manage gallery brands and travel experiences
+- [x] **Database Seeding** - Auto-seed from mock data on first run
+- [x] **Public Endpoints** - No-auth for fetching published case studies and brand activations
+
+#### Admin CMS UI
+- [x] **Case Studies List** (`/admin/case-studies`) - Grid view with search, filter by status
+- [x] **Case Study Editor** (`/admin/case-studies/:id`) - Multi-tab editor (Details, Media, Content, Stats & Services)
+- [x] **Brand Activations** (`/admin/brand-activations`) - Grid manager with edit/delete modals
+- [x] **Live Integration** - Public pages fetch from backend with mock data fallback
+
+### ✅ BRAND ACTIVATIONS UPDATED
+- [x] **Gallery Page** - All 10 brand showcase items with real ukiyoprod.com images
+- [x] **Travel & Experience** - All 6 travel brands with real images
+- [x] Brands: POLAROID, WANDRD, MONSTER, POPPY.CALIFORNIA, FURTRADERS, SUPRAMOOD, DJI, CLSC, MAVERICK HELICOPTERS, HIGHSNOBIETY
+- [x] Travel: JI RESTAURANT | BALI, SATORI | MAUI, CHAI'BA | BALI, TWO HANDS | AUSTIN, DAKAN | CALIFORNIA, HARDROCK | CALIFORNIA
+
 ### ✅ DIGITAL PRODUCTS BACKEND COMPLETE
 
 #### Backend System (P0 - Complete)
