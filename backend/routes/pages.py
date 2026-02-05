@@ -58,11 +58,19 @@ def get_default_pages():
                 {
                     "id": "big_statement",
                     "type": "statement",
-                    "name": "Big Statement",
+                    "name": "Big Statement Carousel",
                     "enabled": True,
                     "order": 2,
                     "fields": [
-                        {"id": "statement", "type": "textarea", "label": "Statement Text", "value": "We don't just build brands. We build empires.", "placeholder": "Bold statement"},
+                        {"id": "label1", "type": "text", "label": "Slide 1 Label", "value": "Our Philosophy", "placeholder": "Label"},
+                        {"id": "quote1", "type": "textarea", "label": "Slide 1 Quote", "value": "Brand strategy, identity, and experience built for growth at scale.", "placeholder": "Quote"},
+                        {"id": "subtext1", "type": "textarea", "label": "Slide 1 Subtext", "value": "We believe in creating brands that don't just look good—they perform.", "placeholder": "Subtext"},
+                        {"id": "label2", "type": "text", "label": "Slide 2 Label", "value": "Our Mission", "placeholder": "Label"},
+                        {"id": "quote2", "type": "textarea", "label": "Slide 2 Quote", "value": "To empower bold brands with AI-driven innovation and creative excellence.", "placeholder": "Quote"},
+                        {"id": "subtext2", "type": "textarea", "label": "Slide 2 Subtext", "value": "We exist to turn ambitious ideas into market-defining realities.", "placeholder": "Subtext"},
+                        {"id": "label3", "type": "text", "label": "Slide 3 Label", "value": "Our Standard", "placeholder": "Label"},
+                        {"id": "quote3", "type": "textarea", "label": "Slide 3 Quote", "value": "Excellence isn't optional. We deliver legendary work or we don't deliver at all.", "placeholder": "Quote"},
+                        {"id": "subtext3", "type": "textarea", "label": "Slide 3 Subtext", "value": "Every project receives our full dedication—no shortcuts, no compromises.", "placeholder": "Subtext"},
                     ]
                 },
                 {
