@@ -58,12 +58,18 @@ class ShopAPI {
 
   async fetchProductBySlug(category, slug) {
     try {
-      // First try to find by slug in the products list
-      const products = await this.fetchProducts(category);
-      if (products) {
-        return products.find(p => p.slug === slug || p.id === slug);
+      // Use public endpoint to fetch single product
+      const response = await fetch(`${API_URL}/api/digital-products/public/products/${slug}`);
+      if (!response.ok) {
+        // Fallback to list search
+        const products = await this.fetchProducts(category);
+        if (products) {
+          return products.find(p => p.slug === slug || p.id === slug);
+        }
+        return null;
       }
-      return null;
+      const product = await response.json();
+      return this.transformProduct(product);
     } catch (error) {
       console.warn('Failed to fetch product:', error.message);
       return null;
