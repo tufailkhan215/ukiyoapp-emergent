@@ -216,10 +216,25 @@ const CreateProductModal = ({ onClose, onCreated }) => {
     compare_price: '',
     category: 'templates',
     fulfillment_type: 'digital_download',
-    tags: ''
+    tags: '',
+    featured_image: ''
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [imagePreview, setImagePreview] = useState('');
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    // For now, we'll use a URL input - actual file upload would need backend endpoint
+    // Create preview from file
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImagePreview(reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -231,7 +246,8 @@ const CreateProductModal = ({ onClose, onCreated }) => {
         ...formData,
         price: parseFloat(formData.price) || 0,
         compare_price: formData.compare_price ? parseFloat(formData.compare_price) : null,
-        tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean)
+        tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
+        featured_image: formData.featured_image || null
       };
       const result = await api.post('/api/digital-products/products', data);
       onCreated(result);
@@ -276,6 +292,37 @@ const CreateProductModal = ({ onClose, onCreated }) => {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Featured Image */}
+          <div>
+            <label className="block text-white/70 text-sm mb-2">Featured Image</label>
+            <div className="space-y-2">
+              {(imagePreview || formData.featured_image) && (
+                <div className="relative w-full h-32 rounded-xl overflow-hidden bg-white/5">
+                  <img 
+                    src={imagePreview || formData.featured_image} 
+                    alt="Preview" 
+                    className="w-full h-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => { setImagePreview(''); setFormData({...formData, featured_image: ''}); }}
+                    className="absolute top-2 right-2 p-1 bg-black/50 rounded-lg hover:bg-black/70"
+                  >
+                    <X className="w-4 h-4 text-white" />
+                  </button>
+                </div>
+              )}
+              <input
+                type="url"
+                value={formData.featured_image}
+                onChange={(e) => setFormData({ ...formData, featured_image: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-white/30 focus:outline-none"
+                placeholder="https://images.unsplash.com/..."
+              />
+              <p className="text-white/30 text-xs">Enter an image URL (Unsplash recommended)</p>
+            </div>
+          </div>
+
           <div>
             <label className="block text-white/70 text-sm mb-2">Product Name *</label>
             <input
