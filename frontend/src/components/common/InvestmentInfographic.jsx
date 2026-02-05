@@ -153,31 +153,31 @@ const InvestmentInfographic = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-8"
         >
-          <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/10">
-            <h3 className="text-2xl font-bold text-white mb-6 text-center">The Math Don't Lie</h3>
+          <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10">
+            <h3 className="text-xl font-bold text-white mb-4 text-center">The Math Don't Lie</h3>
             
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="text-center p-6 rounded-2xl bg-red-500/5 border border-red-500/20">
-                <Skull className="w-10 h-10 text-red-400 mx-auto mb-4" />
-                <div className="text-3xl font-bold text-red-400 mb-2">$1,500</div>
-                <div className="text-sm text-white/50 mb-4">Initial "savings"</div>
-                <div className="text-xs text-white/30">
+            <div className="grid md:grid-cols-3 gap-4">
+              <div className="text-center p-4 rounded-xl bg-red-500/5 border border-red-500/20">
+                <Skull className="w-8 h-8 text-red-400 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-red-400 mb-1">$1,500</div>
+                <div className="text-xs text-white/50 mb-2">Initial "savings"</div>
+                <div className="text-[10px] text-white/30">
                   + $5K lost clients<br/>+ $3K fixes<br/>+ $8K rebuild<br/>
                   <span className="text-red-400 font-bold">= $17,500 total</span>
                 </div>
               </div>
               
               <div className="flex items-center justify-center">
-                <div className="text-4xl font-black text-white/20">VS</div>
+                <div className="text-3xl font-black text-white/20">VS</div>
               </div>
               
-              <div className="text-center p-6 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
-                <Trophy className="w-10 h-10 text-emerald-400 mx-auto mb-4" />
-                <div className="text-3xl font-bold text-emerald-400 mb-2">$10,000</div>
-                <div className="text-sm text-white/50 mb-4">Quality investment</div>
-                <div className="text-xs text-white/30">
+              <div className="text-center p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                <Trophy className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-emerald-400 mb-1">$10,000</div>
+                <div className="text-xs text-white/50 mb-2">Quality investment</div>
+                <div className="text-[10px] text-white/30">
                   + $0 fixes<br/>+ $0 rebuilds<br/>+ $50K new business<br/>
                   <span className="text-emerald-400 font-bold">= $40K profit</span>
                 </div>
@@ -191,13 +191,13 @@ const InvestmentInfographic = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-8"
         >
-          <div className="inline-block p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10">
-            <div className="text-2xl md:text-3xl font-bold text-white/80 italic mb-4">
+          <div className="inline-block p-5 rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10">
+            <div className="text-xl md:text-2xl font-bold text-white/80 italic mb-2">
               "Cheap work ain't good, good work ain't cheap."
             </div>
-            <div className="text-white/40 text-sm">— Every experienced business owner ever</div>
+            <div className="text-white/40 text-xs">— Every experienced business owner ever</div>
           </div>
         </motion.div>
         
@@ -206,17 +206,17 @@ const InvestmentInfographic = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-8"
         >
-          <h3 className="text-xl font-bold text-white mb-8 text-center">6 Months Later...</h3>
+          <h3 className="text-lg font-bold text-white mb-4 text-center">6 Months Later...</h3>
           
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="p-6 rounded-2xl bg-red-500/5 border border-red-500/20">
-              <div className="flex items-center gap-3 mb-4">
-                <AlertTriangle className="w-6 h-6 text-red-400" />
-                <span className="text-white font-semibold">The "Budget" Client</span>
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="p-4 rounded-xl bg-red-500/5 border border-red-500/20">
+              <div className="flex items-center gap-2 mb-2">
+                <AlertTriangle className="w-5 h-5 text-red-400" />
+                <span className="text-white font-semibold text-sm">The "Budget" Client</span>
               </div>
-              <div className="space-y-2 text-sm text-white/50">
+              <div className="space-y-1 text-xs text-white/50">
                 <p>• On their 3rd designer</p>
                 <p>• Lost 2 major deals due to "unprofessional website"</p>
                 <p>• Still explaining why the contact form doesn't work</p>
@@ -224,12 +224,12 @@ const InvestmentInfographic = () => {
               </div>
             </div>
             
-            <div className="p-6 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
-              <div className="flex items-center gap-3 mb-4">
-                <Target className="w-6 h-6 text-emerald-400" />
-                <span className="text-white font-semibold">The "Investment" Client</span>
+            <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+              <div className="flex items-center gap-2 mb-2">
+                <Target className="w-5 h-5 text-emerald-400" />
+                <span className="text-white font-semibold text-sm">The "Investment" Client</span>
               </div>
-              <div className="space-y-2 text-sm text-white/50">
+              <div className="space-y-1 text-xs text-white/50">
                 <p>• Closed 15 new clients directly from website</p>
                 <p>• Featured in industry publication</p>
                 <p>• Competitors asking "who did your branding?"</p>
@@ -246,15 +246,15 @@ const InvestmentInfographic = () => {
           viewport={{ once: true }}
           className="text-center"
         >
-          <p className="text-white/50 mb-6">Ready to do it right the first time?</p>
+          <p className="text-white/50 mb-4 text-sm">Ready to do it right the first time?</p>
           <a 
             href="https://tidycal.com/salesautomateiq" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors group"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors group text-sm"
           >
             <span>Let's Talk</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
         </motion.div>
       </div>
