@@ -82,7 +82,8 @@ async def login(credentials: UserLogin):
         "sub": user["id"],
         "email": user["email"],
         "name": user["name"],
-        "role": user["role"]
+        "role": user["role"],
+        "tenant_id": user.get("tenant_id", "default")
     }
     access_token = create_access_token(token_data)
     
