@@ -38,6 +38,64 @@ def require_asset_upload_permission(current_user: dict):
         )
     return current_user
 
+# ================== PUBLIC ENDPOINTS (No Auth Required) ==================
+
+@router.get("/public/products", response_model=List[DigitalProduct])
+async def list_public_products(
+    category: Optional[str] = None,
+    search: Optional[str] = None,
+    limit: int = Query(50, le=100),
+    skip: int = 0
+):
+    """Public endpoint to list active digital products (no authentication required)."""
+    query = {
+        "tenant_id": "default",  # Public products are in default tenant
+        "is_active": True
+    }
+    
+    if category:
+        query["category"] = category
+    if search:
+        query["$or"] = [
+            {"name": {"$regex": search, "$options": "i"}},
+            {"description": {"$regex": search, "$options": "i"}}
+        ]
+    
+    products = await db.digital_products.find(query, {"_id": 0}).sort(
+        "created_at", -1
+    ).skip(skip).limit(limit).to_list(limit)
+    
+    # Convert datetime strings
+    for product in products:
+        for field in ["created_at", "updated_at"]:
+            if product.get(field) and isinstance(product[field], str):
+                product[field] = datetime.fromisoformat(product[field])
+    
+    return products
+
+@router.get("/public/products/{product_slug}")
+async def get_public_product(product_slug: str):
+    """Public endpoint to get a single product by slug or ID."""
+    query = {
+        "tenant_id": "default",
+        "is_active": True,
+        "$or": [
+            {"slug": product_slug},
+            {"id": product_slug}
+        ]
+    }
+    
+    product = await db.digital_products.find_one(query, {"_id": 0})
+    
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+    
+    for field in ["created_at", "updated_at"]:
+        if product.get(field) and isinstance(product[field], str):
+            product[field] = datetime.fromisoformat(product[field])
+    
+    return product
+
 # ================== PRODUCTS ==================
 
 @router.get("/products", response_model=List[DigitalProduct])
