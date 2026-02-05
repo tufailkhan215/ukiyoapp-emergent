@@ -97,11 +97,43 @@ const StatsSection = () => {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard value={50} prefix="$" suffix="M+" label="Revenue Generated" desc="For clients through strategic campaigns" num="01" isInView={isInView} />
-          <StatCard value={340} prefix="" suffix="%" label="Average Growth" desc="Monthly revenue increase" num="02" isInView={isInView} />
-          <StatCard value={98} prefix="" suffix="%" label="Client Retention" desc="Long-term partnerships" num="03" isInView={isInView} />
-          <StatCard value={500} prefix="$" suffix="K+" label="Annual Savings" desc="Through AI automation" num="04" isInView={isInView} />
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4" data-cms-section="stats">
+          <StatCard 
+            value={stat1.value} 
+            prefix={stat1.prefix} 
+            suffix={stat1.suffix} 
+            label={fields.stat1_label || "Revenue Generated"} 
+            desc="For clients through strategic campaigns" 
+            num="01" 
+            isInView={isInView} 
+          />
+          <StatCard 
+            value={stat2.value} 
+            prefix={stat2.prefix} 
+            suffix={stat2.suffix} 
+            label={fields.stat2_label || "Projects Delivered"} 
+            desc="Successful campaigns" 
+            num="02" 
+            isInView={isInView} 
+          />
+          <StatCard 
+            value={stat3.value} 
+            prefix={stat3.prefix} 
+            suffix={stat3.suffix} 
+            label={fields.stat3_label || "Client Satisfaction"} 
+            desc="Long-term partnerships" 
+            num="03" 
+            isInView={isInView} 
+          />
+          <StatCard 
+            value={stat4.value} 
+            prefix={stat4.prefix} 
+            suffix={stat4.suffix} 
+            label={fields.stat4_label || "Response Time"} 
+            desc="Fast turnaround" 
+            num="04" 
+            isInView={isInView} 
+          />
         </div>
       </div>
     </section>
