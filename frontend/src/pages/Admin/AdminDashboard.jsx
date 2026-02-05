@@ -339,12 +339,205 @@ const PostsPage = () => (
   </div>
 );
 
-const MediaPage = () => (
-  <div className="space-y-6">
-    <h1 className="text-2xl font-bold text-white">Media Library</h1>
-    <p className="text-white/50">Upload and manage your media files.</p>
-  </div>
-);
+const MediaPage = () => {
+  const [media, setMedia] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
+  const [stats, setStats] = useState(null);
+
+  const fetchMedia = async () => {
+    try {
+      const [mediaData, statsData] = await Promise.all([
+        api.get('/api/media/?limit=50'),
+        api.get('/api/media/library/stats')
+      ]);
+      setMedia(mediaData);
+      setStats(statsData);
+    } catch (err) {
+      console.error('Failed to fetch media:', err);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchMedia();
+  }, []);
+
+  const handleUpload = async (files) => {
+    if (!files?.length) return;
+    setUploading(true);
+
+    for (const file of files) {
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('alt_text', '');
+
+        const token = localStorage.getItem('admin_token');
+        const response = await fetch(
+          `${process.env.REACT_APP_BACKEND_URL}/api/media/upload`,
+          {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` },
+            body: formData
+          }
+        );
+
+        if (!response.ok) throw new Error('Upload failed');
+      } catch (err) {
+        console.error('Upload error:', err);
+      }
+    }
+    
+    setUploading(false);
+    fetchMedia();
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDragActive(false);
+    const files = [...e.dataTransfer.files];
+    handleUpload(files);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setDragActive(true);
+  };
+
+  const handleDragLeave = () => {
+    setDragActive(false);
+  };
+
+  const handleDelete = async (mediaId) => {
+    if (!window.confirm('Delete this file?')) return;
+    try {
+      await api.delete(`/api/media/${mediaId}`);
+      fetchMedia();
+    } catch (err) {
+      alert('Failed to delete');
+    }
+  };
+
+  const copyUrl = (url) => {
+    navigator.clipboard.writeText(url);
+    alert('URL copied!');
+  };
+
+  const formatSize = (bytes) => {
+    if (!bytes) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  };
+
+  return (
+    <div className="space-y-6" data-testid="media-library">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-white">Media Library</h1>
+          <p className="text-white/50 mt-1">
+            {stats ? `${stats.total_files} files • ${stats.total_size_mb} MB used` : 'Loading...'}
+          </p>
+        </div>
+      </div>
+
+      {/* Upload Zone */}
+      <div
+        onDrop={handleDrop}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        className={`p-8 rounded-2xl border-2 border-dashed transition-colors ${
+          dragActive 
+            ? 'border-white/40 bg-white/5' 
+            : 'border-white/10 hover:border-white/20'
+        }`}
+      >
+        <input
+          type="file"
+          multiple
+          accept="image/*,video/*,application/pdf"
+          onChange={(e) => handleUpload([...e.target.files])}
+          className="hidden"
+          id="media-upload-input"
+          disabled={uploading}
+        />
+        <label
+          htmlFor="media-upload-input"
+          className="flex flex-col items-center justify-center cursor-pointer"
+        >
+          {uploading ? (
+            <>
+              <div className="w-10 h-10 border-2 border-white/20 border-t-white rounded-full animate-spin mb-3" />
+              <span className="text-white">Uploading...</span>
+            </>
+          ) : (
+            <>
+              <svg className="w-12 h-12 text-white/40 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+              <span className="text-white font-medium">Drop files here or click to upload</span>
+              <span className="text-white/40 text-sm mt-1">Images, videos, and PDFs up to 50MB</span>
+            </>
+          )}
+        </label>
+      </div>
+
+      {/* Media Grid */}
+      {loading ? (
+        <div className="flex items-center justify-center h-40">
+          <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+        </div>
+      ) : media.length === 0 ? (
+        <div className="text-center py-12">
+          <svg className="w-16 h-16 text-white/20 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <p className="text-white/50">No media files yet</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {media.map((item) => (
+            <div
+              key={item.id}
+              className="group relative aspect-square rounded-xl overflow-hidden bg-white/5 border border-white/10"
+            >
+              {item.file_type === 'image' ? (
+                <img src={item.url} alt={item.alt_text || ''} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <svg className="w-12 h-12 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+              )}
+              
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
+                <button
+                  onClick={() => copyUrl(item.url)}
+                  className="px-3 py-1.5 bg-white text-black text-sm rounded-lg hover:bg-gray-200"
+                >
+                  Copy URL
+                </button>
+                <button
+                  onClick={() => handleDelete(item.id)}
+                  className="px-3 py-1.5 bg-red-500/80 text-white text-sm rounded-lg hover:bg-red-500"
+                >
+                  Delete
+                </button>
+                <span className="text-white/60 text-xs mt-1">{formatSize(item.size)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 const SEOPage = () => (
   <div className="space-y-6">
