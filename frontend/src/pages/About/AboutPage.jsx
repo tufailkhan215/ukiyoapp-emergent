@@ -251,6 +251,17 @@ const AboutPage = () => {
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] });
   const heroOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
   
+  // Get CMS content
+  const { fields: heroFields } = useSectionContent('about', 'hero');
+  const { fields: statsFields } = useSectionContent('about', 'impact_stats');
+  const { fields: missionFields } = useSectionContent('about', 'mission');
+  
+  // Hero content from CMS or defaults
+  const heroContent = {
+    headline: heroFields.headline || "WE'RE A MARKETING & BRANDING TECH POWERHOUSE",
+    subheadline: heroFields.subheadline || "That equips brands to reach their ultimate potential through creative strategy and cutting-edge AI automation.",
+  };
+  
   const teamMembers = [
     { name: 'PATRICK. C', role: 'Co-Founder | Creative Strategist', bio: 'Blends visionary creativity with cutting-edge technology.', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80', instagram: 'https://www.instagram.com/chasingrooftops/', email: 'sales.automateiq@gmail.com' },
     { name: 'KAHALA. C', role: 'Client Operations Manager', bio: 'Ensures exceptional client service and support.', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80', instagram: 'https://www.instagram.com/ukiyoproductions_/', email: 'sales.automateiq@gmail.com' },
