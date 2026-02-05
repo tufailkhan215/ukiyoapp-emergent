@@ -237,9 +237,13 @@ Brand Strategy (3), AI Automations (3), Brand Identity (1), Digital Experience (
 - `/app/test_reports/iteration_13.json` - Footer fixes (100% - 11 tests)
 
 ## Important Notes
-- **Backend Implemented** - FastAPI + MongoDB with Digital Products system
+- **Backend Implemented** - FastAPI + MongoDB with Digital Products system and Blog CMS
 - **Shop Pages Connected to Backend** - Products added via admin appear live on /shop/* pages
-- **Blog/Other Content Still MOCKED** - Blog, case studies use local JS files
+- **Blog Admin Complete** - Admin can create/edit blog posts with rich text editor at `/admin/blog-posts`
+- **Media Library Complete** - Direct image upload via drag-and-drop at `/admin/media`
+- **Gallery/Brand Activations Updated** - All images now from ukiyoprod.com live site
+- **Public Blog Still Uses Mock Data** - Public `/blog` pages not yet connected to backend API
+- **Case Studies Use Mock Data** - Content in `caseStudiesData.js` (ready for CMS migration)
 - Preview URL: https://ukiyo-cms.preview.emergentagent.com
 - Admin CMS: https://ukiyo-cms.preview.emergentagent.com/admin
 - Admin Login: admin@ukiyoprod.com / ukiyo2024!
