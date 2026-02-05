@@ -174,6 +174,8 @@ const WorkPage = () => {
   const [caseStudies, setCaseStudies] = useState([]);
   const [brandActivations, setBrandActivations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedBrand, setSelectedBrand] = useState(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
