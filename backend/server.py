@@ -115,8 +115,9 @@ async def startup_event():
     logger.info("Database indexes created")
     
     # Start job queue worker in background
-    from services.jobs import get_job_queue
+    from services.jobs import get_job_queue, set_db_for_handlers
     import asyncio
+    set_db_for_handlers(db)
     job_queue = get_job_queue(db)
     asyncio.create_task(job_queue.start_worker(poll_interval=2.0))
     logger.info("Job queue worker started")
