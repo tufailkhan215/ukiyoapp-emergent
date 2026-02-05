@@ -56,25 +56,25 @@ const PainCardGradient = ({ point, index }) => {
       whileHover={{ scale: 1.02, y: -5 }}
       className="relative group"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-red-500/20 to-orange-500/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      <div className="relative p-8 rounded-2xl bg-gradient-to-br from-red-500/10 to-transparent border border-red-500/20 hover:border-red-500/40 transition-all duration-500">
+      <div className="absolute inset-0 bg-gradient-to-br from-red-500/20 to-orange-500/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="relative p-5 rounded-xl bg-gradient-to-br from-red-500/10 to-transparent border border-red-500/20 hover:border-red-500/40 transition-all duration-500">
         <motion.div 
-          className="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500/30 to-red-600/10 flex items-center justify-center mb-6"
+          className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/30 to-red-600/10 flex items-center justify-center mb-4"
           animate={{ rotate: [0, 5, -5, 0] }}
           transition={{ duration: 6, repeat: Infinity }}
         >
-          <Icon className="w-8 h-8 text-red-400" />
+          <Icon className="w-6 h-6 text-red-400" />
         </motion.div>
-        <h4 className="text-xl font-bold text-white mb-2">{point.title}</h4>
+        <h4 className="text-lg font-bold text-white mb-1">{point.title}</h4>
         <motion.p 
-          className="text-4xl font-black bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent mb-2"
+          className="text-3xl font-black bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent mb-1"
           initial={{ scale: 1 }}
           whileInView={{ scale: [1, 1.05, 1] }}
           transition={{ duration: 1, delay: 0.5 }}
         >
           {point.stat}
         </motion.p>
-        <p className="text-sm text-white/50">{point.desc}</p>
+        <p className="text-xs text-white/50">{point.desc}</p>
       </div>
     </motion.div>
   );
@@ -89,17 +89,17 @@ const PainCardGlass = ({ point, index }) => {
       viewport={{ once: true }}
       transition={{ delay: index * 0.15 }}
       whileHover={{ x: 10 }}
-      className="relative backdrop-blur-xl bg-white/[0.02] border border-white/10 rounded-3xl p-8 overflow-hidden group"
+      className="relative backdrop-blur-xl bg-white/[0.02] border border-white/10 rounded-2xl p-5 overflow-hidden group"
     >
-      <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div className="relative flex items-start gap-6">
-        <div className="w-14 h-14 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
-          <Icon className="w-6 h-6 text-red-400" />
+      <div className="absolute top-0 right-0 w-24 h-24 bg-red-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+      <div className="relative flex items-start gap-4">
+        <div className="w-10 h-10 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
+          <Icon className="w-5 h-5 text-red-400" />
         </div>
         <div className="flex-1">
-          <h4 className="text-lg font-semibold text-white mb-1">{point.title}</h4>
-          <p className="text-3xl font-black text-red-400 mb-1">{point.stat}</p>
-          <p className="text-sm text-white/40">{point.desc}</p>
+          <h4 className="text-base font-semibold text-white mb-0.5">{point.title}</h4>
+          <p className="text-2xl font-black text-red-400 mb-0.5">{point.stat}</p>
+          <p className="text-xs text-white/40">{point.desc}</p>
         </div>
       </div>
     </motion.div>
@@ -117,14 +117,14 @@ const PainCardMinimal = ({ point, index }) => {
       className="text-center group"
     >
       <motion.div 
-        className="w-20 h-20 mx-auto mb-6 rounded-full border-2 border-red-500/30 flex items-center justify-center group-hover:border-red-500 group-hover:bg-red-500/10 transition-all duration-300"
+        className="w-14 h-14 mx-auto mb-4 rounded-full border-2 border-red-500/30 flex items-center justify-center group-hover:border-red-500 group-hover:bg-red-500/10 transition-all duration-300"
         whileHover={{ scale: 1.1 }}
       >
-        <Icon className="w-8 h-8 text-red-400" />
+        <Icon className="w-6 h-6 text-red-400" />
       </motion.div>
-      <p className="text-5xl font-black text-red-400 mb-2">{point.stat}</p>
-      <h4 className="text-xl font-bold text-white mb-2">{point.title}</h4>
-      <p className="text-sm text-white/40 max-w-xs mx-auto">{point.desc}</p>
+      <p className="text-3xl font-black text-red-400 mb-1">{point.stat}</p>
+      <h4 className="text-lg font-bold text-white mb-1">{point.title}</h4>
+      <p className="text-xs text-white/40 max-w-xs mx-auto">{point.desc}</p>
     </motion.div>
   );
 };
