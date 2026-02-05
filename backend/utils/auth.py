@@ -62,7 +62,8 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
         "id": user_id,
         "email": payload.get("email"),
         "name": payload.get("name"),
-        "role": payload.get("role", "editor")
+        "role": payload.get("role", "editor"),
+        "tenant_id": payload.get("tenant_id", "default")
     }
 
 async def require_admin(current_user: dict = Depends(get_current_user)) -> dict:
