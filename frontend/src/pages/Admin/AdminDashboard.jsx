@@ -4,10 +4,11 @@ import { Routes, Route, Navigate, Link, useLocation, useNavigate } from 'react-r
 import { motion } from 'framer-motion';
 import { 
   LayoutDashboard, FileText, Image, Settings, Search, 
-  BarChart3, LogOut, Menu, X, ChevronRight, User, Package
+  BarChart3, LogOut, Menu, X, ChevronRight, User, Package, Briefcase, Palette
 } from 'lucide-react';
 import { DigitalProductsList, DigitalProductDetail } from './DigitalProductsPage';
 import { BlogPostsList, BlogPostEditor } from './BlogPostsPage';
+import { CaseStudiesList, CaseStudyEditor, BrandActivationsList } from './CaseStudiesPage';
 
 // Admin Context for auth state
 const AdminContext = React.createContext(null);
