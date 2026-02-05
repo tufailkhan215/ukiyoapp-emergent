@@ -3,6 +3,9 @@ import "./App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from 'framer-motion';
 
+// Context Providers
+import { PageContentProvider } from './context/PageContentContext';
+
 // Layout Components
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -54,29 +57,31 @@ function App() {
   return (
     <div className="App bg-black min-h-screen">
       <BrowserRouter>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
-            <Route path="/work" element={<WorkPage />} />
-            <Route path="/work/:caseStudyId" element={<CaseStudyDetailPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/category/:categoryId" element={<BlogCategoryPage />} />
-            <Route path="/blog/:id" element={<BlogArticlePage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/membership" element={<MembershipPage />} />
-            <Route path="/membership/success" element={<MembershipSuccessPage />} />
-              <Route path="/shop/:categorySlug" element={<ShopCategoryPage />} />
-              <Route path="/shop/:categorySlug/:productSlug" element={<ProductDetailPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/terms" element={<TermsPage />} />
-              {/* Admin Dashboard */}
-              <Route path="/admin/*" element={<AdminDashboard />} />
-            </Routes>
-        </Layout>
+        <PageContentProvider>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
+              <Route path="/work" element={<WorkPage />} />
+              <Route path="/work/:caseStudyId" element={<CaseStudyDetailPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/category/:categoryId" element={<BlogCategoryPage />} />
+              <Route path="/blog/:id" element={<BlogArticlePage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/membership" element={<MembershipPage />} />
+              <Route path="/membership/success" element={<MembershipSuccessPage />} />
+                <Route path="/shop/:categorySlug" element={<ShopCategoryPage />} />
+                <Route path="/shop/:categorySlug/:productSlug" element={<ProductDetailPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                {/* Admin Dashboard */}
+                <Route path="/admin/*" element={<AdminDashboard />} />
+              </Routes>
+          </Layout>
+        </PageContentProvider>
       </BrowserRouter>
     </div>
   );
