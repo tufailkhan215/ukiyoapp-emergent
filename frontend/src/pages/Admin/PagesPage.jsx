@@ -587,6 +587,20 @@ export const PageEditor = ({ pageId, onBack }) => {
             </button>
           </div>
           
+          {/* Edit Mode Toggle */}
+          <button
+            onClick={() => setEditMode(!editMode)}
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-lg transition-colors ${
+              editMode 
+                ? 'bg-blue-500 text-white' 
+                : 'bg-white/5 text-white/40 hover:text-white/60'
+            }`}
+            title="Toggle inline editing"
+          >
+            <Pencil className="w-4 h-4" />
+            <span className="text-sm font-medium">Edit</span>
+          </button>
+          
           {/* Preview Toggle */}
           <button
             onClick={() => setShowPreview(!showPreview)}
