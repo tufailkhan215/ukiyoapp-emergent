@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useSectionContent } from '../../context/PageContentContext';
 
 // Brand logos with their icons (using text representation for now - can be replaced with actual SVGs)
-const brands = [
+const defaultBrands = [
   { name: 'POLAROID', highlight: true },
   { name: 'SXSW', highlight: false },
   { name: 'COACHELLA', highlight: true },
@@ -16,12 +17,31 @@ const brands = [
 const TrustedBySection = ({ variant = 'default' }) => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-10%' });
+  
+  // Get CMS content
+  const { fields, enabled } = useSectionContent('home', 'trusted_by');
+  
+  // Parse logos from CMS or use defaults
+  const logoString = fields.logos || '';
+  const brands = logoString ? logoString.split(',').map((name, i) => ({ 
+    name: name.trim(), 
+    highlight: i % 2 === 0 
+  })) : defaultBrands;
+  
+  const content = {
+    title: fields.title || 'Brands That Trust Us',
+    subtitle: fields.subtitle || "We've partnered with some of the most recognizable brands in the world.",
+  };
+  
+  // If section disabled, don't render
+  if (enabled === false) return null;
 
   return (
     <section 
       ref={sectionRef}
       className="relative py-20 lg:py-28 bg-black overflow-hidden" 
       data-testid="trusted-by-section"
+      data-cms-section="trusted_by"
     >
       {/* Animated gradient background */}
       <div className="absolute inset-0">
