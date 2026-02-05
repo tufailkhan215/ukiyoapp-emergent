@@ -9,6 +9,7 @@ import {
 import PageTransition from '../../components/layout/PageTransition';
 import { automationTemplates, courses, aiAgents, getAllShopifySections } from '../../data/membershipData';
 import { AnimatedCounter } from '../../components/common/CinematicEffects';
+import ProductInfographics from '../../components/shop/ProductInfographics';
 
 // Simple floating orbs background
 const ProductBackground = ({ category }) => {
