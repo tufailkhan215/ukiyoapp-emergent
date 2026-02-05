@@ -66,40 +66,40 @@ const TechModal = ({ isOpen, onClose, name }) => {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md z-50 p-4"
+            className="fixed inset-x-4 top-1/2 -translate-y-1/2 mx-auto max-w-md z-50 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:inset-x-auto sm:w-full sm:px-4"
           >
             <div className={`relative rounded-2xl bg-gradient-to-br ${gradient} p-[1px]`}>
-              <div className="bg-black rounded-2xl p-6">
+              <div className="bg-black rounded-2xl p-5 sm:p-6">
                 <button
                   onClick={onClose}
-                  className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 z-10"
                 >
                   <X className="w-4 h-4" />
                 </button>
                 
-                <div className="flex items-center gap-4 mb-4">
-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center`}>
-                    <Icon className="w-7 h-7 text-white" />
+                <div className="flex items-center gap-3 sm:gap-4 mb-4 pr-8">
+                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center flex-shrink-0`}>
+                    <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white">{name}</h3>
+                  <div className="min-w-0">
+                    <h3 className="text-lg sm:text-xl font-bold text-white truncate">{name}</h3>
                     <p className="text-white/50 text-sm">Professional Tool</p>
                   </div>
                 </div>
                 
-                <p className="text-white/70 mb-4">Industry-leading tool used in our workflow to deliver exceptional results for your project.</p>
+                <p className="text-white/70 mb-4 text-sm sm:text-base">Industry-leading tool used in our workflow to deliver exceptional results for your project.</p>
                 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-white/60 text-sm">
-                    <Check className="w-4 h-4 text-white" />
+                    <Check className="w-4 h-4 text-white flex-shrink-0" />
                     <span>Industry Standard</span>
                   </div>
                   <div className="flex items-center gap-2 text-white/60 text-sm">
-                    <Check className="w-4 h-4 text-white" />
+                    <Check className="w-4 h-4 text-white flex-shrink-0" />
                     <span>Enterprise Ready</span>
                   </div>
                   <div className="flex items-center gap-2 text-white/60 text-sm">
-                    <Check className="w-4 h-4 text-white" />
+                    <Check className="w-4 h-4 text-white flex-shrink-0" />
                     <span>Fully Supported</span>
                   </div>
                 </div>
