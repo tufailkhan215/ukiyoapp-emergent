@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Instagram, Linkedin, Twitter, Youtube, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, Instagram, Linkedin, Twitter, Youtube, Mail, MapPin, Settings } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
