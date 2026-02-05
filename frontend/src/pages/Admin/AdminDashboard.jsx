@@ -622,6 +622,7 @@ const AdminDashboard = () => {
           <main className="flex-1 p-6 lg:p-8 overflow-auto">
             <Routes>
               <Route path="/" element={<DashboardHome />} />
+              <Route path="/pages" element={<PagesPage />} />
               <Route path="/digital-products" element={<DigitalProductsList />} />
               <Route path="/digital-products/:productId" element={<DigitalProductDetail />} />
               <Route path="/case-studies" element={<CaseStudiesList />} />
