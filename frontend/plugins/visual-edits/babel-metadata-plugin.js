@@ -915,8 +915,14 @@ const babelMetadataPlugin = ({ types: t }) => {
 
   /**
    * Detects if we're inside an array iteration (.map(), etc.) and extracts context
+   * @param {number} depth - Recursion depth to prevent infinite loops
    */
-  function getArrayIterationContext(exprPath, state) {
+  function getArrayIterationContext(exprPath, state, depth = 0) {
+    // Prevent infinite recursion with depth limit
+    if (depth > 5) {
+      return null;
+    }
+    
     // Find the parent .map() or similar call
     const callExprParent = exprPath.findParent((p) => {
       if (!p.isCallExpression()) return false;
@@ -977,19 +983,17 @@ const babelMetadataPlugin = ({ types: t }) => {
       }
     } else if (t.isMemberExpression(arrayNode)) {
       // Handle cases like data.items.map(...)
-      const memberInfo = analyzeMemberExpression(
-        callExprParent.get("callee.object"),
-        state,
-        { skipArrayContext: true }  // Prevent infinite recursion
-      );
-      if (memberInfo) {
-        arrayVar = memberInfo.varName;
-        arrayFile = memberInfo.file || null;
-        absFile = memberInfo.absFile || null;
-        arrayLine = memberInfo.line || null;
-        // Array within object is more complex, mark as not editable for now
-        isEditable = false;
+      // Skip further analysis to prevent infinite recursion
+      // Just extract the variable name from the member expression
+      let current = arrayNode;
+      while (t.isMemberExpression(current.object)) {
+        current = current.object;
       }
+      if (t.isIdentifier(current.object)) {
+        arrayVar = current.object.name;
+      }
+      // Mark as not editable since we can't fully trace it
+      isEditable = false;
     }
 
     return {
