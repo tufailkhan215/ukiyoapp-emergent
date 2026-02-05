@@ -175,7 +175,7 @@ const BigStatement = () => {
                 <motion.div
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
-                  transition={{ duration: 5, ease: 'linear' }}
+                  transition={{ duration: 3, ease: 'linear' }}
                   className="absolute inset-0 bg-white/50 rounded-full origin-left"
                   style={{ display: isPaused ? 'none' : 'block' }}
                 />
