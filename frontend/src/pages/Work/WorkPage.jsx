@@ -6,6 +6,7 @@ import PageTransition from '../../components/layout/PageTransition';
 import TrustedBySection from '../Home/TrustedBySection';
 import WorkInfographics from './WorkInfographics';
 import DynamicCTA from '../../components/common/DynamicCTA';
+import { caseStudiesAPI } from '../../services/caseStudiesAPI';
 
 // Marble Canvas Background
 const MarbleCanvas = () => {
