@@ -189,7 +189,7 @@ class TestCORSHeaders:
         """Public GET endpoints should be accessible from frontend"""
         response = requests.get(
             f"{BASE_URL}/api/digital-products/public/products",
-            headers={"Origin": "https://ukiyo-cms.preview.emergentagent.com"}
+            headers={"Origin": "https://media-platform-179.preview.emergentagent.com"}
         )
         # GET request should work
         assert response.status_code == 200

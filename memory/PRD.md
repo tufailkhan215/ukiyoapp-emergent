@@ -259,6 +259,6 @@ Brand Strategy (3), AI Automations (3), Brand Identity (1), Digital Experience (
 - **Gallery/Brand Activations Live** - All images from ukiyoprod.com, fetched from backend
 - **Case Study Pages Live** - Fetch from backend API with mock data fallback
 - **Public Blog Still Uses Mock Data** - Public `/blog` pages not yet connected to backend API
-- Preview URL: https://ukiyo-cms.preview.emergentagent.com
-- Admin CMS: https://ukiyo-cms.preview.emergentagent.com/admin
+- Preview URL: https://media-platform-179.preview.emergentagent.com
+- Admin CMS: https://media-platform-179.preview.emergentagent.com/admin
 - Admin Login: admin@ukiyoprod.com / ukiyo2024!
