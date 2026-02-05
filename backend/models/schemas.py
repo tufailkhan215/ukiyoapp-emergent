@@ -306,3 +306,61 @@ class BrandActivation(BrandActivationBase):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=generate_uuid)
     created_at: datetime = Field(default_factory=utc_now)
+
+
+# ================== PAGE CONTENT MODELS ==================
+class SectionField(BaseModel):
+    """Individual editable field within a section"""
+    id: str
+    type: str  # text, textarea, image, link, number, color, list
+    label: str
+    value: Optional[str] = None
+    placeholder: Optional[str] = None
+    options: Optional[dict] = None  # For additional field config
+
+class PageSection(BaseModel):
+    """A section within a page"""
+    id: str
+    type: str  # hero, stats, testimonials, cta, etc.
+    name: str
+    enabled: bool = True
+    order: int = 0
+    fields: List[SectionField] = []
+    styles: Optional[dict] = None  # Custom styling options
+
+class PageContentBase(BaseModel):
+    """Page content model"""
+    page_id: str  # home, about, contact, services, gallery, etc.
+    page_name: str
+    slug: str
+    sections: List[PageSection] = []
+    seo: Optional[dict] = None  # meta title, description, og image
+    status: str = "published"  # draft, published
+    
+class PageContentCreate(PageContentBase):
+    pass
+
+class PageContentUpdate(BaseModel):
+    page_name: Optional[str] = None
+    slug: Optional[str] = None
+    sections: Optional[List[PageSection]] = None
+    seo: Optional[dict] = None
+    status: Optional[str] = None
+
+class PageContent(PageContentBase):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=generate_uuid)
+    created_at: datetime = Field(default_factory=utc_now)
+    updated_at: datetime = Field(default_factory=utc_now)
+    published_at: Optional[datetime] = None
+    version: int = 1
+
+class PageContentHistory(BaseModel):
+    """Track page content versions for undo/redo"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=generate_uuid)
+    page_id: str
+    content: dict
+    version: int
+    created_at: datetime = Field(default_factory=utc_now)
+    created_by: str = ""
