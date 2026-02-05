@@ -200,14 +200,15 @@ Brand Strategy (3), AI Automations (3), Brand Identity (1), Digital Experience (
 - travel-experiences
 
 ## P0: Next Priority Tasks
-1. **Backend Integration** - FastAPI + MongoDB to replace mock data
-2. **Stripe Payment Integration** - Membership subscriptions + product purchases
-3. **User Authentication** - Account creation, login, protected routes
+1. **Stripe Payment Integration** - Connect to digital products for automated fulfillment
+2. **Email Delivery** - Implement SendGrid/SES for order confirmation emails
+3. **Public Download Pages** - Customer-facing pages for accessing purchased products
 
 ## P1: Future Tasks
-1. Contact form submission backend
-2. Newsletter signup backend
-3. Order history/download management
+1. **Full CMS Backend** - Blog posts, SEO settings, media library management
+2. Contact form submission backend
+3. Newsletter signup backend
+4. Order history/download management
 4. Admin dashboard for content management
 5. Site-wide animation polish review
 
