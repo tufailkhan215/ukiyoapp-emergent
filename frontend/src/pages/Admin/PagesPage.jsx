@@ -1,11 +1,11 @@
 // Page Editor - Visual CMS for editing website pages
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, Reorder } from 'framer-motion';
 import { 
   Layout, Save, Eye, EyeOff, Plus, Trash2, GripVertical, ChevronDown, ChevronUp,
   Type, Image, Link, Hash, Palette, List, FileText, BarChart3, MessageSquare,
   MousePointer, Grid, Video, Settings, Undo, Redo, Check, X, ExternalLink,
-  Monitor, Smartphone, Tablet, RefreshCw, History, Upload, Sparkles
+  Monitor, Smartphone, Tablet, RefreshCw, History, Upload, Sparkles, Pencil
 } from 'lucide-react';
 import { api } from './AdminDashboard';
 
