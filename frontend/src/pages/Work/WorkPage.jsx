@@ -170,21 +170,53 @@ const StatItem = ({ stat, index }) => (
 
 const WorkPage = () => {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [caseStudies, setCaseStudies] = useState([]);
+  const [loading, setLoading] = useState(true);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   
-  const categories = ['All', 'Branding', 'AI & Automation', 'Web Development', 'Content Production', 'Case Studies'];
+  // Fetch case studies from backend
+  useEffect(() => {
+    const fetchCaseStudies = async () => {
+      try {
+        const data = await caseStudiesAPI.getPublicCaseStudies();
+        if (data && data.length > 0) {
+          // Transform backend data to match frontend format
+          const transformed = data.map((cs, index) => ({
+            slug: cs.slug,
+            client: cs.client,
+            category: cs.category || 'Case Studies',
+            title: cs.title,
+            description: cs.overview?.challenge || cs.subtitle || '',
+            image: cs.hero_image || cs.thumbnail_image || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
+            results: cs.stats?.slice(0, 3).map(s => `${s.value} ${s.label}`) || [],
+            size: index === 0 ? 'large' : (index % 5 === 2 ? 'tall' : 'normal')
+          }));
+          setCaseStudies(transformed);
+        } else {
+          // Fallback to mock data
+          setCaseStudies(fallbackCaseStudies);
+        }
+      } catch (err) {
+        console.log('Backend unavailable, using fallback data');
+        setCaseStudies(fallbackCaseStudies);
+      }
+      setLoading(false);
+    };
+    
+    fetchCaseStudies();
+  }, []);
   
-  const caseStudies = [
-    { slug: 'techventure-ai-transformation', client: 'TechVenture AI', category: 'AI & Automation', title: 'Revolutionizing Customer Experience with AI', description: 'Complete brand transformation and AI automation implementation that increased customer engagement by 340%.', image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80', results: ['340% engagement', '$2.4M revenue', '85% automation'], size: 'large' },
-    { slug: 'luxe-lifestyle-brand', client: 'Luxe Lifestyle', category: 'Branding', title: 'Building a Premium Brand Identity', description: 'End-to-end branding and content strategy that positioned a startup as a market leader.', image: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&q=80', results: ['500K+ followers', 'Featured in Vogue', '12x ROI'], size: 'normal' },
-    { slug: 'greentech-digital-innovation', client: 'GreenTech Solutions', category: 'Case Studies', title: 'Sustainable Growth Through Digital', description: 'Comprehensive digital transformation combining automation, content, and lead generation.', image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&q=80', results: ['200% leads', 'Carbon neutral', 'Award-winning'], size: 'tall' },
-    { slug: 'urban-eats-expansion', client: 'Urban Eats', category: 'Branding', title: 'From Local to National Recognition', description: 'Strategic branding and social media management that expanded a local restaurant chain nationwide.', image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80', results: ['50 locations', '1M+ followers', 'Press coverage'], size: 'normal' },
-    { slug: 'fintech-pro-website', client: 'Fintech Pro', category: 'Web Development', title: 'High-Converting Financial Platform', description: 'Custom web application with AI-driven analytics that tripled lead conversion rates.', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80', results: ['3x conversion', '<1.5s load', '99.9% uptime'], size: 'large' },
-    { slug: 'wandrd-content-campaign', client: 'Wandrd', category: 'Content Production', title: 'Adventure Content at Scale', description: 'Multi-platform content strategy that captured the spirit of adventure travel.', image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80', results: ['2M+ views', '45% engagement', 'Global reach'], size: 'normal' },
-    { slug: 'polaroid-brand-activation', client: 'Polaroid', category: 'Branding', title: 'Nostalgia Meets Modern', description: 'Brand activation campaign that bridged classic Polaroid aesthetics with contemporary audiences.', image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80', results: ['Viral campaign', 'Gen-Z reach', 'Brand refresh'], size: 'normal' },
-    { slug: 'adidas-collaboration', client: 'Adidas', category: 'Case Studies', title: 'Streetwear Meets Performance', description: 'Collaborative campaign merging streetwear culture with athletic performance branding.', image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800&q=80', results: ['Limited edition', 'Sold out', 'Cultural impact'], size: 'normal' }
+  const categories = ['All', 'Branding', 'E-commerce', 'Hospitality', 'AI & Automation', 'Web Development', 'Content Production', 'Case Studies'];
+  
+  // Fallback case studies if backend unavailable
+  const fallbackCaseStudies = [
+    { slug: 'resiklo', client: 'Resiklo', category: 'E-commerce', title: 'E-commerce Website Redesign & UI/UX Improvements', description: 'Complete platform migration with automation integration that increased conversion by 340%.', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80', results: ['340% Conversion Increase', '85% Time Saved', '4x Email Engagement'], size: 'large' },
+    { slug: 'fur-traders', client: 'Fur Traders', category: 'E-commerce', title: 'E-commerce Website Design & SEO Optimization', description: 'Complete brand refresh with content strategy and e-commerce optimization.', image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80', results: ['500% Traffic Increase', '280% Revenue Growth', '45% Engagement Rate'], size: 'normal' },
+    { slug: 'the-place-on-south-pine', client: 'The Place on South Pine', category: 'Hospitality', title: 'Website Design & Content Strategy', description: 'Digital footprint refresh with visual storytelling and automated marketing.', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80', results: ['3x Reservations', '200% Social Growth', '4.9 Rating'], size: 'tall' },
+    { slug: 'dynamic-autoworks', client: 'Dynamic Autoworks', category: 'E-commerce', title: 'Premier Automotive Parts E-commerce Platform', description: 'Large-scale catalog with nationwide shipping supporting 1.5M+ products.', image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80', results: ['1.5M+ Products', '<2s Search Time', '50 States'], size: 'normal' },
+    { slug: 'supramood', client: 'Supramood', category: 'Branding', title: 'SEO Optimization & Digital Content Creation', description: 'Comprehensive brand strategy with podcast series and affiliate program.', image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80', results: ['10K+ Podcast Downloads', '350% Email Growth', '$200K+ Affiliate Revenue'], size: 'large' }
   ];
   
   const brandingGallery = [
