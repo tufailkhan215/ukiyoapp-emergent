@@ -32,7 +32,8 @@ class ShopAPI {
     }
 
     try {
-      let url = `${API_URL}/api/digital-products/products?limit=100&is_active=true`;
+      // Use public endpoint (no auth required)
+      let url = `${API_URL}/api/digital-products/public/products?limit=100`;
       if (category) {
         // Map frontend category to backend category
         const backendCategory = reverseMapping[category] || category;
