@@ -252,6 +252,13 @@ const WorkPage = () => {
     { slug: 'supramood', client: 'Supramood', category: 'Branding', title: 'SEO Optimization & Digital Content Creation', description: 'Comprehensive brand strategy with podcast series and affiliate program.', image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80', results: ['10K+ Podcast Downloads', '350% Email Growth', '$200K+ Affiliate Revenue'], size: 'large' }
   ];
   
+  const stats = [
+    { value: '150+', label: 'Projects Delivered' },
+    { value: '$50M+', label: 'Revenue Generated' },
+    { value: '98%', label: 'Client Satisfaction' },
+    { value: '40+', label: 'Brand Partners' }
+  ];
+  
   // Filter brand activations
   const filteredBrandActivations = projectFilter === 'All' 
     ? brandActivations 
