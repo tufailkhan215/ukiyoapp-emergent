@@ -29,12 +29,12 @@ const BigStatement = () => {
     }
   ];
   
-  // Auto-rotate carousel
+  // Auto-rotate carousel every 3 seconds
   useEffect(() => {
     if (isPaused) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % statements.length);
-    }, 5000);
+    }, 3000);
     return () => clearInterval(interval);
   }, [isPaused, statements.length]);
 
